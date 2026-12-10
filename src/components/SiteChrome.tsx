@@ -1,0 +1,92 @@
+"use client";
+
+import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { dictionaries, localeNames, type Locale } from "@/lib/i18n";
+
+export function Brand({ inverted = false }: { inverted?: boolean }) {
+  return (
+    <a className="brand" href="/" aria-label="AGRIPROSPÈRE">
+      <span className="brand-mark">A</span>
+      <span className="brand-text">
+        <strong style={inverted ? { color: "white" } : undefined}>AGRIPROSPÈRE</strong>
+        <small style={inverted ? { color: "rgba(255,255,255,.6)" } : undefined}>FAIRE GRANDIR L’AFRIQUE</small>
+      </span>
+    </a>
+  );
+}
+
+export function Header({ locale }: { locale: Locale }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const t = dictionaries[locale];
+
+  function changeLocale(next: Locale) {
+    const parts = pathname.split("/").filter(Boolean);
+    parts[0] = next;
+    router.push(`/${parts.join("/")}`);
+  }
+
+  return (
+    <header className="nav-wrap">
+      <nav className="nav container" aria-label="Navigation principale">
+        <Brand />
+        <div className="nav-links">
+          {t.nav.map((label, index) => (
+            <a key={label} href={`/${locale}/${t.slugs[index]}`}>{label}</a>
+          ))}
+        </div>
+        <div className="nav-actions">
+          <div className="lang">
+            <select aria-label="Choisir la langue" value={locale} onChange={(e) => changeLocale(e.target.value as Locale)}>
+              {(Object.keys(localeNames) as Locale[]).map((item) => <option key={item} value={item}>{localeNames[item]}</option>)}
+            </select>
+          </div>
+          <a className="cta" href={`/${locale}/${t.slugs[8]}`}>{t.nav[8]}</a>
+          <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">☰</button>
+        </div>
+        {open && (
+          <div className="mobile-panel">
+            {t.nav.map((label, index) => (
+              <a key={label} href={`/${locale}/${t.slugs[index]}`} onClick={() => setOpen(false)}>{label}</a>
+            ))}
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+}
+
+export function Footer({ locale }: { locale: Locale }) {
+  const t = dictionaries[locale];
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <Brand inverted />
+            <p style={{ maxWidth: 360, marginTop: 22 }}>{t.footerDesc}</p>
+          </div>
+          <div>
+            <h4>{locale === "fr" ? "Navigation" : locale === "en" ? "Navigation" : "التنقل"}</h4>
+            {t.nav.slice(1, 5).map((label, i) => <a key={label} href={`/${locale}/${t.slugs[i + 1]}`}>{label}</a>)}
+          </div>
+          <div>
+            <h4>{locale === "fr" ? "Expertises" : locale === "en" ? "Expertise" : "الخبرات"}</h4>
+            {t.nav.slice(2, 7).map((label, i) => <a key={label} href={`/${locale}/${t.slugs[i + 2]}`}>{label}</a>)}
+          </div>
+          <div>
+            <h4>{locale === "fr" ? "Contact" : locale === "en" ? "Contact" : "اتصل بنا"}</h4>
+            <p>+242 06 761 4434</p>
+            <p>Kintélé, Brazzaville<br />République du Congo</p>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} AGRIPROSPÈRE</span>
+          <span>FAIRE GRANDIR L’AFRIQUE. CONSTRUIRE DEMAIN.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
