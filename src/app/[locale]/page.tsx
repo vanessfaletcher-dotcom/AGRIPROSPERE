@@ -30,7 +30,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <section className="hero">
         <div className="hero-image-note">{copy("Une vision. Plusieurs leviers. Un avenir commun.","One vision. Many levers. A shared future.","رؤية واحدة. روافع متعددة. ومستقبل مشترك.")}</div>
         <div className="container hero-inner">
-          <div className="founded-note">{copy("ÉTABLIE EN 2015","ESTABLISHED IN 2015","تأسست عام 2015")} <span>·</span> {copy("UNE AMBITION AFRICAINE","AN AFRICAN AMBITION","طموح أفريقي")}</div><div className="eyebrow">{t.heroEyebrow}</div>
+          <div className="homepage-founding-mark"><span className="homepage-founding-year">2015</span><span className="homepage-founding-copy">{copy("DEPUIS 2015","BUILDING SINCE 2015","نبني منذ عام 2015")}</span></div><div className="eyebrow">{t.heroEyebrow}</div>
           <h1>{t.heroTitle[0]}<br /><em>{t.heroTitle[1]}</em></h1>
           <p className="hero-copy">{t.heroCopy}</p>
           <div className="hero-actions">
@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       </section>
       <section className="section">
         <div className="container">
-          <PublishedPortfolio locale={locale} kind="projects" limit={6} />
+          <PublishedPortfolio locale={locale} kind="projects" limit={10} />
           <div className="cta-band-actions"><a className="cta" href={`/${locale}/${t.slugs[4]}`}>{copy("Voir tous les projets","See all Company Projects","عرض جميع مشاريع الشركة")} ↗</a></div>
         </div>
       </section>
