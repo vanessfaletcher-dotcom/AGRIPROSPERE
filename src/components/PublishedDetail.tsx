@@ -33,16 +33,16 @@ const divisionLabels: Record<string, string> = {
   investment: "INVESTMENT", partnerships: "PARTNERSHIPS", real_estate: "REAL ESTATE", shipping: "SHIPPING & LOGISTICS",
 };
 function renderStructuredText(raw: string, key: string, forceList = false) {
-  const lines = raw.split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean);
+  const lines = raw.split(String.fromCharCode(10)).map((line) => line.replaceAll(String.fromCharCode(13), "").trim()).filter(Boolean);
   if (forceList && lines.length === 1) {
-    const separator = key === "activities" ? /;\\s*/ : /,\\s*(?=[A-Z])/;
-    const items = lines[0].split(separator).map((item) => item.trim().replace(/[.;,]$/, "")).filter(Boolean);
+    const items = lines[0].split(key === "activities" ? ";" : ",").map((item) => item.trim().replace(/[.;,]$/, "")).filter(Boolean);
     if (items.length > 1) return <ul>{items.map((item, index) => <li key={key + "-forced-" + index}>{item}</li>)}</ul>;
   }
   const blocks: Array<{ type: "paragraph" | "list"; value: string[] }> = [];
   for (const line of lines) {
-    const bullet = /^(?:[-*•] |\\d+[.)] )/.test(line);
-    const value = line.replace(/^(?:[-*•] |\\d+[.)] )/, "");
+    const numbered = line.length > 2 && line[0] >= "0" && line[0] <= "9" && (line[1] === "." || line[1] === ")");
+    const bullet = line.startsWith("- ") || line.startsWith("* ") || line.startsWith("• ") || numbered;
+    const value = bullet ? line.slice(numbered ? 3 : 2).trim() : line;
     if (bullet) {
       const last = blocks[blocks.length - 1];
       if (last?.type === "list") last.value.push(value);
@@ -56,18 +56,19 @@ function renderStructuredText(raw: string, key: string, forceList = false) {
 function videoEmbedUrl(raw: string) {
   try {
     const url = new URL(raw);
-    const host = url.hostname.replace(/^www\\./, "").toLowerCase();
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    const segments = url.pathname.split("/").filter(Boolean);
     if (host === "youtu.be") {
-      const id = url.pathname.split("/").filter(Boolean)[0];
+      const id = segments[0];
       return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
     }
-    if (host.endsWith("youtube.com") || host === "m.youtube.com") {
-      const id = url.searchParams.get("v") || url.pathname.match(/\\/(?:embed|shorts|live)\\/([^/?]+)/)?.[1];
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      const id = url.searchParams.get("v") || (["embed", "shorts", "live"].includes(segments[0]) ? segments[1] : null);
       return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
     }
     if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
-      const id = url.pathname.split("/").filter(Boolean).pop();
-      return id && /^\\d+$/.test(id) ? `https://player.vimeo.com/video/${id}` : null;
+      const id = segments[segments.length - 1];
+      return id && id.length > 0 && Number.isInteger(Number(id)) ? `https://player.vimeo.com/video/${id}` : null;
     }
   } catch {
     return null;
