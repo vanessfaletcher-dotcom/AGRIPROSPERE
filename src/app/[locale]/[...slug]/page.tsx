@@ -2,6 +2,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { InquiryForm } from "@/components/InquiryForm";
+import { PublishedPortfolio } from "@/components/PublishedPortfolio";
+
+export const instant = false;
 import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
 
 const titles: Record<Locale, Record<string, string>> = {
@@ -115,6 +118,8 @@ export default async function GenericPage({
               )}
             </article>
           </div></ScrollReveal>
+          {["projets", "projects", "المشاريع"].includes(key) ? <PublishedPortfolio locale={locale} kind="projects" /> : null}
+          {["actualites", "news", "الأخبار"].includes(key) ? <PublishedPortfolio locale={locale} kind="news" /> : null}
         </div>
       </section>
     </main>
