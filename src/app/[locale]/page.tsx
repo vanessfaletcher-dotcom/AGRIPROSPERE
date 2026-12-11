@@ -130,11 +130,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <p>{copy("Cultiver. Transformer. Construire. Investir. Une vision qui relie les ressources, les savoir-faire et les opportunités.","Cultivate. Process. Build. Invest. A vision connecting resources, expertise and opportunity.","نزرع. نُحوّل. نبني. نستثمر. رؤية تربط الموارد والخبرات والفرص.")}</p>
           </ScrollReveal>
           <StoryJourney steps={[
-            { title: copy("CULTIVER","CULTIVATE","نزرع"), description: copy("La terre et ses ressources","Land and its resources","الأرض ومواردها") },
-            { title: copy("TRANSFORMER","PROCESS","نحوّل"), description: copy("Créer plus de valeur localement","Create more value locally","خلق قيمة أكبر محلياً") },
-            { title: copy("CONSTRUIRE","BUILD","نبني"), description: copy("Des lieux pour vivre et travailler","Places to live and work","أماكن للعيش والعمل") },
-            { title: copy("INVESTIR","INVEST","نستثمر"), description: copy("Faire grandir les possibilités","Grow new possibilities","تنمية الإمكانيات") },
-          ]} />
+            { title: copy("LA GRAINE","THE SEED","البذرة"), description: copy("Le début d’une ambition","The beginning of an ambition","بداية الطموح") },
+            { title: copy("LES RACINES","THE ROOTS","الجذور"), description: copy("Ancrer les idées dans le territoire","Ground ideas in the land","ترسيخ الأفكار في الأرض") },
+            { title: copy("LA POUSSE","THE SHOOT","النبتة"), description: copy("Faire grandir le potentiel","Nurture potential","تنمية الإمكانات") },
+            { title: copy("LA RÉCOLTE","THE HARVEST","الحصاد"), description: copy("Créer une ressource durable","Create lasting resources","خلق موارد مستدامة") },
+            { title: copy("LA TRANSFORMATION","PROCESSING","التحويل"), description: copy("Ajouter de la valeur localement","Add value locally","إضافة القيمة محلياً") },
+            { title: copy("L’INDUSTRIE","INDUSTRY","الصناعة"), description: copy("Relier production et marchés","Connect production and markets","ربط الإنتاج بالأسواق") },
+            { title: copy("L’AVENIR BÂTI","A FUTURE BUILT","مستقبل نبنيه"), description: copy("Investir dans ce qui dure","Invest in what lasts","الاستثمار فيما يدوم") },
+          ]} />>
         </div>
       </section>
 
