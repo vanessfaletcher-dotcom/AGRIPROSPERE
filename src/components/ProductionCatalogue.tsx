@@ -96,6 +96,5 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
     </div>
    </section>)}
   </div></section>
-  </div></section>
  </main>
 }
