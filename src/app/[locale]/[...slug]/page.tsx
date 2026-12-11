@@ -3,6 +3,7 @@ import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
 
 const pageTitles: Record<Locale, Record<string, string>> = {
@@ -126,6 +127,17 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
                 <div className="about-value-row"><b>03</b><div><strong>{locale === "fr" ? "Développement responsable" : locale === "ar" ? "تنمية مسؤولة" : "Responsible development"}</strong><p>{locale === "fr" ? "Considérer les réalités locales et les perspectives futures." : locale === "ar" ? "مراعاة الواقع المحلي وآفاق المستقبل." : "Respecting local realities and future opportunities."}</p></div></div>
               </ScrollReveal></div>
             </section>
+            <section className="about-film-section">
+              <div className="about-section-heading"><ScrollReveal><span className="about-overline">{locale === "fr" ? "LE TERRAIN EN IMAGES" : locale === "ar" ? "مشاهد من الميدان" : "FIELD STORIES IN MOTION"}</span><h2>{locale === "fr" ? "Des idées qui prennent vie." : locale === "ar" ? "أفكار تتحول إلى واقع." : "Ideas brought to life."}</h2><p>{locale === "fr" ? "Une sélection de documentaires et de ressources vidéo sur les filières agricoles, la transformation et les infrastructures en Afrique." : locale === "ar" ? "مجموعة مختارة من الأفلام والموارد المرئية حول الزراعة والتصنيع والبنية التحتية في أفريقيا." : "A curated selection of documentaries and video resources on African agriculture, processing and infrastructure."}</p></ScrollReveal></div>
+              <div className="about-film-grid">
+                {[
+                  {id:"JFaRs8L8QnY",category:"AGROFORESTRY · TANZANIA",title:"Kihamba agroforestry and resilient farming",description:"A documentary look at a traditional multi-layer farming system."},
+                  {id:"Y_O1ObZprp8",category:"INFRASTRUCTURE · NIGERIA",title:"Second Niger Bridge and highway",description:"A field tour of a major bridge and its connecting road infrastructure."},
+                  {id:"Re_NbJHOrmk",category:"AGRO-PROCESSING · BENIN",title:"Palm oil production and local enterprise",description:"A documentary on smallholder harvesting and artisanal processing."}
+                ].map((film,i)=><ScrollReveal key={film.id} delay={i*90}><article className="about-film-card"><div className="about-film-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${film.id}`} title={film.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div><div className="about-film-copy"><span>{film.category}</span><h3>{film.title}</h3><p>{film.description}</p><a href={`https://www.youtube.com/watch?v=${film.id}`} target="_blank" rel="noreferrer">{locale === "fr" ? "Voir la vidéo originale" : locale === "ar" ? "مشاهدة الفيديو الأصلي" : "Watch original video"} ↗</a></div></article></ScrollReveal>)}
+              </div>
+            </section>
+            <div className="about-reviews-wrap"><ClientReviewsSection locale={locale}/></div>
             <section className="about-final-cta"><ScrollReveal><span className="about-overline">{locale === "fr" ? "L’AVENIR SE CONSTRUIT ENSEMBLE" : locale === "ar" ? "نبني المستقبل معاً" : "THE FUTURE IS BUILT TOGETHER"}</span><h2>{locale === "fr" ? "Une idée. Une ambition. Construisons la suite." : locale === "ar" ? "فكرة. طموح. لنصنع الخطوة القادمة." : "An idea. An ambition. Let’s shape what comes next."}</h2><Link className="cta" href={`/${locale}/${t.slugs[8]}`}>{locale === "fr" ? "Entrer en contact" : locale === "ar" ? "تواصل معنا" : "Start a conversation"} ↗</Link></ScrollReveal></section>
           </div>
         ) : categoryDivision ? (
