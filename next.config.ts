@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  cacheComponents: false,
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
