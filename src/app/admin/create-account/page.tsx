@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { registerFirstAdministrator } from "../actions";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
 async function registrationUsed() {
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
