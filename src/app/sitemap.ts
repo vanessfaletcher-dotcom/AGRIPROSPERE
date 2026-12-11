@@ -45,18 +45,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   const [{ data: projects }, { data: articles }] = await Promise.all([
     supabase.from("projects")
-      .select("slug,updated_at,project_translations!inner(locale)")
+      .select("slug,updated_at,project_translations!inner(locale,updated_at)")
       .eq("project_type", "company")
       .eq("status", "published"),
     supabase.from("articles")
-      .select("slug,updated_at,article_translations!inner(locale)")
+      .select("slug,updated_at,article_translations!inner(locale,updated_at)")
       .eq("status", "published"),
   ]);
 
-  const projectLocales = new Map<string, Set<string>>();
+  const projectLocales = new Map<string, Map<string, string | null>>();
   for (const row of projects || []) {
     const translations = Array.isArray(row.project_translations) ? row.project_translations : [];
-    projectLocales.set(row.slug, new Set(translations.map((item) => item.locale)));
+    projectLocales.set(row.slug, new Map(translations.map((item) => [item.locale, item.updated_at ?? null])));
   }
   for (const [slug, available] of projectLocales) {
     const languages = Object.fromEntries(locales
@@ -65,18 +65,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of locales) {
       if (!available.has(locale)) continue;
       const row = (projects || []).find((item) => item.slug === slug);
+      const translationUpdatedAt = available.get(locale);
       pages.push({
         url: `${base}/${locale}/${localizedCollection(locale, "projects")}/${slug}`,
-        lastModified: row?.updated_at ? new Date(row.updated_at) : undefined,
+        lastModified: translationUpdatedAt ? new Date(translationUpdatedAt) : row?.updated_at ? new Date(row.updated_at) : undefined,
         alternates: { languages },
       });
     }
   }
 
-  const articleLocales = new Map<string, Set<string>>();
+  const articleLocales = new Map<string, Map<string, string | null>>();
   for (const row of articles || []) {
     const translations = Array.isArray(row.article_translations) ? row.article_translations : [];
-    articleLocales.set(row.slug, new Set(translations.map((item) => item.locale)));
+    articleLocales.set(row.slug, new Map(translations.map((item) => [item.locale, item.updated_at ?? null])));
   }
   for (const [slug, available] of articleLocales) {
     const languages = Object.fromEntries(locales
@@ -85,9 +86,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of locales) {
       if (!available.has(locale)) continue;
       const row = (articles || []).find((item) => item.slug === slug);
+      const translationUpdatedAt = available.get(locale);
       pages.push({
         url: `${base}/${locale}/${localizedCollection(locale, "news")}/${slug}`,
-        lastModified: row?.updated_at ? new Date(row.updated_at) : undefined,
+        lastModified: translationUpdatedAt ? new Date(translationUpdatedAt) : row?.updated_at ? new Date(row.updated_at) : undefined,
         alternates: { languages },
       });
     }
