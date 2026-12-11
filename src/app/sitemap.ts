@@ -4,8 +4,8 @@ import type { MetadataRoute } from "next";
 const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://agriprospere.vercel.app").replace(/\/$/, "");
 const localizedPages = {
   fr: ["", "a-propos", "agriculture", "immobilier", "projets", "investissement", "partenariats", "actualites", "contact", "productions"],
-  en: ["", "about", "agriculture", "real-estate", "projects", "investment", "partnerships", "news", "contact"],
-  ar: ["", "من-نحن", "الزراعة", "العقارات", "المشاريع", "الاستثمار", "الشراكات", "الأخبار", "اتصل-بنا"],
+  en: ["", "about", "agriculture", "real-estate", "projects", "investment", "partnerships", "news", "contact", "productions"],
+  ar: ["", "من-نحن", "الزراعة", "العقارات", "المشاريع", "الاستثمار", "الشراكات", "الأخبار", "اتصل-بنا", "productions"],
 } as const;
 const locales = ["en", "fr", "ar"] as const;
 const projectDivisions = ["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"] as const;
