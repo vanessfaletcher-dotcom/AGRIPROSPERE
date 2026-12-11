@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { dictionaries, localeNames, type Locale } from "@/lib/i18n";
 
 export function Brand({ inverted = false }: { inverted?: boolean }) {
   return (
-    <a className="brand" href="/" aria-label="AGRIPROSPÈRE">
+    <Link className="brand" href="/" aria-label="AGRIPROSPÈRE">
       <span className="brand-mark">A</span>
       <span className="brand-text">
         <strong style={inverted ? { color: "white" } : undefined}>AGRIPROSPÈRE</strong>
         <small style={inverted ? { color: "rgba(255,255,255,.6)" } : undefined}>FAIRE GRANDIR L’AFRIQUE</small>
       </span>
-    </a>
+    </Link>
   );
 }
 
