@@ -3,7 +3,7 @@ import { dictionaries, type Locale } from "@/lib/i18n";
 const divisions = [
   {
     number: "01",
-    image: "https://images.unsplash.com/photo-1499529112087-3cb3b73eer9d?auto=format&fit=crop&w=1400&q=85",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85",
     title: { en: "Agriculture", fr: "Agriculture", ar: "الزراعة" },
     copy: {
       en: "Cultivating productive land, strengthening agricultural value chains and supporting responsible food systems.",
