@@ -69,6 +69,7 @@ export default async function GenericPage({ params }: { params: Promise<{ locale
   const isNews = ["actualites", "news", "الأخبار"].includes(key);
   const showForm = ["contact", "اتصل-بنا", "partenariats", "partnerships", "الشراكات", "investissement", "investment", "الاستثمار"].includes(key);
   const formCategory = key.includes("parten") || key.includes("الشرا") ? "partnership" : key.includes("invest") || key.includes("الاست") ? "investment" : "general";
+  const isContactPage = ["contact", "اتصل-بنا"].includes(key);
 
   return (
     <main>
@@ -96,6 +97,12 @@ export default async function GenericPage({ params }: { params: Promise<{ locale
           <div className="content-grid">
             <article className="content-card"><h2>{t.vision}</h2><p>{descriptions[locale][key]}</p></article>
             <article className="content-card">
+              {isContactPage ? <div className="contact-direct-details">
+                <h2>{locale === "fr" ? "Contact direct" : locale === "ar" ? "تواصل مباشر" : "Direct contact"}</h2>
+                <a href="tel:+15867010681">+1 (586) 701-0681</a>
+                <a href="https://wa.me/15867010681" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+                <a href="mailto:agriprosperecongoo023@gmail.com">agriprosperecongoo023@gmail.com</a>
+              </div> : null}
               {showForm ? <InquiryForm locale={locale} category={formCategory} /> : (
                 <>
                   <h2>{locale === "fr" ? "Échangeons" : locale === "ar" ? "لنتواصل" : "Let’s connect"}</h2>
