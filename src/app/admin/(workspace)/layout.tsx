@@ -23,7 +23,7 @@ export default async function AdminWorkspaceLayout({ children }: { children: Rea
 
   return <div className="admin-shell">
     <aside className="admin-sidebar">
-      <Link href="/admin" className="admin-sidebar-brand"><span className="admin-brand-mark">A</span><span><strong>AGRIPROSPÈRE</strong><small>CONTENT STUDIO</small></span></Link>
+      <Link href="/admin" className="admin-sidebar-brand"><img className="admin-brand-logo" src="/brand/agriprospere-logo.webp" alt="AGRIPROSPÈRE" /></Link>
       <p className="admin-nav-label">WORKSPACE</p>
       <nav>{navigation.map(([href, label, icon]) => <Link key={href} href={href}><span>{icon}</span>{label}</Link>)}</nav>
       <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Connected as {String(role).replaceAll("_", " ")}<form action={signOutAdmin}><button type="submit">Sign out ↗</button></form></div>
