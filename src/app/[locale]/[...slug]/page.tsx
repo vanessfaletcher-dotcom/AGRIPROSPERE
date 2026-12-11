@@ -12,6 +12,13 @@ const pageTitles: Record<Locale, Record<string, string>> = {
 
 const categorySlugs = ["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"];
 
+const sectorPageDivisions: Record<string, string[]> = {
+  agriculture: ["agriculture", "crop_production", "agribusiness", "agro_processing"],
+  "real-estate": ["real_estate"],
+  investment: ["investment"],
+  partnerships: ["partnerships"],
+};
+
 const descriptions: Record<Locale, Record<string, string>> = {
   fr: {
     "a-propos":"Un groupe engagé dans le développement agricole, immobilier et les partenariats stratégiques en Afrique.",
@@ -52,6 +59,7 @@ export default async function GenericPage({ params }: { params: Promise<{ locale
   const key = slug.join("/");
   const projectPrefix = locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects";
   const categoryDivision = slug.length === 2 && slug[0] === projectPrefix && categorySlugs.includes(slug[1]) ? slug[1] : undefined;
+  const sectorDivisions = sectorPageDivisions[key];
   const projectsIndex = [ "projets", "projects", "المشاريع" ].includes(key);
   const title = categoryDivision
     ? (locale === "fr" ? "Projets · " : locale === "ar" ? "المشاريع · " : "Projects · ") + categoryDivision.replaceAll("_", " ")
@@ -75,6 +83,12 @@ export default async function GenericPage({ params }: { params: Promise<{ locale
           <>
             <div className="content-grid"><article className="content-card"><h2>{t.vision}</h2><p>{descriptions[locale][key]}</p></article></div>
             <PublishedPortfolio locale={locale} kind="projects" />
+          </>
+        ) : sectorDivisions ? (
+          <>
+            <div className="content-grid sector-intro-grid"><article className="content-card"><h2>{t.vision}</h2><p>{descriptions[locale][key]}</p></article></div>
+            {sectorDivisions.map((division) => <PublishedPortfolio key={division} locale={locale} kind="projects" division={division} />)}
+            {showForm ? <div className="content-grid sector-inquiry-grid"><article className="content-card"><InquiryForm locale={locale} category={formCategory} /></article></div> : null}
           </>
         ) : isNews ? (
           <PublishedPortfolio locale={locale} kind="news" />
