@@ -2,9 +2,9 @@ import type { Locale } from "@/lib/i18n";
 
 const films = [
   {
-    id: "0e5w74fbogU",
-    category: { fr: "TRANSFORMATION AGROALIMENTAIRE", en: "AGRO-PROCESSING", ar: "التصنيع الزراعي والغذائي" },
-    title: { fr: "Transformation du manioc en farine", en: "Cassava flour processing", ar: "معالجة الكسافا وإنتاج الدقيق" },
+    id: "bY864fi0Ano",
+    category: { fr: "MANIOC & AGROFORESTERIE", en: "CASSAVA & AGROFORESTRY", ar: "الكسافا والحراجة الزراعية" },
+    title: { fr: "Les productrices de manioc en Côte d’Ivoire", en: "Women cassava growers in Côte d’Ivoire", ar: "مزارعات الكسافا في ساحل العاج" },
     description: {
       fr: "Un aperçu des opérations de transformation qui ajoutent de la valeur aux récoltes locales et rapprochent la production des marchés.",
       en: "A look at processing operations that add value to local harvests and connect agricultural production with market demand.",
@@ -12,9 +12,9 @@ const films = [
     }
   },
   {
-    id: "JFaRs8L8QnY",
-    category: { fr: "AGROFORESTERIE", en: "AGROFORESTRY", ar: "الحراجة الزراعية" },
-    title: { fr: "Agroforesterie Kihamba en Tanzanie", en: "Kihamba agroforestry in Tanzania", ar: "نظام كيحامبا للحراجة الزراعية في تنزانيا" },
+    id: "CIWXTwtES5I",
+    category: { fr: "CAFÉ & CHAÎNES DE VALEUR", en: "COFFEE & VALUE CHAINS", ar: "القهوة وسلاسل القيمة" },
+    title: { fr: "Derrière chaque tasse de café", en: "Behind every cup of coffee", ar: "وراء كل فنجان قهوة" },
     description: {
       fr: "Un film documentaire sur un système agricole diversifié qui associe arbres, cultures et savoir-faire locaux.",
       en: "A documentary on a diverse farming system combining trees, crops and local knowledge in a productive landscape.",
@@ -22,9 +22,9 @@ const films = [
     }
   },
   {
-    id: "Y_O1ObZprp8",
-    category: { fr: "INFRASTRUCTURES & GÉNIE CIVIL", en: "INFRASTRUCTURE & ENGINEERING", ar: "البنية التحتية والهندسة" },
-    title: { fr: "Pont du Niger et voies de raccordement", en: "Second Niger Bridge and connecting roads", ar: "جسر النيجر الثاني والطرق المرتبطة به" },
+    id: "gMg73Ypwb0g",
+    category: { fr: "AQUACULTURE & PÊCHE", en: "AQUACULTURE & FISHERIES", ar: "الاستزراع المائي ومصايد الأسماك" },
+    title: { fr: "Le poisson-chat, une activité porteuse au Nigeria", en: "Catfish is good business in Nigeria", ar: "تربية سمك السلور مشروع واعد في نيجيريا" },
     description: {
       fr: "Une visite documentaire d’un grand ouvrage routier et de ses connexions, illustrant l’importance des infrastructures pour la mobilité.",
       en: "A documentary field tour of a major bridge and its connecting roads, showing how transport infrastructure supports mobility.",
