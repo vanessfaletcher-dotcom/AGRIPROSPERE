@@ -1,3 +1,4 @@
+import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
@@ -58,7 +59,37 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ ok: true }, { status: 201 });
+    let notification = "not_configured";
+    const resendKey = process.env.RESEND_API_KEY;
+    const from = process.env.RESEND_FROM_EMAIL;
+    const to = process.env.INQUIRY_NOTIFICATION_EMAIL;
+    if (resendKey && from && to) {
+      const resend = new Resend(resendKey);
+      const result = await resend.emails.send({
+        from,
+        to,
+        subject: `New AGRIPROSPÈRE inquiry — ${inquiryType}`,
+        text: [
+          `Name: ${body.name}`,
+          `Email: ${body.email}`,
+          `Phone: ${body.phone || "Not provided"}`,
+          `Organisation: ${body.company || "Not provided"}`,
+          `Category: ${inquiryType}`,
+          `Language: ${body.locale}`,
+          "",
+          "Message:",
+          body.message,
+        ].join("\\n"),
+      });
+      if (result.error) {
+        console.error("Inquiry notification failed", { name: result.error.name, message: result.error.message });
+        notification = "failed";
+      } else {
+        notification = "sent";
+      }
+    }
+
+    return NextResponse.json({ ok: true, notification }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid inquiry" }, { status: 400 });
