@@ -1,7 +1,7 @@
 import { saveProject } from "../../actions";
 
 type Translation = { locale: string; title?: string; summary?: string; description?: string; objectives?: string; activities?: string; seo_title?: string; seo_description?: string };
-type Project = { id?: string; slug?: string; division?: string; country?: string | null; location?: string | null; status?: string; is_featured?: boolean; sort_order?: number };
+type Project = { id?: string; slug?: string; division?: string; country?: string | null; location?: string | null; featured_image_path?: string | null; status?: string; is_featured?: boolean; sort_order?: number };
 
 export function ProjectFields({ project = {}, translations = [] }: { project?: Project; translations?: Translation[] }) {
   const byLocale = Object.fromEntries(translations.map((item) => [item.locale, item])) as Record<string, Translation>;
@@ -11,7 +11,7 @@ export function ProjectFields({ project = {}, translations = [] }: { project?: P
       <label>Project slug<input name="slug" required defaultValue={project.slug ?? ""} placeholder="harvest-corridor" /></label>
       <label>Business division<select name="division" defaultValue={project.division ?? "agriculture"}><option value="agriculture">Agriculture & agro-industry</option><option value="real_estate">Real estate</option></select></label>
       <label>Country<input name="country" defaultValue={project.country ?? "Republic of the Congo"} /></label>
-      <label>Location<input name="location" defaultValue={project.location ?? ""} placeholder="City / region" /></label>
+      <label>Location<input name="location" defaultValue={project.location ?? ""} placeholder="City / region" /></label>\n      <label>Featured image URL or storage path<input name="featured_image_path" defaultValue={project.featured_image_path ?? ""} placeholder="https://… or projects/slug/cover.webp" /></label>
       <label>Workflow status<select name="status" defaultValue={project.status ?? "draft"}><option value="draft">Draft</option><option value="review">In review</option><option value="approved">Approved</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
       <label>Display order<input type="number" name="sort_order" defaultValue={project.sort_order ?? 0} /></label>
     </div>
