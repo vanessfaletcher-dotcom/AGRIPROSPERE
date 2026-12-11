@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function AdminPage() {
   return (
     <main style={{ minHeight:"100vh",background:"#0A251B",color:"white",display:"grid",placeItems:"center",padding:20 }}>
@@ -5,7 +7,7 @@ export default function AdminPage() {
         <div className="kicker">ADMINISTRATION AGRIPROSPÈRE</div>
         <h1 style={{ fontFamily:"Georgia,serif",fontSize:48 }}>Espace sécurisé</h1>
         <p style={{ color:"rgba(255,255,255,.72)" }}>L’authentification Supabase, les rôles et les modules de gestion doivent être configurés avec les identifiants de production.</p>
-        <a className="cta" href="/fr">Retour au site</a>
+        <Link className="cta" href="/en">Retour au site</Link>
       </div>
     </main>
   );
