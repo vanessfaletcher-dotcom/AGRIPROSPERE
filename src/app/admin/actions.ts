@@ -161,6 +161,56 @@ export async function updateMediaAsset(form: FormData) {
   revalidatePath("/admin/media");
 }
 
+export async function publishApprovedMedia(form: FormData) {
+  const { supabase, user } = await requireAdmin(["super_admin", "administrator", "content_manager"]);
+  const id = value(form, "id");
+  if (!id) throw new Error("A media asset is required.");
+
+  const { data: asset, error: lookupError } = await supabase
+    .from("media_assets")
+    .select("id, storage_bucket, storage_path, media_type, approval_status, is_public")
+    .eq("id", id)
+    .single();
+  if (lookupError || !asset) throw new Error("Media asset could not be found.");
+  if (asset.storage_bucket !== "company-private" || asset.media_type !== "image" || asset.approval_status !== "approved" || asset.is_public) {
+    throw new Error("Only approved, private image assets can be published to the website.");
+  }
+
+  const { data: file, error: downloadError } = await supabase.storage
+    .from("company-private")
+    .download(asset.storage_path);
+  if (downloadError || !file) throw new Error(downloadError?.message ?? "Private media download failed.");
+
+  const originalName = asset.storage_path.split("/").pop() ?? "image";
+  const safeName = originalName.replace(/^[a-f0-9-]{36}-/, "").replace(/[^a-zA-Z0-9._-]/g, "-").slice(-100) || "image";
+  const destination = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}-${safeName}`;
+  const { error: uploadError } = await supabase.storage
+    .from("site-media")
+    .upload(destination, file, { contentType: file.type || "application/octet-stream", cacheControl: "3600", upsert: false });
+  if (uploadError) throw new Error(uploadError.message);
+
+  const { error: updateError } = await supabase.from("media_assets").update({
+    storage_bucket: "site-media",
+    storage_path: destination,
+    is_public: true,
+  }).eq("id", id).eq("approval_status", "approved").eq("is_public", false);
+  if (updateError) {
+    await supabase.storage.from("site-media").remove([destination]);
+    throw new Error(updateError.message);
+  }
+
+  const { error: auditError } = await supabase.from("admin_audit_logs").insert({
+    actor_user_id: user.id,
+    action: "media.published",
+    entity_type: "media_asset",
+    entity_id: id,
+    details: { from_bucket: "company-private", to_bucket: "site-media", storage_path: destination },
+  });
+  if (auditError) throw new Error("Media was published, but its audit entry could not be saved. Please notify the administrator.");
+  revalidatePath("/admin/media");
+  revalidatePath("/", "layout");
+}
+
 export async function signOutAdmin() {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
