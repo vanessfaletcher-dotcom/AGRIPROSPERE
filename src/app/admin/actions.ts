@@ -24,9 +24,9 @@ function optional(form: FormData, key: string) {
 function optionalDate(form: FormData, key: string) {
   const date = optional(form, key);
   if (!date) return null;
-  const parsed = new Date(\`${date}T00:00:00.000Z\`);
+  const parsed = new Date(date + "T00:00:00.000Z");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
-    throw new Error(\`Please provide a valid \${key.replaceAll("_", " ")}.\`);
+    throw new Error("Please provide a valid " + key.replaceAll("_", " ") + ".");
   }
   return date;
 }
