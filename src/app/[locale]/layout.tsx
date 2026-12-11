@@ -4,6 +4,9 @@ import { Footer, Header } from "@/components/SiteChrome";
 import { DocumentLocale } from "@/components/DocumentLocale";
 import { isLocale, type Locale } from "@/lib/i18n";
 
+// This locale shell reads route params and synchronizes the document language.
+export const instant = false;
+
 export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   return params.then(({ locale }) => {
     if (!isLocale(locale)) return { title: "AGRIPROSPÈRE" };
