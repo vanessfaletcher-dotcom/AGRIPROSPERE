@@ -309,3 +309,36 @@ export async function registerFirstAdministrator(form: FormData) {
   if (!created.ok) throw new Error(result.msg || result.message || result.error_description || "Administrator registration failed.");
   redirect("/admin/login?setup=complete");
 }
+
+
+export async function saveClientReview(form: FormData) {
+  const { supabase, user } = await requireAdmin(["super_admin", "administrator", "content_manager", "project_manager"]);
+  const id = value(form, "id");
+  const reviewer_name = value(form, "reviewer_name");
+  const review_text = value(form, "review_text");
+  const rating = Number(value(form, "rating") || "5");
+  const status = value(form, "status");
+  const source_url = optionalHttpUrl(form, "source_url");
+  if (reviewer_name.length < 2 || review_text.length < 20 || review_text.length > 2000) throw new Error("Add a client name and a review between 20 and 2,000 characters.");
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5 || !["pending","approved","rejected","archived"].includes(status)) throw new Error("Choose a valid rating and review status.");
+  if (status === "approved" && (!source_url || !value(form,"verification_note"))) throw new Error("Approved reviews need a public source URL and a verification note.");
+  const payload = {
+    reviewer_name, reviewer_role: optional(form,"reviewer_role"), reviewer_organization: optional(form,"reviewer_organization"),
+    reviewer_location: optional(form,"reviewer_location"), rating, review_text, source_url,
+    source_label: optional(form,"source_label"), verification_note: optional(form,"verification_note"),
+    status, is_verified: status === "approved" && form.get("is_verified") === "on",
+    display_order: Number.parseInt(value(form,"display_order") || "0",10),
+    project_id: optional(form,"project_id"),
+    updated_at: new Date().toISOString(),
+  };
+  if (id) {
+    const {error}=await supabase.from("client_reviews").update(payload).eq("id",id);
+    if(error) throw new Error(error.message);
+  } else {
+    const {error}=await supabase.from("client_reviews").insert(payload);
+    if(error) throw new Error(error.message);
+  }
+  await supabase.from("admin_audit_logs").insert({actor_user_id:user.id,action:id?"client_review.updated":"client_review.created",entity_type:"client_review",entity_id:id||reviewer_name,details:{status}});
+  revalidatePath("/admin/reviews"); revalidatePath("/en"); revalidatePath("/fr"); revalidatePath("/ar");
+  redirect("/admin/reviews?saved=1");
+}
