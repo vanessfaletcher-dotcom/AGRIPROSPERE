@@ -458,3 +458,14 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
 .journey-step.is-active{border-color:rgba(112,169,107,.72);background:rgba(112,169,107,.14)}
 @media(max-width:760px){.growth-plant{width:88vw;height:82%;bottom:6%}.growth-art-label{font-size:8px;right:14px;top:14px}.story-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-step{padding:16px 13px}.journey-visual-caption{left:18px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){.journey-scene,.growth-stem,.growth-root,.growth-leaf,.growth-fruit,.growth-seed{transition:none!important}.growth-leaf{opacity:1;transform:none}.growth-fruit{opacity:1;transform:none}}
+
+
+/* Reduced-motion users still receive a complete, static growth illustration. */
+@media(prefers-reduced-motion:reduce){
+  .growth-art{--growth-progress:1!important}
+  .growth-seed{opacity:0!important}
+  .growth-leaf{opacity:1!important;transform:none!important}
+  .growth-fruit{opacity:1!important;transform:none!important}
+  .journey-scene{opacity:1!important;transform:none!important}
+  .journey-scene:not(:first-child){display:none!important}
+}
