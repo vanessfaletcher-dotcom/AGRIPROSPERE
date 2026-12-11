@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { InquiryForm } from "@/components/InquiryForm";
 import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
 
@@ -108,7 +110,7 @@ export default async function GenericPage({
                 <>
                   <h2>{locale === "fr" ? "Contenu vérifié requis" : locale === "en" ? "Verified content required" : "مطلوب محتوى موثق"}</h2>
                   <p>{locale === "fr" ? "Cette section est structurée pour accueillir les informations approuvées par la direction. Aucun chiffre, document ou accomplissement non vérifié n’est présenté publiquement." : locale === "en" ? "This section is structured to publish information approved by management. No unverified figures, documents or achievements are presented publicly." : "هذه الصفحة جاهزة لنشر المعلومات المعتمدة من الإدارة، ولا يعرض أي رقم أو وثيقة أو إنجاز غير موثق."}</p>
-                  <a className="text-link" href={`/${locale}/${t.slugs[8]}`}>{t.nav[8]} →</a>
+                  <Link className="text-link" href={`/${locale}/${t.slugs[8]}`}>{t.nav[8]} →</Link>
                 </>
               )}
             </article>
