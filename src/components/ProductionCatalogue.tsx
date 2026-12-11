@@ -1,6 +1,21 @@
 import { productionGroups, productionCount } from "@/data/production-catalog";
 import type { Locale } from "@/lib/i18n";
 
+const fieldVideos = [
+ {id:"UanIO5AbSOI",title:"AgriHub Congo — industrial processing project",category:"Agro-processing · Republic of the Congo",description:"Seed processing, industrial infrastructure, storage and logistics."},
+ {id:"PAXyE6z7Faw",title:"Agricultural machinery shipment to Congo",category:"Agricultural logistics · Togo to Republic of the Congo",description:"Behind-the-scenes coverage of machinery shipment preparation and logistics."},
+ {id:"rMogCz5N_-8",title:"Nigeria’s large-scale farming and food production",category:"Crops · livestock · food processing · Nigeria",description:"A broad documentary following several agricultural value chains."},
+ {id:"awI5kSu9DhE",title:"African harvests and export crops",category:"Cashew · sesame · cotton · vanilla · Africa",description:"A documentary covering diverse African harvests and commercial crops."},
+ {id:"JFaRs8L8QnY",title:"Kihamba agroforestry in Tanzania",category:"Bananas · coffee · mixed farming · Tanzania",description:"FAO film on a traditional multi-layer forest garden and its production system."},
+ {id:"jG_-e7y9F34",title:"Nsima and maize traditions in Malawi",category:"Maize · grain processing · Malawi",description:"UNESCO film documenting maize preparation, milling and food traditions."},
+ {id:"Re_NbJHOrmk",title:"West African women and traditional palm oil",category:"Oil palm · processing · Benin",description:"A documentary on smallholder palm-fruit harvesting and women-led artisanal processing."},
+ {id:"K8JKPVPBQSg",title:"Rice farming documentary",category:"Rice · crop production",description:"A documentary feature on rice production and farming practices."},
+ {id:"ZP7pCjHCm1E",title:"Mechanised land preparation and harvest services",category:"Farm mechanisation · field operations",description:"Field footage covering mechanised land preparation and harvesting."},
+ {id:"0e5w74fbogU",title:"Cassava flour processing facility",category:"Cassava · agro-processing",description:"Processing-focused footage related to cassava flour production."},
+ {id:"6rlckDZSzFw",title:"Fishing community cooperative development",category:"Fisheries · community enterprise",description:"Field coverage of fisheries and cooperative development."},
+ {id:"x91aBym8iVw",title:"River corridors and inland waterway transport",category:"Waterways · logistics",description:"Video coverage of inland waterway transport and river logistics."}
+];
+
 export function ProductionCatalogue({locale}:{locale:Locale}) {
  const fr=locale==="fr";
  return <main>
@@ -8,9 +23,11 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
 
   <section className="section production-video-section"><div className="container">
    <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / FILMS DE TERRAIN</div><h2>{fr?"Voir les filières en action":"See the work in action"}</h2><p>{fr?"Aperçus vidéo de projets agricoles, industriels et logistiques documentés en Afrique.":"Video previews from documented agricultural, industrial and logistics projects in Africa."}</p></div></div>
-   <div className="production-video-grid">
-    <article className="production-video-card"><a className="production-video-frame" href="https://www.youtube.com/watch?v=UanIO5AbSOI" target="_blank" rel="noreferrer"><img src="https://img.youtube.com/vi/UanIO5AbSOI/hqdefault.jpg" alt="AgriHub Congo industrial project video preview"/><span className="video-play">▶</span></a><div className="production-video-copy"><span className="kicker">LOUDIMA · REPUBLIC OF THE CONGO</span><h3>AgriHub Congo — industrial processing project</h3><p>Project film describing the seed-processing facility, industrial infrastructure, storage and logistics delivered for the AgriHub project.</p><a href="https://www.youtube.com/watch?v=UanIO5AbSOI" target="_blank" rel="noreferrer">Watch source video ↗</a></div></article>
-    <article className="production-video-card"><a className="production-video-frame" href="https://www.youtube.com/watch?v=PAXyE6z7Faw" target="_blank" rel="noreferrer"><img src="https://img.youtube.com/vi/PAXyE6z7Faw/hqdefault.jpg" alt="Agricultural machinery shipment video preview"/><span className="video-play">▶</span></a><div className="production-video-copy"><span className="kicker">LOMÉ → POINTE-NOIRE</span><h3>Agricultural machinery shipment to Congo</h3><p>Behind-the-scenes logistics coverage following the preparation and shipment of agricultural machinery from Togo to Pointe-Noire.</p><a href="https://www.youtube.com/watch?v=PAXyE6z7Faw" target="_blank" rel="noreferrer">Watch source video ↗</a></div></article>
+   <div className="production-video-grid production-video-embed-grid">
+    {fieldVideos.map(video=><article className="production-video-card" key={video.id}>
+     <div className="production-video-embed"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>
+     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p><a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">Open original video ↗</a></div>
+    </article>)}
    </div>
    <div className="production-source-note"><strong>{fr?"Construction et infrastructures":"Construction and infrastructure"}:</strong> {fr?"La galerie officielle du Parc Agro de Bukanga-Lonzo documente les travaux de silos, de moulins, de serres et les équipes sur site.":"The official Parc Agro Bukanga-Lonzo gallery documents silo, mill and greenhouse construction, including workers on site."} <a href="https://www.parcagro.com/index.php/gallery?id=376" target="_blank" rel="noreferrer">{fr?"Voir la galerie source":"Open source gallery"} ↗</a></div>
   </div></section>
@@ -22,14 +39,6 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
       <div className="division-media" style={{backgroundImage:`url("${group.image}")`,minHeight:190}}/>
       <div className="division-content"><span className="kicker">{String(j+1).padStart(2,"0")} / {group.title}</span><h3>{item}</h3><p>{fr?"Production, collecte, conditionnement et valorisation selon les besoins des marchés locaux et régionaux.":"Production, harvesting, handling and value addition adapted to local and regional markets."}</p></div>
      </article>)}
-    </div>
-    <div className="content-card" style={{marginTop:24}}>
-     <h3>{fr?"Vidéos de terrain":"Field videos"} · {group.title}</h3>
-     <p>{fr?"Accéder à des reportages et démonstrations filmées sur cette filière. Vérifier la durée et le contexte de chaque vidéo avant publication.":"Explore real-world field reports and demonstrations for this sector. Check each video's runtime and context before featuring it."}</p>
-     <div className="cta-band-actions">
-      <a className="text-link" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(group.title+" farming production documentary 3 minutes")}`} target="_blank" rel="noreferrer">{fr?"Rechercher des reportages":"Find field documentaries"} ↗</a>
-      <a className="text-link" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(group.title+" farm workers harvest processing")}`} target="_blank" rel="noreferrer">{fr?"Voir les pratiques de terrain":"See field practices"} ↗</a>
-     </div>
     </div>
    </section>)}
   </div></section>
