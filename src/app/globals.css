@@ -413,3 +413,8 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
 .published-project-card:hover h3,.published-article-card:hover h3{color:var(--growth)}
 .published-project-card:focus-visible,.published-article-card:focus-visible{outline:3px solid var(--growth);outline-offset:4px}
 @media(max-width:640px){.published-detail-image{aspect-ratio:4/3;border-radius:14px}.published-detail-body{font-size:16px}}
+
+.media-upload-form{gap:18px}
+.media-upload-form input[type=file]{max-width:100%;padding:12px;border:1px dashed rgba(18,59,42,.28);border-radius:12px;background:rgba(220,232,216,.28)}
+.media-upload-form .admin-form-feedback{margin:0;font-size:13px;color:var(--forest)}
+.media-upload-form button:disabled{opacity:.6;cursor:wait}
