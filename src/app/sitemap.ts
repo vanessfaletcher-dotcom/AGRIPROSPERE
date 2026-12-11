@@ -1,14 +1,27 @@
 import type { MetadataRoute } from "next";
 
+const base = process.env.NEXT_PUBLIC_SITE_URL || "https://agriprosper.com";
+const localizedPages = {
+  fr: ["", "a-propos", "agriculture", "immobilier", "projets", "investissement", "partenariats", "actualites", "contact"],
+  en: ["", "about", "agriculture", "real-estate", "projects", "investment", "partnerships", "news", "contact"],
+  ar: ["", "من-نحن", "الزراعة", "العقارات", "المشاريع", "الاستثمار", "الشراكات", "الأخبار", "اتصل-بنا"],
+} as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const pages = ["", "a-propos", "agriculture", "immobilier", "projets", "investissement", "partenariats", "actualites", "contact"];
-  const enPages = ["", "about", "agriculture", "real-estate", "projects", "investment", "partnerships", "news", "contact"];
-  const arPages = ["", "من-نحن", "الزراعة", "العقارات", "المشاريع", "الاستثمار", "الشراكات", "الأخبار", "اتصل-بنا"];
-  const entries = [
-    ...pages.map((page) => ({ url: `${base}/fr${page ? `/${page}` : ""}`, lastModified: new Date(), alternates: { languages: {} } })),
-    ...enPages.map((page) => ({ url: `${base}/en${page ? `/${page}` : ""}`, lastModified: new Date(), alternates: { languages: {} } })),
-    ...arPages.map((page) => ({ url: `${base}/ar${page ? `/${page}` : ""}`, lastModified: new Date(), alternates: { languages: {} } })),
-  ];
-  return entries;
+  const pages = localizedPages.en.map((_, index) => {
+    const languages = Object.fromEntries(
+      (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => {
+        const slug = localizedPages[locale][index];
+        return [locale, `${base}/${locale}${slug ? `/${slug}` : ""}`];
+      }),
+    );
+    return (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => {
+      const slug = localizedPages[locale][index];
+      return {
+        url: `${base}/${locale}${slug ? `/${slug}` : ""}`,
+        alternates: { languages },
+      };
+    });
+  }).flat();
+  return pages;
 }
