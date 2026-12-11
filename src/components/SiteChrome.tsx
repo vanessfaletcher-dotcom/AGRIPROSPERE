@@ -24,10 +24,6 @@ export function Header({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     const updateScrollState = () => {
       document.documentElement.dataset.scrolled = window.scrollY > 24 ? "true" : "false";
     };
@@ -37,6 +33,7 @@ export function Header({ locale }: { locale: Locale }) {
   }, []);
 
   function changeLocale(next: Locale) {
+    setOpen(false);
     const parts = pathname.split("/").filter(Boolean);
     parts[0] = next;
     router.push(`/${parts.join("/")}`);
