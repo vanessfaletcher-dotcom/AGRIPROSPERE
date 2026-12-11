@@ -21,6 +21,25 @@ function value(form: FormData, key: string) {
 function optional(form: FormData, key: string) {
   return value(form, key) || null;
 }
+function optionalDate(form: FormData, key: string) {
+  const date = optional(form, key);
+  if (!date) return null;
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00.000Z`))) {
+    throw new Error(`Please provide a valid ${key.replaceAll("_", " ")}.`);
+  }
+  return date;
+}
+function optionalHttpUrl(form: FormData, key: string) {
+  const raw = optional(form, key);
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error();
+  } catch {
+    throw new Error(`Please provide a valid web URL for ${key.replaceAll("_", " ")}.`);
+  }
+  return raw;
+}
 
 export async function saveProject(form: FormData) {
   const { supabase, user } = await requireAdmin(["super_admin", "administrator", "content_manager", "project_manager"]);
@@ -28,13 +47,31 @@ export async function saveProject(form: FormData) {
   const slug = value(form, "slug").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
   const division = value(form, "division");
   const status = value(form, "status");
-  if (!slug || !["agriculture", "real_estate"].includes(division) || !["draft", "review", "approved", "published", "archived"].includes(status)) {
-    throw new Error("Please provide a valid slug, division and workflow status.");
+  const allowedDivisions = ["agriculture", "real_estate", "shipping", "crop_production", "agribusiness", "agro_processing", "investment", "partnerships", "infrastructure", "fisheries"];
+  if (!slug || !allowedDivisions.includes(division) || !["draft", "review", "approved", "published", "archived"].includes(status)) {
+    throw new Error("Please provide a valid project slug, category and workflow status.");
   }
+  const projectStartDate = optionalDate(form, "project_start_date");
+  const projectCompletionDate = optionalDate(form, "project_completion_date");
+  if (projectStartDate && projectCompletionDate && projectCompletionDate < projectStartDate) {
+    throw new Error("Project completion date cannot be earlier than its start / award date.");
+  }
+  const videoUrl = optionalHttpUrl(form, "project_video_url");
+  const sortOrder = Number.parseInt(value(form, "sort_order") || "0", 10);
+  if (!Number.isFinite(sortOrder)) throw new Error("Display order must be a whole number.");
   const payload = {
-    slug, division, country: optional(form, "country"), location: optional(form, "location"), featured_image_path: optional(form, "featured_image_path"),
+    slug, division, project_type: "company",
+    country: optional(form, "country"),
+    location: optional(form, "location"),
+    featured_image_path: optional(form, "featured_image_path"),
+    project_start_date: projectStartDate,
+    project_completion_date: projectCompletionDate,
+    project_video_url: videoUrl,
+    project_video_path: optional(form, "project_video_path"),
+    image_source_url: optionalHttpUrl(form, "image_source_url"),
+    editorial_notes: optional(form, "editorial_notes"),
     status, is_featured: form.get("is_featured") === "on",
-    sort_order: Number(value(form, "sort_order") || 0),
+    sort_order: sortOrder,
     published_at: status === "published" ? new Date().toISOString() : null,
   };
   let projectId = id;
