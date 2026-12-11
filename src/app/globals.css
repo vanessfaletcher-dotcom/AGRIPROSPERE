@@ -469,3 +469,20 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
   .journey-scene{opacity:1!important;transform:none!important}
   .journey-scene:not(:first-child){display:none!important}
 }
+
+
+/* Photographic, nature-led story sequence */
+.journey-visual-real{position:relative;min-height:clamp(420px,58vw,680px);overflow:hidden;border:1px solid rgba(220,232,216,.16);border-radius:26px;background:#14291e;box-shadow:0 28px 90px rgba(0,0,0,.24)}
+.journey-visual-real .journey-scene-stack{position:absolute;inset:0}
+.journey-visual-real .journey-photo{background-size:cover;background-repeat:no-repeat;filter:saturate(.88) contrast(1.06);transform:scale(1.09);transition:opacity 1.1s ease,transform 2.4s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
+.journey-visual-real .journey-photo.is-visible{opacity:1;transform:scale(1);filter:saturate(1.02) contrast(1.04)}
+.journey-visual-real .journey-photo-0,.journey-visual-real .journey-photo-1{background-size:cover}
+.journey-film-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.journey-visual-real .journey-visual-index,.journey-visual-real .journey-visual-caption,.journey-visual-credit{position:absolute;z-index:3;color:#fff}
+.journey-visual-real .journey-visual-index{top:24px;left:26px;font-size:11px;letter-spacing:.18em}
+.journey-visual-real .journey-visual-caption{left:28px;bottom:54px;max-width:80%;font:500 clamp(32px,5vw,64px)/.98 Georgia,serif;letter-spacing:-.035em;text-shadow:0 3px 28px rgba(0,0,0,.3)}
+.journey-visual-credit{right:24px;bottom:25px;font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.72)}
+.journey-track{height:2px;margin:18px 0 0;background:rgba(220,232,216,.18);overflow:hidden}
+.journey-track-fill{height:100%;background:var(--growth);transition:width .65s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:760px){.journey-visual-real{min-height:440px;border-radius:18px}.journey-visual-real .journey-visual-caption{left:18px;bottom:52px;max-width:90%;font-size:38px}.journey-visual-real .journey-visual-index{left:18px;top:18px}.journey-visual-credit{right:18px;bottom:18px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.journey-visual-real .journey-photo,.journey-track-fill{transition:none!important}.journey-visual-real .journey-photo{transform:none!important}.journey-visual-real .journey-photo:not(:first-child){display:none!important}}
