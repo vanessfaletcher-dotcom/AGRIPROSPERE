@@ -35,6 +35,14 @@ export function Header({ locale }: { locale: Locale }) {
   function changeLocale(next: Locale) {
     setOpen(false);
     const parts = pathname.split("/").filter(Boolean);
+    const current = parts[0];
+    const currentLocale = current === "fr" || current === "en" || current === "ar" ? current : locale;
+    const currentSlugs = dictionaries[currentLocale].slugs as readonly string[];
+    const nextSlugs = dictionaries[next].slugs as readonly string[];
+    if (parts.length > 1) {
+      const pageIndex = currentSlugs.indexOf(parts[1]);
+      if (pageIndex >= 0) parts[1] = nextSlugs[pageIndex];
+    }
     parts[0] = next;
     router.push(`/${parts.join("/")}`);
   }
