@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { productionGroups, productionCount } from "@/data/production-catalog";
 import type { Locale } from "@/lib/i18n";
 
@@ -87,7 +88,7 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
     <div className="section-heading"><div><div className="kicker">0{i+1} / AGRIPROSPÈRE</div><h2>{group.title}</h2></div><span className="section-index">{group.items.length} {fr?"filières":"items"}</span></div>
     <div className="division-grid">
      {group.items.map((item,j)=><article className="division-card" key={item}>
-      <img className="division-media" src={`https://loremflickr.com/900/650/${item.imageQuery}`} alt={`${item.name} farming and production`} loading="lazy" decoding="async" />
+      <Image unoptimized width={900} height={650} className="division-media" src={`https://loremflickr.com/900/650/${item.imageQuery}`} alt={`${item.name} farming and production`} loading="lazy" />
       <div className="division-content"><span className="kicker">{String(j+1).padStart(2,"0")} / {group.title}</span><h3>{item.name}</h3><p>{fr?"Production, collecte, conditionnement et valorisation selon les besoins des marchés locaux et régionaux.":"Production, harvesting, handling and value addition adapted to local and regional markets."}</p></div>
      </article>)}
     </div>

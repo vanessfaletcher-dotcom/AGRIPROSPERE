@@ -321,12 +321,20 @@ export async function saveClientReview(form: FormData) {
   const source_url = optionalHttpUrl(form, "source_url");
   if (reviewer_name.length < 2 || review_text.length < 20 || review_text.length > 2000) throw new Error("Add a client name and a review between 20 and 2,000 characters.");
   if (!Number.isInteger(rating) || rating < 1 || rating > 5 || !["pending","approved","rejected","archived"].includes(status)) throw new Error("Choose a valid rating and review status.");
-  if (status === "approved" && (!source_url || !value(form,"verification_note"))) throw new Error("Approved reviews need a public source URL and a verification note.");
+  let wasAlreadyApproved = false;
+  if (id) {
+    const { data: existingReview, error: existingReviewError } = await supabase.from("client_reviews").select("status").eq("id", id).maybeSingle();
+    if (existingReviewError) throw new Error(existingReviewError.message);
+    wasAlreadyApproved = existingReview?.status === "approved";
+  }
+  if (status === "approved" && !wasAlreadyApproved && (!source_url || !value(form,"verification_note"))) {
+    throw new Error("Newly approved reviews need a public source URL and a verification note.");
+  }
   const payload = {
     reviewer_name, reviewer_role: optional(form,"reviewer_role"), reviewer_organization: optional(form,"reviewer_organization"),
     reviewer_location: optional(form,"reviewer_location"), rating, review_text, source_url,
     source_label: optional(form,"source_label"), verification_note: optional(form,"verification_note"),
-    status, is_verified: status === "approved" && form.get("is_verified") === "on",
+    status, is_verified: status === "approved" && Boolean(source_url && value(form,"verification_note")) && form.get("is_verified") === "on",
     display_order: Number.parseInt(value(form,"display_order") || "0",10),
     project_id: optional(form,"project_id"),
     updated_at: new Date().toISOString(),

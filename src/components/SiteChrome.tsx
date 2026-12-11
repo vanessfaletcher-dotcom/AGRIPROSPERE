@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { dictionaries, localeNames, type Locale } from "@/lib/i18n";
 
 export function Brand({ inverted = false, locale }: { inverted?: boolean; locale: Locale }) {
   return (
     <Link className={`brand${inverted ? " brand-inverted" : ""}`} href={`/${locale}`} aria-label="AGRIPROSPÈRE">
-      <img src="/brand/agriprospere-logo.svg" alt="AGRIPROSPÈRE — Cultiver aujourd’hui, nourrir demain" className="brand-logo" />
+      <Image src="/brand/agriprospere-logo.svg" alt="AGRIPROSPÈRE — Cultiver aujourd’hui, nourrir demain" width={320} height={160} className="brand-logo" />
     </Link>
   );
 }

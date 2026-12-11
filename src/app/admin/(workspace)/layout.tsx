@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { signOutAdmin } from "../actions";
@@ -24,7 +25,7 @@ export default async function AdminWorkspaceLayout({ children }: { children: Rea
 
   return <div className="admin-shell">
     <aside className="admin-sidebar">
-      <Link href="/admin" className="admin-sidebar-brand"><img className="admin-brand-logo" src="/brand/agriprospere-logo.webp" alt="AGRIPROSPÈRE" /></Link>
+      <Link href="/admin" className="admin-sidebar-brand"><Image className="admin-brand-logo" src="/brand/agriprospere-logo.webp" alt="AGRIPROSPÈRE" width={320} height={160} /></Link>
       <p className="admin-nav-label">WORKSPACE</p>
       <nav>{navigation.map(([href, label, icon]) => <Link key={href} href={href}><span>{icon}</span>{label}</Link>)}</nav>
       <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Connected as {String(role).replaceAll("_", " ")}<form action={signOutAdmin}><button type="submit">Sign out ↗</button></form></div>
