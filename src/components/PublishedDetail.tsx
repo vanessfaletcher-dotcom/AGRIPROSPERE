@@ -12,6 +12,19 @@ type Translation = {
   body?: string | null;
 };
 
+const divisionLabels: Record<string, string> = {
+  agribusiness: "AGRIBUSINESS",
+  agriculture: "AGRICULTURE",
+  agro_processing: "AGRO-PROCESSING",
+  crop_production: "CROP PRODUCTION",
+  fisheries: "FISHERIES",
+  infrastructure: "INFRASTRUCTURE",
+  investment: "INVESTMENT",
+  partnerships: "PARTNERSHIPS",
+  real_estate: "REAL ESTATE",
+  shipping: "SHIPPING & LOGISTICS",
+};
+
 export async function PublishedDetail({
   locale,
   slug,
@@ -31,13 +44,14 @@ export async function PublishedDetail({
     ? (locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects")
     : (locale === "fr" ? "actualites" : locale === "ar" ? "الأخبار" : "news");
   const backLabel = isProject
-    ? (locale === "fr" ? "Tous les projets" : locale === "ar" ? "كل المشاريع" : "All projects")
+    ? (locale === "fr" ? "Tous les projets" : locale === "ar" ? "كل المشاريع" : "All company projects")
     : (locale === "fr" ? "Toutes les actualités" : locale === "ar" ? "كل الأخبار" : "All news");
 
   if (isProject) {
     const { data, error } = await supabase
       .from("projects")
-      .select("id,slug,division,country,location,featured_image_path,project_translations!inner(title,summary,description,objectives,locale)")
+      .select("id,slug,division,country,location,featured_image_path,project_video_url,project_video_path,project_translations!inner(title,summary,description,objectives,locale)")
+      .eq("project_type", "company")
       .eq("slug", slug)
       .eq("status", "published")
       .eq("project_translations.locale", locale)
@@ -48,6 +62,7 @@ export async function PublishedDetail({
       ? data.project_translations[0]
       : data.project_translations;
     if (!translation) notFound();
+    const videoSource = data.project_video_url || data.project_video_path;
 
     return (
       <main className="published-detail">
@@ -55,7 +70,7 @@ export async function PublishedDetail({
           <Link className="text-link" href={`/${locale}/${collection}`}>← {backLabel}</Link>
           <header className="published-detail-heading">
             <span className="kicker">
-              {data.division === "real_estate" ? "REAL ESTATE" : "AGRICULTURE"}
+              {divisionLabels[data.division] || data.division.toUpperCase()}
               {" · "}
               {data.location || data.country || "AFRICA"}
             </span>
@@ -69,6 +84,13 @@ export async function PublishedDetail({
               aria-label={translation.title}
               style={{ backgroundImage: `url("${data.featured_image_path}")` }}
             />
+          ) : null}
+          {videoSource ? (
+            <div className="published-detail-video">
+              <video controls playsInline preload="metadata" src={videoSource}>
+                Your browser does not support embedded video.
+              </video>
+            </div>
           ) : null}
           <article className="published-detail-body">
             {translation.description ? <p>{translation.description}</p> : null}
