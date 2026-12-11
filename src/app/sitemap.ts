@@ -3,11 +3,12 @@ import type { MetadataRoute } from "next";
 
 const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://agriprospere.vercel.app").replace(/\/$/, "");
 const localizedPages = {
-  fr: ["", "a-propos", "agriculture", "immobilier", "projets", "investissement", "partenariats", "actualites", "contact"],
+  fr: ["", "a-propos", "agriculture", "immobilier", "projets", "investissement", "partenariats", "actualites", "contact", "productions"],
   en: ["", "about", "agriculture", "real-estate", "projects", "investment", "partnerships", "news", "contact"],
   ar: ["", "من-نحن", "الزراعة", "العقارات", "المشاريع", "الاستثمار", "الشراكات", "الأخبار", "اتصل-بنا"],
 } as const;
 const locales = ["en", "fr", "ar"] as const;
+const projectDivisions = ["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"] as const;
 
 function localizedCollection(locale: (typeof locales)[number], kind: "projects" | "news") {
   if (kind === "projects") return locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects";
@@ -28,6 +29,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     });
   });
+
+  for (const locale of locales) {
+    for (const division of projectDivisions) {
+      pages.push({ url: `${base}/${locale}/${localizedCollection(locale, "projects")}/${division}` });
+    }
+  }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
