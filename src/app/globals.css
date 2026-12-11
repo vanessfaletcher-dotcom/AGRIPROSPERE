@@ -818,3 +818,11 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
 .published-detail:has(.article-reading-meta) .published-detail-body{max-width:760px;margin:0 auto 88px;font-size:18px;line-height:2}
 .published-detail:has(.article-reading-meta) .published-detail-body p{font-size:18px;line-height:2;margin:0 0 1.65em;color:#3f4d44}
 @media(max-width:640px){.published-detail:has(.article-reading-meta) .published-detail-body p{font-size:16px;line-height:1.9}.article-reading-meta{font-size:10px}}
+
+/* Official AGRIPROSPÈRE identity */
+.brand{display:flex;align-items:center;flex:none}
+.brand-logo{display:block;width:clamp(150px,15vw,205px);height:auto;max-height:66px;object-fit:contain;object-position:left center}
+.brand-inverted .brand-logo{filter:none}
+.admin-sidebar-brand{display:flex;align-items:center;justify-content:flex-start;min-height:96px}
+.admin-brand-logo{display:block;width:100%;max-width:205px;height:auto;max-height:82px;object-fit:contain;object-position:left center}
+@media(max-width:700px){.brand-logo{width:158px;max-height:50px}.admin-brand-logo{max-width:190px;max-height:74px}}
