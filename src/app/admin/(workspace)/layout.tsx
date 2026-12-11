@@ -8,6 +8,7 @@ export const instant = false;
 const navigation = [
   ["/admin", "Overview", "⌂"],
   ["/admin/projects", "Projects", "▦"],
+  ["/admin/reviews", "Client reviews", "☆"],
   ["/admin/news", "News & articles", "▤"],
   ["/admin/inquiries", "Enquiries", "✉"],
   ["/admin/media", "Media library", "▧"],
