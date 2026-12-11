@@ -12,8 +12,9 @@ export function InquiryForm({ locale = "fr", category = "general" }: { locale?: 
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     setStatus("sending");
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch("/api/inquiries", {
@@ -22,7 +23,7 @@ export function InquiryForm({ locale = "fr", category = "general" }: { locale?: 
         body: JSON.stringify({ ...payload, locale, category }),
       });
       if (!response.ok) { setStatus("error"); return; }
-      event.currentTarget.reset();
+      formElement.reset();
       setStatus("sent");
     } catch {
       setStatus("error");
