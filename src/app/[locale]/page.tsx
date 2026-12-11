@@ -11,13 +11,13 @@ const divisions = [
     href: 6,
   },
   {
-    image: "https://images.pexels.com/photos/37201230/pexels-photo-37201230.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    image: "https://images.pexels.com/photos/7728082/pexels-photo-7728082.jpeg?auto=compress&cs=tinysrgb&w=1400",
     title: { fr: "Production agricole", en: "Crop production", ar: "الإنتاج الزراعي" },
     copy: { fr: "Préparation des terres, mise en culture et développement de filières végétales adaptées aux territoires.", en: "Land preparation, planting and the development of crop-growing systems suited to local conditions.", ar: "تهيئة الأراضي والزراعة وتطوير سلاسل المحاصيل الملائمة للبيئة المحلية." },
     href: 2,
   },
   {
-    image: "https://images.pexels.com/photos/32935254/pexels-photo-32935254.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=88",
     title: { fr: "Agriculture et agro-industrie", en: "Agriculture and agribusiness", ar: "الزراعة والصناعات الزراعية" },
     copy: { fr: "Relier les producteurs, les récoltes, les marchés et les opportunités de croissance agricole.", en: "Connecting farmers, harvests, markets and opportunities across the agricultural value chain.", ar: "ربط المزارعين والمحاصيل والأسواق وفرص النمو عبر سلسلة القيمة الزراعية." },
     href: 2,
@@ -64,7 +64,7 @@ const concepts = [
     title: { fr: "Les terres productives", en: "The Productive Fields", ar: "الحقول المنتجة" },
     place: { fr: "Concept illustratif · Bassin du Congo", en: "Illustrative concept · Congo Basin", ar: "مفهوم توضيحي · حوض الكونغو" },
     copy: { fr: "Un modèle de culture structuré autour de la préparation des sols, des semences, de la récolte et du stockage.", en: "A crop-production model built around land preparation, planting, harvesting and storage.", ar: "نموذج للإنتاج الزراعي يرتكز على تهيئة التربة والزراعة والحصاد والتخزين." },
-    image: "https://images.pexels.com/photos/37201230/pexels-photo-37201230.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    image: "https://images.pexels.com/photos/7728082/pexels-photo-7728082.jpeg?auto=compress&cs=tinysrgb&w=1200",
     size: "tall",
   },
   {
