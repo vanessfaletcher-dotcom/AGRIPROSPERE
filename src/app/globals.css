@@ -928,3 +928,32 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
 @media(max-width:700px){.about-opening{grid-template-columns:1fr;gap:32px;padding:10px 0 75px}.about-opening h2{font-size:58px}.about-opening-copy>div>p{font-size:15px}.about-opening-visual{min-height:420px}.about-orbit{width:290px;height:290px}.about-orbit-two{width:390px;height:390px}.about-manifesto{padding:78px 0}.about-manifesto h2{font-size:48px}.about-manifesto-bottom{align-items:start}.about-manifesto-bottom p{font-size:15px}.about-manifesto-mark{display:none}.about-pillars-section{padding:80px 0}.about-section-heading h2{font-size:46px}.about-pillar-grid{grid-template-columns:1fr 1fr;gap:9px}.about-pillar-card{min-height:260px;padding:17px 14px}.about-pillar-card h3{font-size:21px;margin-top:38px}.about-pillar-card p{font-size:11px}.about-pillar-line{left:14px;right:14px}.about-belief-section{grid-template-columns:1fr}.about-belief-image{min-height:370px}.about-belief-copy{padding:35px 24px 42px}.about-belief-copy h2{font-size:46px}.about-final-cta{margin-top:70px;padding:65px 20px}.about-final-cta h2{font-size:44px}}
 @media(max-width:380px){.about-pillar-grid{grid-template-columns:1fr}.about-pillar-card{min-height:215px}.about-pillar-card h3{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){.about-experience .scroll-reveal{opacity:1;transform:none;transition:none}.about-opening-visual,.about-orbit,.about-belief-stamp,.about-final-cta:before{animation:none!important}.about-pillar-card{transition:none}}
+
+
+/* About page uses the AGRIPROSPÈRE forest / growth / ivory brand palette. */
+.about-experience{--about-ink:var(--evergreen);--about-gold:var(--growth);--about-paper:var(--ivory);color:var(--graphite)}
+.about-overline:before,.about-pillar-line{background:var(--growth)}
+.about-opening h2 em,.about-manifesto h2 em{color:var(--forest)}
+.about-pillar-card:hover{border-color:rgba(112,169,107,.75)}
+.about-pillar-top b{background:var(--sage);color:var(--forest)}
+.about-belief-section{background:var(--sage)}
+.about-final-cta{background:radial-gradient(circle at 80% 0%,rgba(112,169,107,.24),transparent 35%),linear-gradient(135deg,var(--forest),var(--evergreen))}
+.about-film-section{padding:105px 0 20px}
+.about-film-section .about-section-heading{max-width:780px}
+.about-film-section .about-section-heading p{max-width:650px;color:#647168;line-height:1.75;font-size:15px}
+.about-film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.about-film-card{height:100%;overflow:hidden;border:1px solid rgba(18,59,42,.12);border-radius:20px;background:#fff;box-shadow:0 14px 34px rgba(10,37,27,.07);transition:transform .4s ease,box-shadow .4s ease}
+.about-film-card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(10,37,27,.13)}
+.about-film-frame{position:relative;aspect-ratio:16/9;background:var(--evergreen)}
+.about-film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.about-film-copy{padding:22px}
+.about-film-copy>span{color:var(--forest);font-size:9px;font-weight:900;letter-spacing:.14em}
+.about-film-copy h3{margin:10px 0;font:500 25px/1.15 Georgia,serif;color:var(--evergreen)}
+.about-film-copy p{min-height:48px;color:#647168;font-size:13px;line-height:1.65}
+.about-film-copy a{display:inline-block;margin-top:8px;color:var(--forest);font-size:11px;font-weight:900;border-bottom:1px solid var(--growth);padding-bottom:5px}
+.about-reviews-wrap{margin-top:90px}
+.about-reviews-wrap .client-reviews-section{border-radius:24px}
+.about-reviews-wrap .review-stars{color:var(--forest)}
+@media(max-width:900px){.about-film-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.about-film-section{padding:75px 0 10px}.about-film-grid{grid-template-columns:1fr}.about-film-copy p{min-height:0}.about-reviews-wrap{margin-top:65px}}
+@media(prefers-reduced-motion:reduce){.about-film-card{transition:none}.about-film-card:hover{transform:none}}
