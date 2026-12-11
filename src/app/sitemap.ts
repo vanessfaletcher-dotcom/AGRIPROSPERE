@@ -1,3 +1,4 @@
+import { createClient } from "@supabase/supabase-js";
 import type { MetadataRoute } from "next";
 
 const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://agriprospere.vercel.app").replace(/\/$/, "");
@@ -6,22 +7,84 @@ const localizedPages = {
   en: ["", "about", "agriculture", "real-estate", "projects", "investment", "partnerships", "news", "contact"],
   ar: ["", "من-نحن", "الزراعة", "العقارات", "المشاريع", "الاستثمار", "الشراكات", "الأخبار", "اتصل-بنا"],
 } as const;
+const locales = ["en", "fr", "ar"] as const;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = localizedPages.en.map((_, index) => {
-    const languages = Object.fromEntries(
-      (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => {
-        const slug = localizedPages[locale][index];
-        return [locale, `${base}/${locale}${slug ? `/${slug}` : ""}`];
-      }),
-    );
-    return (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => {
+function localizedCollection(locale: (typeof locales)[number], kind: "projects" | "news") {
+  if (kind === "projects") return locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects";
+  return locale === "fr" ? "actualites" : locale === "ar" ? "الأخبار" : "news";
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = localizedPages.en.flatMap((_, index) => {
+    const languages = Object.fromEntries(locales.map((locale) => {
+      const slug = localizedPages[locale][index];
+      return [locale, `${base}/${locale}${slug ? `/${slug}` : ""}`];
+    }));
+    return locales.map((locale) => {
       const slug = localizedPages[locale][index];
       return {
         url: `${base}/${locale}${slug ? `/${slug}` : ""}`,
         alternates: { languages },
       };
     });
-  }).flat();
+  });
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!supabaseUrl || !supabaseKey) return pages;
+
+  const supabase = createClient(supabaseUrl, supabaseKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const [{ data: projects }, { data: articles }] = await Promise.all([
+    supabase.from("projects")
+      .select("slug,updated_at,project_translations!inner(locale)")
+      .eq("project_type", "company")
+      .eq("status", "published"),
+    supabase.from("articles")
+      .select("slug,updated_at,article_translations!inner(locale)")
+      .eq("status", "published"),
+  ]);
+
+  const projectLocales = new Map<string, Set<string>>();
+  for (const row of projects || []) {
+    const translations = Array.isArray(row.project_translations) ? row.project_translations : [];
+    projectLocales.set(row.slug, new Set(translations.map((item) => item.locale)));
+  }
+  for (const [slug, available] of projectLocales) {
+    const languages = Object.fromEntries(locales
+      .filter((locale) => available.has(locale))
+      .map((locale) => [locale, `${base}/${locale}/${localizedCollection(locale, "projects")}/${slug}`]));
+    for (const locale of locales) {
+      if (!available.has(locale)) continue;
+      const row = (projects || []).find((item) => item.slug === slug);
+      pages.push({
+        url: `${base}/${locale}/${localizedCollection(locale, "projects")}/${slug}`,
+        lastModified: row?.updated_at ? new Date(row.updated_at) : undefined,
+        alternates: { languages },
+      });
+    }
+  }
+
+  const articleLocales = new Map<string, Set<string>>();
+  for (const row of articles || []) {
+    const translations = Array.isArray(row.article_translations) ? row.article_translations : [];
+    articleLocales.set(row.slug, new Set(translations.map((item) => item.locale)));
+  }
+  for (const [slug, available] of articleLocales) {
+    const languages = Object.fromEntries(locales
+      .filter((locale) => available.has(locale))
+      .map((locale) => [locale, `${base}/${locale}/${localizedCollection(locale, "news")}/${slug}`]));
+    for (const locale of locales) {
+      if (!available.has(locale)) continue;
+      const row = (articles || []).find((item) => item.slug === slug);
+      pages.push({
+        url: `${base}/${locale}/${localizedCollection(locale, "news")}/${slug}`,
+        lastModified: row?.updated_at ? new Date(row.updated_at) : undefined,
+        alternates: { languages },
+      });
+    }
+  }
+
   return pages;
 }
