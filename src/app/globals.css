@@ -963,3 +963,20 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
 @media(max-width:900px){.about-film-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.about-film-section{padding:75px 0 10px}.about-film-grid{grid-template-columns:1fr}.about-film-copy p{min-height:0}.about-reviews-wrap{margin-top:65px}}
 @media(prefers-reduced-motion:reduce){.about-film-card{transition:none}.about-film-card:hover{transform:none}}
+
+/* Homepage film showcase */
+.homepage-video-showcase { background: #f0f3eb; }
+.homepage-video-showcase .section-heading { align-items: end; }
+.homepage-video-showcase .section-heading h2 { max-width: 760px; }
+.homepage-video-showcase .section-heading > a { flex: 0 0 auto; }
+.homepage-video-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.homepage-video-card { overflow: hidden; border-radius: 22px; background: #fff; border: 1px solid rgba(18,59,42,.1); box-shadow: 0 16px 42px rgba(10,37,27,.07); transition: transform .35s ease, box-shadow .35s ease; }
+.homepage-video-card:hover { transform: translateY(-7px); box-shadow: 0 24px 54px rgba(10,37,27,.13); }
+.homepage-video-frame { position: relative; aspect-ratio: 16/9; background: #071c15; }
+.homepage-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.homepage-video-copy { padding: 22px 22px 25px; }
+.homepage-video-copy h3 { margin: 10px 0; color: var(--evergreen); font: 600 27px/1.08 Georgia,serif; }
+.homepage-video-copy p { min-height: 76px; margin: 0 0 18px; color: #647168; font-size: 14px; line-height: 1.7; }
+.homepage-video-copy > a { display: inline-flex; color: var(--forest); font-size: 12px; font-weight: 850; border-bottom: 1px solid var(--growth); padding-bottom: 5px; }
+@media (max-width: 900px) { .homepage-video-grid { grid-template-columns: 1fr 1fr; } .homepage-video-card:last-child { grid-column: 1/-1; } }
+@media (max-width: 620px) { .homepage-video-grid { grid-template-columns: 1fr; } .homepage-video-card:last-child { grid-column: auto; } .homepage-video-copy p { min-height: 0; } .homepage-video-showcase .section-heading > a { margin-top: 20px; } }
