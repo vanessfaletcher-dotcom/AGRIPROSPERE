@@ -81,12 +81,12 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
         {categoryDivision ? (
           <>
             <Link className="text-link" href={`/${locale}/${projectPrefix}`}>← {locale === "fr" ? "Tous les projets" : locale === "ar" ? "كل المشاريع" : "All Company Projects"}</Link>
-            <PublishedPortfolio locale={locale} kind="projects" division={categoryDivision} page={page} />
+            <PublishedPortfolio locale={locale} kind="projects" division={categoryDivision} page={page} basePath={`/${locale}/${projectPrefix}/${categoryDivision}`} />
           </>
         ) : projectsIndex ? (
           <>
             <div className="content-grid"><article className="content-card"><h2>{t.vision}</h2><p>{descriptions[locale][key]}</p></article></div>
-            <PublishedPortfolio locale={locale} kind="projects" page={page} />
+            <PublishedPortfolio locale={locale} kind="projects" page={page} basePath={`/${locale}/${projectPrefix}`} />
           </>
         ) : sectorDivisions ? (
           <>
