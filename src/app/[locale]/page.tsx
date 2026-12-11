@@ -4,6 +4,7 @@ import { StoryJourney } from "@/components/StoryJourney";
 import { CinematicMotion } from "@/components/CinematicMotion";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
+import { HomepageVideoShowcase } from "@/components/HomepageVideoShowcase";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const divisions = [
@@ -101,7 +102,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
       </section>
 
-
+      <HomepageVideoShowcase locale={locale} />
 
       <ClientReviewsSection locale={locale} />
 
