@@ -42,9 +42,9 @@ export function MediaUploader() {
       metadata.set("media_type", file.type.startsWith("image/") ? "image" : "document");
       metadata.set("approval_status", "draft");
       metadata.set("is_public", "");
-      metadata.set("alt_en", "");
-      metadata.set("alt_fr", "");
-      metadata.set("alt_ar", "");
+      metadata.set("alt_en", String(new FormData(form).get("alt_en") ?? ""));
+      metadata.set("alt_fr", String(new FormData(form).get("alt_fr") ?? ""));
+      metadata.set("alt_ar", String(new FormData(form).get("alt_ar") ?? ""));
       await saveMediaAsset(metadata);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Upload failed. Please try again.");
@@ -54,6 +54,7 @@ export function MediaUploader() {
 
   return <form className="admin-editor-form media-upload-form" onSubmit={upload}>
     <label>Choose a file (PDF, JPEG or PNG)<input name="file" type="file" accept="application/pdf,image/jpeg,image/png" required disabled={busy} /></label>
+    <div className="admin-form-grid"><label>Alt text (English)<input name="alt_en" maxLength={300} /></label><label>Texte alternatif (Français)<input name="alt_fr" maxLength={300} /></label><label>النص البديل (العربية)<input name="alt_ar" maxLength={300} /></label></div>
     <p className="admin-muted">Files are staged in private storage and registered as drafts. They are not publicly accessible while awaiting review. Add accurate multilingual alt text before approval.</p>
     <button className="admin-button admin-button-primary" type="submit" disabled={busy}>{busy ? "Uploading…" : "Upload private draft"}</button>
     {message ? <p className="admin-form-feedback" role="status" aria-live="polite">{message}</p> : null}
