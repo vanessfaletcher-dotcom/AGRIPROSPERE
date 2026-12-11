@@ -11,8 +11,8 @@ const scenes = [
     label: "Germination · seedlings emerging in rich soil",
   },
   {
-    image: "https://images.pexels.com/videos/8522207/grow-growth-lapse-plant-8522207.jpeg?auto=compress&dpr=1&h=750&w=1260",
-    position: "50% 68%",
+    image: "https://images.pexels.com/videos/5391457/pexels-photo-5391457.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=1200",
+    position: "50% 52%",
     label: "Early roots and new growth",
   },
   {
