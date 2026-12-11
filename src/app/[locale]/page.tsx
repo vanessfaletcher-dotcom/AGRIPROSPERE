@@ -82,18 +82,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             </div>
             <a className="text-link" href={`/${locale}/${t.slugs[4]}`}>{locale === "fr" ? "Voir tous les projets" : locale === "en" ? "View all projects" : "عرض جميع المشاريع"} →</a>
           </div>
-          <div className="project-grid">
-            {[1,2,3].map((item) => (
-              <article className="project-card" key={item}>
-                <div className="project-image" style={{ backgroundImage:`linear-gradient(135deg,rgba(18,59,42,.1),rgba(10,37,27,.2)),url("https://images.unsplash.com/photo-${item === 1 ? "1500382017468-9049fed747ef" : item === 2 ? "1486406146926-c627a92ad1ab" : "1500530855697-b586d89ba3ee"}?auto=format&fit=crop&w=900&q=80)"` }} />
-                <div className="project-body">
-                  <div className="project-meta">{locale === "fr" ? "Informations à venir" : locale === "en" ? "Information to follow" : "المعلومات قادمة"}</div>
-                  <h3>{locale === "fr" ? "Portefeuille à documenter" : locale === "en" ? "Portfolio to be documented" : "محفظة تنتظر التوثيق"} {item}</h3>
-                  <p>{locale === "fr" ? "Les projets publiés seront vérifiés avant toute diffusion." : locale === "en" ? "Published projects will be verified before publication." : "سيتم التحقق من المشاريع المنشورة قبل عرضها."}</p>
-                  <span className="status">{locale === "fr" ? "Données requises" : locale === "en" ? "Data required" : "بيانات مطلوبة"}</span>
-                </div>
-              </article>
-            ))}
+          <div className="content-card portfolio-empty" role="status">
+            <h3>{locale === "fr" ? "Aucun projet vérifié publié" : locale === "en" ? "No verified projects published yet" : "لا توجد مشاريع موثقة منشورة بعد"}</h3>
+            <p>{locale === "fr" ? "Les informations sur les projets seront publiées après vérification et approbation." : locale === "en" ? "Project information will appear here after verification and approval." : "ستُنشر معلومات المشاريع هنا بعد التحقق والموافقة."}</p>
+          </div>
           </div>
         </div>
       </section>
