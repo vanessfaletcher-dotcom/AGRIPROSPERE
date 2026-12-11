@@ -9,7 +9,7 @@ async function registrationUsed() {
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return false;
-  const response = await fetch(url.replace(/\\/$/, "") + "/auth/v1/admin/users?page=1&per_page=1000", {
+  const response = await fetch(url.replace(/\/$/, "") + "/auth/v1/admin/users?page=1&per_page=1000", {
     headers: { apikey: key, Authorization: "Bearer " + key }, cache: "no-store",
   });
   if (!response.ok) return false;
