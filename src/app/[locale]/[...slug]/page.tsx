@@ -95,7 +95,7 @@ export default async function GenericPage({
       </section>
       <section className="section">
         <div className="container">
-          <div className="content-grid">
+          <ScrollReveal><div className="content-grid">
             <article className="content-card">
               <h2>{t.vision}</h2>
               <p>{descriptions[locale][key]}</p>
@@ -114,7 +114,7 @@ export default async function GenericPage({
                 </>
               )}
             </article>
-          </div>
+          </div></ScrollReveal>
         </div>
       </section>
     </main>
