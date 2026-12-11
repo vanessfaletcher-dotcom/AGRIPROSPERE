@@ -4,6 +4,29 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Locale } from "@/lib/i18n";
 
 type Translation = { title: string; summary?: string | null; description?: string | null; objectives?: string | null; activities?: string | null; excerpt?: string | null; body?: string | null; };
+const relatedProjectByArticle: Record<string, { slug: string; title: string }> = {
+  "cassava-grower-support-and-commercialisation": { slug: "cassava-commercialisation-and-grower-support-programme", title: "Cassava Commercialisation and Grower Support Programme" },
+  "agroforestry-resilient-farm-landscapes": { slug: "agroforestry-and-sustainable-farm-landscape-programme", title: "Agroforestry and Sustainable Farm Landscape Programme" },
+  "family-farm-enterprise-network-market-access": { slug: "family-farm-enterprise-network", title: "Family Farm Enterprise Network" },
+  "poultry-aquaculture-integrated-protein-supply": { slug: "poultry-aquaculture-congo", title: "Poultry and Aquaculture Development" },
+  "cassava-flour-processing-local-value-addition": { slug: "cassava-flour-processing-facility", title: "Cassava Flour Processing Facility" },
+  "cassava-starch-industrial-applications": { slug: "cassava-starch-production-unit", title: "Cassava Starch Production Unit" },
+  "kindamba-food-crops-production-planning": { slug: "kindamba-food-crops", title: "Kindamba Food Crops Development" },
+  "cassava-production-basin-coordinated-farming": { slug: "cassava-production-basin", title: "Cassava Production Basin" },
+  "aquaculture-water-quality-farm-advisory": { slug: "aquaculture-water-quality-and-farm-advisory-service", title: "Aquaculture Water Quality and Farm Advisory Service" },
+  "artisanal-fisheries-safety-and-post-harvest": { slug: "artisanal-fisheries-equipment-and-safety-programme", title: "Artisanal Fisheries Equipment and Safety Programme" },
+  "agricultural-logistics-hub-connecting-markets": { slug: "agricultural-logistics-and-inland-transport-hub", title: "Agricultural Logistics and Inland Transport Hub" },
+  "agro-industrial-utility-corridor-enabling-investment": { slug: "agro-industrial-utility-and-service-corridor", title: "Agro-Industrial Utility and Service Corridor" },
+  "protected-agricultural-zone-investment-readiness": { slug: "protected-agricultural-zone-investment", title: "Protected Agricultural Zone Investment" },
+  "oyo-agro-industrial-zone-investment-framework": { slug: "oyo-agro-industrial-zone", title: "Oyo Agro-Industrial Zone" },
+  "smallholder-farmer-partnerships-shared-value": { slug: "smallholder-farmer-partnership-network", title: "Smallholder Farmer Partnership Network" },
+  "cassava-research-extension-partnership-innovation": { slug: "cassava-research-and-extension-partnership", title: "Cassava Research and Extension Partnership" },
+  "kintele-mixed-use-development-place-making": { slug: "kintele-mixed-use-development", title: "Kintélé Mixed-Use Development" },
+  "brazzaville-affordable-housing-liveable-communities": { slug: "brazzaville-affordable-housing-estate", title: "Brazzaville Affordable Housing Estate" },
+  "inland-waterways-freight-trade-connectivity": { slug: "central-africa-waterways", title: "River Corridors and Inland Waterway Transport" },
+  "pointe-noire-port-terminal-trade-efficiency": { slug: "pointe-noire-container-terminal", title: "Pointe-Noire Container Terminal Expansion" },
+};
+
 const divisionLabels: Record<string, string> = {
   agribusiness: "AGRIBUSINESS", agriculture: "AGRICULTURE", agro_processing: "AGRO-PROCESSING",
   crop_production: "CROP PRODUCTION", fisheries: "FISHERIES", infrastructure: "INFRASTRUCTURE",
@@ -82,5 +105,5 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
   const translation = Array.isArray(data.article_translations) ? data.article_translations[0] : data.article_translations;
   if (!translation) notFound();
   const paragraphs = ((translation as Translation).body || "").split(/\\n\\s*\\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
-  return <main className="published-detail"><div className="container"><Link className="text-link" href={`/${locale}/${collection}`}>← {backLabel}</Link><header className="published-detail-heading"><span className="kicker">{data.category || "AGRIPROSPÈRE"}{data.published_at ? ` · ${new Date(data.published_at).toLocaleDateString(locale)}` : ""}</span><h1>{translation.title}</h1>{translation.excerpt ? <p>{translation.excerpt}</p> : null}</header>{data.featured_image_path ? <div className="published-detail-image" role="img" aria-label={translation.title} style={{ backgroundImage: `url("${data.featured_image_path}")` }} /> : null}<article className="published-detail-body">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article></div></main>;
+  return <main className="published-detail"><div className="container"><Link className="text-link" href={`/${locale}/${collection}`}>← {backLabel}</Link><header className="published-detail-heading"><span className="kicker">{data.category || "AGRIPROSPÈRE"}{data.published_at ? ` · ${new Date(data.published_at).toLocaleDateString(locale)}` : ""}</span><h1>{translation.title}</h1>{translation.excerpt ? <p>{translation.excerpt}</p> : null}</header>{data.featured_image_path ? <div className="published-detail-image" role="img" aria-label={translation.title} style={{ backgroundImage: `url("${data.featured_image_path}")` }} /> : null}<article className="published-detail-body">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article>{relatedProjectByArticle[slug] ? <aside className="article-related-project"><span className="kicker">{locale === "fr" ? "PROJET ASSOCIÉ" : locale === "ar" ? "المشروع المرتبط" : "RELATED COMPANY PROJECT"}</span><h2>{locale === "fr" ? "Explorer le projet" : locale === "ar" ? "استكشف المشروع" : "Explore the project"}</h2><p>{relatedProjectByArticle[slug].title}</p><Link className="text-link" href={`/${locale}/${collection === "actualites" || collection === "الأخبار" ? (locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects") : "projects"}/${relatedProjectByArticle[slug].slug}`}>{locale === "fr" ? "Voir le projet" : locale === "ar" ? "عرض المشروع" : "View company project"} →</Link></aside> : null}</div></main>;
 }
