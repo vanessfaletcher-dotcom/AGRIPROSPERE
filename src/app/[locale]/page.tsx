@@ -78,9 +78,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <ScrollReveal><div className="section-heading company-categories-heading"><div><div className="kicker">{copy("NOS DOMAINES ET PROJETS","OUR COMPANY PROJECTS","مجالاتنا ومشاريع الشركة")}</div><h2>{copy("Explorez nos projets par catégorie","Explore Company Projects by Category","استكشف مشاريع الشركة حسب الفئة")}</h2><p className="section-intro-copy">{copy("Parcourez les réalisations et initiatives de l’entreprise, organisées par domaine d’activité.","Explore the company’s projects and initiatives, organised by business category.","استكشف مشاريع الشركة ومبادراتها المصنفة حسب مجال العمل.")}</p></div><span className="section-index">01 — 10</span></div></ScrollReveal>
           <div className="division-grid">
             {divisions.map((item, i) => <ScrollReveal key={item.category} delay={i * 60}>
-              <a className="division-card" href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}/${item.category}`}>
+              <a className="division-card" aria-label={`${item.title[locale]} — ${copy("Voir les projets","Explore projects","استكشف المشاريع")}`} href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}/${item.category}`}>
                 <div className="division-media" style={{ backgroundImage: `url("${item.image}")` }} />
-                <div className="division-content"><span className="kicker">0{i + 1} / AGRIPROSPÈRE</span><h3>{item.title[locale]}</h3><p>{item.copy[locale]}</p><span className="text-link division-link">{copy("Voir les projets","See projects","عرض المشاريع")} ↗</span></div>
+                <div className="division-content"><span className="kicker">0{i + 1} / AGRIPROSPÈRE</span><h3>{item.title[locale]}</h3><p>{item.copy[locale]}</p><span className="text-link division-link">{copy("Voir les projets","See projects","عرض المشاريع")} <span aria-hidden="true">↗</span></span></div>
               </a>
             </ScrollReveal>)}
           </div>
