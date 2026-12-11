@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://agriprosper.com";
+const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const localizedPages = {
   fr: ["", "a-propos", "agriculture", "immobilier", "projets", "investissement", "partenariats", "actualites", "contact"],
   en: ["", "about", "agriculture", "real-estate", "projects", "investment", "partnerships", "news", "contact"],
