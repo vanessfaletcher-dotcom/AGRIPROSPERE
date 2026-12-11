@@ -1,5 +1,6 @@
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { StoryJourney } from "@/components/StoryJourney";
 
 const divisions = [
   {
@@ -126,14 +127,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <h2>{copy("Tout commence par une graine.","Every great thing starts with a seed.","كل شيء عظيم يبدأ ببذرة.")}</h2>
             <p>{copy("Cultiver. Transformer. Construire. Investir. Une vision qui relie les ressources, les savoir-faire et les opportunités.","Cultivate. Process. Build. Invest. A vision connecting resources, expertise and opportunity.","نزرع. نُحوّل. نبني. نستثمر. رؤية تربط الموارد والخبرات والفرص.")}</p>
           </ScrollReveal>
-          <div className="story-steps">
-            {[
-              [copy("CULTIVER","CULTIVATE","نزرع"),copy("La terre et ses ressources","Land and its resources","الأرض ومواردها")],
-              [copy("TRANSFORMER","PROCESS","نحوّل"),copy("Créer plus de valeur localement","Create more value locally","خلق قيمة أكبر محلياً")],
-              [copy("CONSTRUIRE","BUILD","نبني"),copy("Des lieux pour vivre et travailler","Places to live and work","أماكن للعيش والعمل")],
-              [copy("INVESTIR","INVEST","نستثمر"),copy("Faire grandir les possibilités","Grow new possibilities","تنمية الإمكانيات")],
-            ].map(([title,desc],i)=><ScrollReveal key={title} delay={i*100}><div className="story-step"><span>0{i+1}</span><strong>{title}</strong><small>{desc}</small></div></ScrollReveal>)}
-          </div>
+          <StoryJourney steps={[
+            { title: copy("CULTIVER","CULTIVATE","نزرع"), description: copy("La terre et ses ressources","Land and its resources","الأرض ومواردها") },
+            { title: copy("TRANSFORMER","PROCESS","نحوّل"), description: copy("Créer plus de valeur localement","Create more value locally","خلق قيمة أكبر محلياً") },
+            { title: copy("CONSTRUIRE","BUILD","نبني"), description: copy("Des lieux pour vivre et travailler","Places to live and work","أماكن للعيش والعمل") },
+            { title: copy("INVESTIR","INVEST","نستثمر"), description: copy("Faire grandir les possibilités","Grow new possibilities","تنمية الإمكانيات") },
+          ]} />
         </div>
       </section>
 
