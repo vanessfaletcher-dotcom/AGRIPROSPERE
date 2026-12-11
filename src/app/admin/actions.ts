@@ -189,12 +189,12 @@ export async function publishApprovedMedia(form: FormData) {
     .upload(destination, file, { contentType: file.type || "application/octet-stream", cacheControl: "3600", upsert: false });
   if (uploadError) throw new Error(uploadError.message);
 
-  const { error: updateError } = await supabase.from("media_assets").update({
+  const { data: updatedAsset, error: updateError } = await supabase.from("media_assets").update({
     storage_bucket: "site-media",
     storage_path: destination,
     is_public: true,
-  }).eq("id", id).eq("approval_status", "approved").eq("is_public", false);
-  if (updateError) {
+  }).eq("id", id).eq("approval_status", "approved").eq("is_public", false).select("id").maybeSingle();
+  if (updateError || !updatedAsset) {
     await supabase.storage.from("site-media").remove([destination]);
     throw new Error(updateError.message);
   }
