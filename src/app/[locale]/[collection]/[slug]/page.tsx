@@ -36,7 +36,7 @@ export default async function PublishedDetailPage({
   searchParams?: Promise<{ page?: string }>;
 }) {
   const { locale, collection, slug } = await params;
-  const query = searchParams ? await searchParams : {};
+  const query = searchParams ? await searchParams : { page: undefined };
   const requestedPage = Number.parseInt(query.page || "1", 10);
   const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   if (!isLocale(locale)) notFound();
