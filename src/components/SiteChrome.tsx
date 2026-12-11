@@ -7,12 +7,8 @@ import { dictionaries, localeNames, type Locale } from "@/lib/i18n";
 
 export function Brand({ inverted = false }: { inverted?: boolean }) {
   return (
-    <Link className="brand" href="/" aria-label="AGRIPROSPÈRE">
-      <span className="brand-mark">A</span>
-      <span className="brand-text">
-        <strong style={inverted ? { color: "white" } : undefined}>AGRIPROSPÈRE</strong>
-        <small style={inverted ? { color: "rgba(255,255,255,.6)" } : undefined}>FAIRE GRANDIR L’AFRIQUE</small>
-      </span>
+    <Link className={`brand${inverted ? " brand-inverted" : ""}`} href="/" aria-label="AGRIPROSPÈRE">
+      <img src="/brand/agriprospere-logo.webp" alt="AGRIPROSPÈRE — Cultiver aujourd’hui, nourrir demain" className="brand-logo" />
     </Link>
   );
 }
