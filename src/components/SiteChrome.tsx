@@ -8,7 +8,7 @@ import { dictionaries, localeNames, type Locale } from "@/lib/i18n";
 export function Brand({ inverted = false }: { inverted?: boolean }) {
   return (
     <Link className={`brand${inverted ? " brand-inverted" : ""}`} href="/" aria-label="AGRIPROSPÈRE">
-      <img src="/brand/agriprospere-logo.webp" alt="AGRIPROSPÈRE — Cultiver aujourd’hui, nourrir demain" className="brand-logo" />
+      <img src="/brand/agriprospere-logo.svg" alt="AGRIPROSPÈRE — Cultiver aujourd’hui, nourrir demain" className="brand-logo" />
     </Link>
   );
 }
