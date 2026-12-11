@@ -28,6 +28,6 @@ export default async function AdminWorkspaceLayout({ children }: { children: Rea
       <nav>{navigation.map(([href, label, icon]) => <Link key={href} href={href}><span>{icon}</span>{label}</Link>)}</nav>
       <div className="admin-sidebar-bottom"><span className="admin-status-dot" /> Connected as {String(role).replaceAll("_", " ")}<form action={signOutAdmin}><button type="submit">Sign out ↗</button></form></div>
     </aside>
-    <div className="admin-main"><header className="admin-topbar"><span>AGRIPROSPÈRE / CONTENT STUDIO</span><span>{user.email}</span></header>{children}</div>
+    <div className="admin-main"><header className="admin-topbar"><span>AGRIPROSPÈRE <i>/</i> CONTENT STUDIO</span><span>{user.email}</span></header>{children}</div>
   </div>;
 }
