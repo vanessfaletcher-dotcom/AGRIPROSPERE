@@ -290,7 +290,7 @@ export async function registerFirstAdministrator(form: FormData) {
   }
   if (password !== confirmation) throw new Error("The passwords do not match.");
 
-  const baseUrl = supabaseUrl.replace(/\\/$/, "");
+  const baseUrl = supabaseUrl.replace(/\/$/, "");
   const headers = { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Content-Type": "application/json" };
   const usersResponse = await fetch(baseUrl + "/auth/v1/admin/users?page=1&per_page=1000", { headers, cache: "no-store" });
   if (!usersResponse.ok) throw new Error("Could not verify whether first-time registration is still available.");
