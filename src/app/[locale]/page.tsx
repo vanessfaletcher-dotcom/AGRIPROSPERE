@@ -26,9 +26,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const copy = (fr: string, en: string, ar: string) => isFr ? fr : isAr ? ar : en;
   const supabase = await createSupabaseServerClient();
   const { data: homepageSetting } = await supabase.from("site_settings").select("value").eq("key", "homepage.content").eq("is_public", true).maybeSingle();
-  const homepageContent = (homepageSetting?.value ?? {}) as Partial<Record<Locale, Record<string, string>>>;
+  const homepageContent = (homepageSetting?.value ?? {}) as Partial<Record<Locale, { [key: string]: string | Record<string, { title?: string; copy?: string; image?: string }> | undefined; categories?: Record<string, { title?: string; copy?: string; image?: string }> }>;
   const editable = homepageContent[locale] ?? {};
-  const homeText = (key: string, fallback: string) => editable[key]?.trim() || fallback;
+  const homeText = (key: string, fallback: string) => typeof editable[key] === "string" ? String(editable[key]).trim() || fallback : fallback;
 
   return (
     <main>
@@ -83,12 +83,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <div className="container">
           <ScrollReveal><div className="section-heading company-categories-heading"><div><div className="kicker">{copy("NOS DOMAINES ET PROJETS","OUR COMPANY PROJECTS","مجالاتنا ومشاريع الشركة")}</div><h2>{homeText("categories_title", copy("Explorez nos projets par catégorie","Explore Company Projects by Category","استكشف مشاريع الشركة حسب الفئة"))}</h2><p className="section-intro-copy">{copy("Parcourez les réalisations et initiatives de l’entreprise, organisées par domaine d’activité.","Explore the company’s projects and initiatives, organised by business category.","استكشف مشاريع الشركة ومبادراتها المصنفة حسب مجال العمل.")}</p></div><span className="section-index">01 — 10</span></div></ScrollReveal>
           <div className="division-grid">
-            {divisions.map((item, i) => <ScrollReveal key={item.category} delay={i * 60}>
+            {divisions.map((item, i) => { const categoryEdit = editable.categories?.[item.category] ?? {}; return <ScrollReveal key={item.category} delay={i * 60}>
               <a className="division-card" aria-label={`${item.title[locale]} — ${copy("Voir les projets","Explore projects","استكشف المشاريع")}`} href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}/${item.category}`}>
-                <div className="division-media" style={{ backgroundImage: `url("${item.image}")` }} />
-                <div className="division-content"><span className="kicker">0{i + 1} / AGRIPROSPÈRE</span><h3>{item.title[locale]}</h3><p>{item.copy[locale]}</p><span className="text-link division-link">{copy("Voir les projets","See projects","عرض المشاريع")} <span aria-hidden="true">↗</span></span></div>
+                <div className="division-media" style={{ backgroundImage: `url("${categoryEdit.image || item.image}")` }} />
+                <div className="division-content"><span className="kicker">0{i + 1} / AGRIPROSPÈRE</span><h3>{categoryEdit.title || item.title[locale]}</h3><p>{categoryEdit.copy || item.copy[locale]}</p><span className="text-link division-link">{copy("Voir les projets","See projects","عرض المشاريع")} <span aria-hidden="true">↗</span></span></div>
               </a>
-            </ScrollReveal>)}
+            </ScrollReveal>; })}
           </div>
         </div>
       </section>
