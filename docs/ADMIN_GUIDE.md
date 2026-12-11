@@ -34,7 +34,7 @@ Project and article translations are stored separately for French, English and A
 - Projects: create/edit portfolio records, divisions, location, image path, feature flag, ordering, SEO and all translations.
 - News & articles: create/edit editorial records, image path, author, category, SEO and all translations.
 - Enquiries: review submitted messages and update status.
-- Media library: register existing storage assets, alt text, visibility and approval state. File upload itself is not enabled until storage policies and rotated media credentials are verified.
+- Media library: upload PDF/JPEG/PNG files into the private `company-private` bucket, register them as drafts, and capture alt text in French, English and Arabic. The private bucket is limited to 20 MB and its MIME allowlist is enforced by Storage. These uploads are not public. The `site-media` bucket is public by design; do not place unapproved drafts there. A separate approval-and-publish operation is still required before private assets can be promoted to public website media.
 - Website settings: store structured JSON settings and control whether each setting is public.
 - Dashboard: live record counts and editorial workflow shortcuts.
 
@@ -42,6 +42,7 @@ Project and article translations are stored separately for French, English and A
 
 - All admin routes are protected by server-side Supabase Auth user verification and role checks.
 - Server actions repeat authorization checks; client-side visibility is not treated as security.
-- RLS policies restrict content writes to admin roles.
+- RLS policies restrict content writes to admin roles. Storage uploads, updates and deletes are limited to `super_admin`, `administrator` and `content_manager` using trusted `app_metadata.role` claims; `inquiry_manager` and `project_manager` cannot manage files.
+- The `site-media` bucket is publicly readable. Public-bucket contents are accessible regardless of the `media_assets.approval_status` field, so only approved, publish-ready assets should ever be copied or uploaded there.
 - The admin proxy refreshes Auth cookies and marks admin responses private/no-store.
 - No default admin account or password is created by this code.
