@@ -8,7 +8,7 @@ const divisionLabels: Record<string, string> = {
   investment: "INVESTMENT", partnerships: "PARTNERSHIPS", real_estate: "REAL ESTATE", shipping: "SHIPPING & LOGISTICS",
 };
 
-export async function PublishedPortfolio({ locale, kind, division, limit, page = 1 }: { locale: Locale; kind: "projects" | "news"; division?: string; limit?: number; page?: number }) {
+export async function PublishedPortfolio({ locale, kind, division, limit, page = 1, basePath }: { locale: Locale; kind: "projects" | "news"; division?: string; limit?: number; page?: number; basePath?: string }) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     return <div className="published-empty">Connect the public Supabase environment to display approved content.</div>;
   }
@@ -26,7 +26,10 @@ export async function PublishedPortfolio({ locale, kind, division, limit, page =
     if (error) throw new Error(error.message);
     const totalPages = Math.max(1, Math.ceil((count || 0) / pageSize));
     const heading = division ? (divisionLabels[division] || division) : (locale === "fr" ? "Projets de l’entreprise" : locale === "en" ? "Company Projects" : "مشاريع الشركة");
-    const projectRoot = `/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}`;
+    const projectRoot = basePath || `/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}`;
+    const pageNumbers: (number | "ellipsis-start" | "ellipsis-end")[] = totalPages <= 7
+      ? Array.from({ length: totalPages }, (_, i) => i + 1)
+      : [1, ...(currentPage > 3 ? ["ellipsis-start" as const] : []), ...Array.from({ length: Math.max(0, Math.min(totalPages - 2, currentPage + 1) - Math.max(2, currentPage - 1) + 1) }, (_, i) => Math.max(2, currentPage - 1) + i), ...(currentPage < totalPages - 2 ? ["ellipsis-end" as const] : []), totalPages];
     return <section className="published-content-section">
       <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / COMPANY PORTFOLIO</div><h2>{heading}</h2><p className="section-intro-copy">{locale === "fr" ? "Chaque fiche présente le contexte, les objectifs et les principaux axes du projet." : locale === "ar" ? "تعرض كل صفحة سياق المشروع وأهدافه ومحاوره الرئيسية." : "Explore each project profile for its context, objectives and key areas of work."}</p></div></div>
       {data?.length ? <>
@@ -45,12 +48,16 @@ export async function PublishedPortfolio({ locale, kind, division, limit, page =
             <div className="published-project-copy"><h3>{tr.title}</h3><p>{cardDescription}</p><small>{[project.location, project.country].filter(Boolean).join(" · ")}</small><span className="published-card-cta">{locale === "fr" ? "Lire le projet" : locale === "ar" ? "اقرأ تفاصيل المشروع" : "Read project story"} <span aria-hidden="true">↗</span></span></div>
           </Link>;
         })}</div>
-        {!limit && totalPages > 1 ? <nav className="published-pagination" aria-label={locale === "fr" ? "Pagination des projets" : locale === "ar" ? "ترقيم صفحات المشاريع" : "Project pages"}>
-          <span>{locale === "fr" ? `Page ${currentPage} sur ${totalPages}` : locale === "ar" ? `الصفحة ${currentPage} من ${totalPages}` : `Page ${currentPage} of ${totalPages}`}</span>
-          <div className="published-pagination-links">
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((number) => <Link key={number} href={number === 1 ? projectRoot : `${projectRoot}?page=${number}`} aria-current={number === currentPage ? "page" : undefined} className={number === currentPage ? "is-active" : ""}>{number}</Link>)}
+        {!limit && totalPages > 1 ? <nav className="published-pagination" aria-label={locale === "fr" ? "Pagination des projets" : locale === "ar" ? "ترقيم صفحات المشاريع" : "Project pagination"}>
+          <div className="published-pagination-summary">
+            <strong>{(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, count || 0)}</strong>
+            <span>{locale === "fr" ? `sur ${count || 0} projets` : locale === "ar" ? `من أصل ${count || 0} مشروع` : `of ${count || 0} projects`}</span>
           </div>
-          {currentPage < totalPages ? <Link className="published-pagination-next" href={`${projectRoot}?page=${currentPage + 1}`}>{locale === "fr" ? "Suivant" : locale === "ar" ? "التالي" : "Next"} →</Link> : null}
+          <div className="published-pagination-controls">
+            {currentPage > 1 ? <Link className="published-page-direction" href={currentPage === 2 ? projectRoot : `${projectRoot}?page=${currentPage - 1}`} aria-label="Previous page">← <span>{locale === "fr" ? "Précédent" : locale === "ar" ? "السابق" : "Previous"}</span></Link> : <span className="published-page-direction is-disabled">← <span>{locale === "fr" ? "Précédent" : locale === "ar" ? "السابق" : "Previous"}</span></span>}
+            <div className="published-pagination-links">{pageNumbers.map((item) => item === "ellipsis-start" || item === "ellipsis-end" ? <span className="published-page-ellipsis" key={item}>…</span> : <Link key={item} href={item === 1 ? projectRoot : `${projectRoot}?page=${item}`} aria-current={item === currentPage ? "page" : undefined} className={item === currentPage ? "is-active" : ""}>{item}</Link>)}</div>
+            {currentPage < totalPages ? <Link className="published-page-direction" href={`${projectRoot}?page=${currentPage + 1}`}><span>{locale === "fr" ? "Suivant" : locale === "ar" ? "التالي" : "Next"}</span> →</Link> : <span className="published-page-direction is-disabled"><span>{locale === "fr" ? "Suivant" : locale === "ar" ? "التالي" : "Next"}</span> →</span>}
+          </div>
         </nav> : null}
       </> : <div className="published-empty">{locale === "fr" ? "Aucun projet de l’entreprise n’est publié pour le moment." : locale === "en" ? "Company projects will appear here when published from the admin workspace." : "ستظهر مشاريع الشركة هنا عند نشرها من لوحة الإدارة."}</div>}
     </section>;
