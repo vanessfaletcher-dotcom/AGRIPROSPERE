@@ -71,8 +71,9 @@ export default async function AdminProjectsPage() {
                 <tr key={project.id}>
                   <td><strong>{title}</strong><small>{project.slug}</small></td>
                   <td>{category}</td>
+                  <td>{project.project_start_date || "—"}{project.project_completion_date ? " → " + project.project_completion_date : ""}</td>
+                  <td>{project.project_video_url || project.project_video_path ? "Video added" : "—"}</td>
                   <td><span className={`admin-pill status-${project.status}`}>{project.status}</span></td>
-                  <td>{project.is_featured ? "Yes" : "—"}</td>
                   <td>{new Date(project.updated_at).toLocaleDateString("en-GB")}</td>
                   <td><Link className="admin-row-link" href={`/admin/projects/${project.id}`}>Edit ↗</Link></td>
                 </tr>
