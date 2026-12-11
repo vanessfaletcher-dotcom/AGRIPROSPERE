@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/SiteChrome";
+import { DocumentLocale } from "@/components/DocumentLocale";
 import { isLocale, type Locale } from "@/lib/i18n";
+
+// This locale shell reads route params and synchronizes the document language.
+export const instant = false;
 
 export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   return params.then(({ locale }) => {
@@ -30,6 +34,7 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   return (
     <div className="site-shell" dir={locale === "ar" ? "rtl" : "ltr"}>
+      <DocumentLocale />
       <Header locale={locale} />
       {children}
       <Footer locale={locale} />

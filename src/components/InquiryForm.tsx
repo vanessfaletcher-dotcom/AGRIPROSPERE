@@ -12,8 +12,9 @@ export function InquiryForm({ locale = "fr", category = "general" }: { locale?: 
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     setStatus("sending");
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch("/api/inquiries", {
@@ -21,7 +22,9 @@ export function InquiryForm({ locale = "fr", category = "general" }: { locale?: 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...payload, locale, category }),
       });
-      setStatus(response.ok ? "sent" : "error");
+      if (!response.ok) { setStatus("error"); return; }
+      formElement.reset();
+      setStatus("sent");
     } catch {
       setStatus("error");
     }
@@ -33,16 +36,16 @@ export function InquiryForm({ locale = "fr", category = "general" }: { locale?: 
 
   return (
     <form className="form-grid" onSubmit={submit}>
-      <div className="field"><label htmlFor="name">{copy[0]} *</label><input id="name" name="name" required minLength={2} /></div>
-      <div className="field"><label htmlFor="email">{copy[1]} *</label><input id="email" name="email" type="email" required /></div>
-      <div className="field"><label htmlFor="phone">{copy[2]}</label><input id="phone" name="phone" /></div>
-      <div className="field"><label htmlFor="company">{copy[3]}</label><input id="company" name="company" /></div>
-      <div className="field full"><label htmlFor="message">{copy[4]} *</label><textarea id="message" name="message" required minLength={10} /></div>
+      <div className="field"><label htmlFor="name">{copy[0]} *</label><input id="name" name="name" autoComplete="name" required minLength={2} maxLength={160} /></div>
+      <div className="field"><label htmlFor="email">{copy[1]} *</label><input id="email" name="email" type="email" autoComplete="email" required maxLength={254} /></div>
+      <div className="field"><label htmlFor="phone">{copy[2]}</label><input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={80} /></div>
+      <div className="field"><label htmlFor="company">{copy[3]}</label><input id="company" name="company" autoComplete="organization" maxLength={200} /></div>
+      <div className="field full"><label htmlFor="message">{copy[4]} *</label><textarea id="message" name="message" required minLength={10} maxLength={10000} /></div>
       <div className="field full">
         <label><input type="checkbox" name="consent" required /> {locale === "fr" ? "J’accepte que ces informations soient utilisées pour répondre à ma demande." : locale === "en" ? "I consent to my information being used to respond to this request." : "أوافق على استخدام هذه المعلومات للرد على طلبي."}</label>
       </div>
       {status === "error" && <div className="field full" role="alert">{copy[7]}</div>}
-      <button className="cta cta-dark" type="submit" disabled={status === "sending"}>{status === "sending" ? "..." : copy[5]}</button>
+      <button className="cta cta-dark" type="submit" disabled={status === "sending"} aria-live="polite">{status === "sending" ? (locale === "fr" ? "Envoi..." : locale === "en" ? "Sending..." : "جارٍ الإرسال...") : copy[5]}</button>
     </form>
   );
 }

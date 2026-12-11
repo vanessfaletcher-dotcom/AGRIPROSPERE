@@ -1,5 +1,10 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { InquiryForm } from "@/components/InquiryForm";
+import { PublishedPortfolio } from "@/components/PublishedPortfolio";
+
+export const instant = false;
 import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
 
 const titles: Record<Locale, Record<string, string>> = {
@@ -93,7 +98,7 @@ export default async function GenericPage({
       </section>
       <section className="section">
         <div className="container">
-          <div className="content-grid">
+          <ScrollReveal><div className="content-grid">
             <article className="content-card">
               <h2>{t.vision}</h2>
               <p>{descriptions[locale][key]}</p>
@@ -108,11 +113,13 @@ export default async function GenericPage({
                 <>
                   <h2>{locale === "fr" ? "Contenu vérifié requis" : locale === "en" ? "Verified content required" : "مطلوب محتوى موثق"}</h2>
                   <p>{locale === "fr" ? "Cette section est structurée pour accueillir les informations approuvées par la direction. Aucun chiffre, document ou accomplissement non vérifié n’est présenté publiquement." : locale === "en" ? "This section is structured to publish information approved by management. No unverified figures, documents or achievements are presented publicly." : "هذه الصفحة جاهزة لنشر المعلومات المعتمدة من الإدارة، ولا يعرض أي رقم أو وثيقة أو إنجاز غير موثق."}</p>
-                  <a className="text-link" href={`/${locale}/${t.slugs[8]}`}>{t.nav[8]} →</a>
+                  <Link className="text-link" href={`/${locale}/${t.slugs[8]}`}>{t.nav[8]} →</Link>
                 </>
               )}
             </article>
-          </div>
+          </div></ScrollReveal>
+          {["projets", "projects", "المشاريع"].includes(key) ? <PublishedPortfolio locale={locale} kind="projects" /> : null}
+          {["actualites", "news", "الأخبار"].includes(key) ? <PublishedPortfolio locale={locale} kind="news" /> : null}
         </div>
       </section>
     </main>
