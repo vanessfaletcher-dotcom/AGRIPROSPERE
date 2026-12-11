@@ -305,3 +305,25 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
   .nav-links a::after { display:none; }
   .hero { background-position:center, 58% center; }
 }
+
+/* Project and capability page refinements */
+.concept-wrap { min-height:100%; }
+.concept-tall .concept-card { height:540px; }
+.concept-wide .concept-card { height:540px; }
+.content-card { border:1px solid rgba(18,59,42,.12); border-radius:22px; padding:clamp(24px,4vw,42px); background:rgba(255,255,255,.52); box-shadow:0 16px 44px rgba(10,37,27,.045); }
+.content-card h2 { font-family:Georgia,serif; font-size:clamp(28px,3vw,40px); line-height:1.08; }
+.content-card p { font-size:16px; line-height:1.8; color:#58635b; }
+.status { display:inline-flex; margin-top:18px; padding:10px 14px; border-radius:999px; background:var(--sage); color:var(--evergreen); font-size:12px; font-weight:700; }
+.page-hero { position:relative; overflow:hidden; }
+.page-hero::after { content:""; position:absolute; width:45vw; height:45vw; right:-14vw; top:8%; border:1px solid rgba(220,232,216,.16); border-radius:50%; box-shadow:0 0 0 70px rgba(220,232,216,.025),0 0 0 140px rgba(220,232,216,.02); pointer-events:none; }
+.page-hero .container { position:relative; z-index:1; animation:title-rise .85s cubic-bezier(.2,.75,.25,1) both; }
+[dir="rtl"] .concept-top { direction:ltr; }
+[dir="rtl"] .concept-info { text-align:right; }
+@media (max-width:700px) {
+  .concept-tall .concept-card,.concept-wide .concept-card { height:430px; }
+  .content-card { padding:24px; }
+  .page-hero::after { width:80vw; height:80vw; right:-35vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-hero .container { animation:none!important; }
+}
