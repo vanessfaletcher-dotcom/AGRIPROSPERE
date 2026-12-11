@@ -28,14 +28,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return title ? { title: `${title} | AGRIPROSPÈRE`, description: (description || title).slice(0, 160) } : { title: "AGRIPROSPÈRE" };
 }
 
-export default async function PublishedDetailPage({ params }: { params: Promise<{ locale: string; collection: string; slug: string }> }) {
+export default async function PublishedDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; collection: string; slug: string }>;
+  searchParams?: Promise<{ page?: string }>;
+}) {
   const { locale, collection, slug } = await params;
+  const query = searchParams ? await searchParams : {};
+  const requestedPage = Number.parseInt(query.page || "1", 10);
+  const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   if (!isLocale(locale)) notFound();
   const projectPaths = ["projects", "projets", "المشاريع"];
   const newsPaths = ["news", "actualites", "الأخبار"];
   if (projectPaths.includes(collection)) {
     const divisions = ["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"];
-    if (divisions.includes(slug)) return <main><section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / COMPANY PROJECTS</div><h1>{slug.replaceAll("_", " ")}</h1></div></section><section className="section"><div className="container"><PublishedPortfolio locale={locale} kind="projects" division={slug} /></div></section></main>;
+    if (divisions.includes(slug)) return <main><section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / COMPANY PROJECTS</div><h1>{slug.replaceAll("_", " ")}</h1></div></section><section className="section"><div className="container"><PublishedPortfolio locale={locale} kind="projects" division={slug} page={page} basePath={`/${locale}/${collection}/${slug}`} /></div></section></main>;
     return <PublishedDetail locale={locale} slug={slug} kind="projects" />;
   }
   if (newsPaths.includes(collection)) return <PublishedDetail locale={locale} slug={slug} kind="news" />;

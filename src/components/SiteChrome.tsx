@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { dictionaries, localeNames, type Locale } from "@/lib/i18n";
 
-export function Brand({ inverted = false }: { inverted?: boolean }) {
+export function Brand({ inverted = false, locale }: { inverted?: boolean; locale: Locale }) {
   return (
-    <Link className={`brand${inverted ? " brand-inverted" : ""}`} href="/" aria-label="AGRIPROSPÈRE">
+    <Link className={`brand${inverted ? " brand-inverted" : ""}`} href={`/${locale}`} aria-label="AGRIPROSPÈRE">
       <img src="/brand/agriprospere-logo.svg" alt="AGRIPROSPÈRE — Cultiver aujourd’hui, nourrir demain" className="brand-logo" />
     </Link>
   );
@@ -46,7 +46,7 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="nav-wrap">
       <nav className="nav container" aria-label="Navigation principale">
-        <Brand />
+        <Brand locale={locale} />
         <div className="nav-links">
           {t.nav.map((label, index) => (
             <a key={label} href={`/${locale}/${t.slugs[index]}`} aria-current={pathname === `/${locale}/${t.slugs[index]}` ? "page" : undefined}>{label}</a>
@@ -80,7 +80,7 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <Brand inverted />
+            <Brand inverted locale={locale} />
             <p style={{ maxWidth: 360, marginTop: 22 }}>{t.footerDesc}</p>
           </div>
           <div>
