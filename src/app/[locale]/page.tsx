@@ -90,6 +90,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               </a>
             </ScrollReveal>; })}
           </div>
+          <div className="cta-band-actions" style={{marginTop:32}}><a className="cta" href={`/${locale}/productions`}>{copy("Découvrir les 140 filières","Explore all 140 production lines","اكتشف 140 مجالاً إنتاجياً")} ↗</a></div>
         </div>
       </section>
       <section className="section">
