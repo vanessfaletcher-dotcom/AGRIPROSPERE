@@ -79,6 +79,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <div className="hero-scroll">{copy("DÉFILER POUR EXPLORER","SCROLL TO EXPLORE","مرر للاستكشاف")} <span /></div>
       </section>
 
+      <section className="story-section">
+        <div className="story-backdrop" />
+        <div className="container story-content">
+          <ScrollReveal><div className="kicker">{copy("DE LA TERRE À LA VALEUR","FROM SOIL TO VALUE","من الأرض إلى القيمة")}</div>
+            <h2>{copy("Tout commence par une graine.","Every great thing starts with a seed.","كل شيء عظيم يبدأ ببذرة.")}</h2>
+            <p>{copy("Cultiver. Transformer. Construire. Investir. Une vision qui relie les ressources, les savoir-faire et les opportunités.","Cultivate. Process. Build. Invest. A vision connecting resources, expertise and opportunity.","نزرع. نُحوّل. نبني. نستثمر. رؤية تربط الموارد والخبرات والفرص.")}</p>
+          </ScrollReveal>
+          <StoryJourney steps={[
+            { title: copy("LA GRAINE","THE SEED","البذرة"), description: copy("Le début d’une ambition","The beginning of an ambition","بداية الطموح") },
+            { title: copy("LES RACINES","THE ROOTS","الجذور"), description: copy("Ancrer les idées dans le territoire","Ground ideas in the land","ترسيخ الأفكار في الأرض") },
+            { title: copy("LA POUSSE","THE SHOOT","النبتة"), description: copy("Faire grandir le potentiel","Nurture potential","تنمية الإمكانات") },
+            { title: copy("LA RÉCOLTE","THE HARVEST","الحصاد"), description: copy("Créer une ressource durable","Create lasting resources","خلق موارد مستدامة") },
+            { title: copy("LA TRANSFORMATION","PROCESSING","التحويل"), description: copy("Ajouter de la valeur localement","Add value locally","إضافة القيمة محلياً") },
+            { title: copy("L’INDUSTRIE","INDUSTRY","الصناعة"), description: copy("Relier production et marchés","Connect production and markets","ربط الإنتاج بالأسواق") },
+            { title: copy("L’AVENIR BÂTI","A FUTURE BUILT","مستقبل نبنيه"), description: copy("Investir dans ce qui dure","Invest in what lasts","الاستثمار فيما يدوم") },
+          ]} />
+        </div>
+      </section>
+
       <section className="section intro-section">
         <div className="container intro-grid">
           <ScrollReveal><div className="kicker">AGRIPROSPÈRE / {copy("NOTRE VISION","OUR VISION","رؤيتنا")}</div>
@@ -122,24 +141,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
       </section>
 
-      <section className="story-section">
-        <div className="story-backdrop" />
-        <div className="container story-content">
-          <ScrollReveal><div className="kicker">{copy("DE LA TERRE À LA VALEUR","FROM SOIL TO VALUE","من الأرض إلى القيمة")}</div>
-            <h2>{copy("Tout commence par une graine.","Every great thing starts with a seed.","كل شيء عظيم يبدأ ببذرة.")}</h2>
-            <p>{copy("Cultiver. Transformer. Construire. Investir. Une vision qui relie les ressources, les savoir-faire et les opportunités.","Cultivate. Process. Build. Invest. A vision connecting resources, expertise and opportunity.","نزرع. نُحوّل. نبني. نستثمر. رؤية تربط الموارد والخبرات والفرص.")}</p>
-          </ScrollReveal>
-          <StoryJourney steps={[
-            { title: copy("LA GRAINE","THE SEED","البذرة"), description: copy("Le début d’une ambition","The beginning of an ambition","بداية الطموح") },
-            { title: copy("LES RACINES","THE ROOTS","الجذور"), description: copy("Ancrer les idées dans le territoire","Ground ideas in the land","ترسيخ الأفكار في الأرض") },
-            { title: copy("LA POUSSE","THE SHOOT","النبتة"), description: copy("Faire grandir le potentiel","Nurture potential","تنمية الإمكانات") },
-            { title: copy("LA RÉCOLTE","THE HARVEST","الحصاد"), description: copy("Créer une ressource durable","Create lasting resources","خلق موارد مستدامة") },
-            { title: copy("LA TRANSFORMATION","PROCESSING","التحويل"), description: copy("Ajouter de la valeur localement","Add value locally","إضافة القيمة محلياً") },
-            { title: copy("L’INDUSTRIE","INDUSTRY","الصناعة"), description: copy("Relier production et marchés","Connect production and markets","ربط الإنتاج بالأسواق") },
-            { title: copy("L’AVENIR BÂTI","A FUTURE BUILT","مستقبل نبنيه"), description: copy("Investir dans ce qui dure","Invest in what lasts","الاستثمار فيما يدوم") },
-          ]} />
-        </div>
-      </section>
+
 
       <section className="section section-dark">
         <div className="container">
