@@ -15,21 +15,24 @@ const divisionLabels: Record<string, string> = {
   shipping: "SHIPPING & LOGISTICS",
 };
 
-export async function PublishedPortfolio({ locale, kind }: { locale: Locale; kind: "projects" | "news" }) {
+export async function PublishedPortfolio({ locale, kind, division, limit }: { locale: Locale; kind: "projects" | "news"; division?: string; limit?: number }) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     return <div className="published-empty">Connect the public Supabase environment to display approved content.</div>;
   }
   const supabase = await createSupabaseServerClient();
   if (kind === "projects") {
-    const { data, error } = await supabase
+    let query = supabase
       .from("projects")
       .select("id,slug,division,country,location,featured_image_path,project_video_url,project_video_path,project_translations!inner(title,summary,description,locale)")
       .eq("project_type", "company")
       .eq("status", "published")
       .eq("project_translations.locale", locale)
       .order("sort_order");
+    if (division) query = query.eq("division", division);
+    if (limit) query = query.limit(limit);
+    const { data, error } = await query;
     if (error) throw new Error(error.message);
-    const heading = locale === "fr" ? "Projets de l’entreprise" : locale === "en" ? "Company Projects" : "مشاريع الشركة";
+    const heading = division ? (divisionLabels[division] || division) : (locale === "fr" ? "Projets de l’entreprise" : locale === "en" ? "Company Projects" : "مشاريع الشركة");
     return <section className="published-content-section"><div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / COMPANY PORTFOLIO</div><h2>{heading}</h2></div></div>
       {data?.length ? <div className="published-project-grid">{data.map((project) => { const tr = project.project_translations[0]; const hasVideo = Boolean(project.project_video_url || project.project_video_path); return <Link className="published-project-card" key={project.id} href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}/${project.slug}`}><div className="published-project-image" role="img" aria-label={tr.title} style={project.featured_image_path ? { backgroundImage: 'url("' + project.featured_image_path + '")' } : undefined}><span>{divisionLabels[project.division] || project.division.toUpperCase()}</span>{hasVideo ? <span className="published-project-video-label">VIDEO</span> : null}</div><div className="published-project-copy"><h3>{tr.title}</h3><p>{tr.summary || tr.description || ""}</p><small>{[project.location, project.country].filter(Boolean).join(" · ")}</small></div></Link>; })}</div> : <div className="published-empty">{locale === "fr" ? "Aucun projet de l’entreprise n’est publié pour le moment." : locale === "en" ? "Company projects will appear here when published from the admin workspace." : "ستظهر مشاريع الشركة هنا عند نشرها من لوحة الإدارة."}</div>}
     </section>;
