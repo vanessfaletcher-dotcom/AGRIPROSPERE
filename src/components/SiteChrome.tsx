@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { dictionaries, localeNames, type Locale } from "@/lib/i18n";
 
@@ -22,6 +22,19 @@ export function Header({ locale }: { locale: Locale }) {
   const router = useRouter();
   const t = dictionaries[locale];
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const updateScrollState = () => {
+      document.documentElement.dataset.scrolled = window.scrollY > 24 ? "true" : "false";
+    };
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
   function changeLocale(next: Locale) {
     const parts = pathname.split("/").filter(Boolean);
     parts[0] = next;
@@ -34,7 +47,7 @@ export function Header({ locale }: { locale: Locale }) {
         <Brand />
         <div className="nav-links">
           {t.nav.map((label, index) => (
-            <a key={label} href={`/${locale}/${t.slugs[index]}`}>{label}</a>
+            <a key={label} href={`/${locale}/${t.slugs[index]}`} aria-current={pathname === `/${locale}/${t.slugs[index]}` ? "page" : undefined}>{label}</a>
           ))}
         </div>
         <div className="nav-actions">
@@ -44,12 +57,12 @@ export function Header({ locale }: { locale: Locale }) {
             </select>
           </div>
           <a className="cta" href={`/${locale}/${t.slugs[8]}`}>{t.nav[8]}</a>
-          <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">☰</button>
+          <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close menu" : "Open menu"}><span aria-hidden="true">{open ? "×" : "☰"}</span></button>
         </div>
         {open && (
-          <div className="mobile-panel">
+          <div className="mobile-panel" id="mobile-navigation">
             {t.nav.map((label, index) => (
-              <a key={label} href={`/${locale}/${t.slugs[index]}`} onClick={() => setOpen(false)}>{label}</a>
+              <a key={label} href={`/${locale}/${t.slugs[index]}`} aria-current={pathname === `/${locale}/${t.slugs[index]}` ? "page" : undefined} onClick={() => setOpen(false)}>{label}</a>
             ))}
           </div>
         )}
