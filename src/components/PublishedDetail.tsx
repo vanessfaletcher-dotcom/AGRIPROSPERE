@@ -9,8 +9,13 @@ const divisionLabels: Record<string, string> = {
   crop_production: "CROP PRODUCTION", fisheries: "FISHERIES", infrastructure: "INFRASTRUCTURE",
   investment: "INVESTMENT", partnerships: "PARTNERSHIPS", real_estate: "REAL ESTATE", shipping: "SHIPPING & LOGISTICS",
 };
-function renderStructuredText(raw: string, key: string) {
+function renderStructuredText(raw: string, key: string, forceList = false) {
   const lines = raw.split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean);
+  if (forceList && lines.length === 1) {
+    const separator = key === "activities" ? /;\\s*/ : /,\\s*(?=[A-Z])/;
+    const items = lines[0].split(separator).map((item) => item.trim().replace(/[.;,]$/, "")).filter(Boolean);
+    if (items.length > 1) return <ul>{items.map((item, index) => <li key={key + "-forced-" + index}>{item}</li>)}</ul>;
+  }
   const blocks: Array<{ type: "paragraph" | "list"; value: string[] }> = [];
   for (const line of lines) {
     const bullet = /^(?:[-*•] |\\d+[.)] )/.test(line);
@@ -61,8 +66,8 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
       {videoSource ? <section className="published-detail-video"><h2>{labels.video}</h2><video controls playsInline preload="metadata" src={videoSource}>Your browser does not support embedded video.</video></section> : null}
       <article className="published-detail-body">
         {tr.description ? <section><h2>{labels.overview}</h2>{renderStructuredText(tr.description, "description")}</section> : null}
-        {tr.objectives ? <section><h2>{labels.objectives}</h2>{renderStructuredText(tr.objectives, "objectives")}</section> : null}
-        {tr.activities ? <section><h2>{labels.activities}</h2>{renderStructuredText(tr.activities, "activities")}</section> : null}
+        {tr.objectives ? <section><h2>{labels.objectives}</h2>{renderStructuredText(tr.objectives, "objectives", true)}</section> : null}
+        {tr.activities ? <section><h2>{labels.activities}</h2>{renderStructuredText(tr.activities, "activities", true)}</section> : null}
         {(startDate || completionDate || data.location || data.country) ? <section className="published-project-facts"><h2>{labels.timeline}</h2><dl>
           {startDate ? <div><dt>{labels.start}</dt><dd>{startDate}</dd></div> : null}
           {completionDate ? <div><dt>{labels.finish}</dt><dd>{completionDate}</dd></div> : null}
