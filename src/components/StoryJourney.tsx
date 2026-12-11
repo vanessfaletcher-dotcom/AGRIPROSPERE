@@ -8,37 +8,39 @@ const growthVideo = "https://videos.pexels.com/video-files/8522207/8522207-hd_19
 const growthPoster = "https://images.pexels.com/videos/8522207/grow-growth-lapse-plant-8522207.jpeg?auto=compress&dpr=1&h=1200&w=2000";
 
 export function StoryJourney({ steps }: { steps: JourneyStep[] }) {
-  const experienceRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const experience = experienceRef.current;
+    const stage = stageRef.current;
     const video = videoRef.current;
-    if (!experience || !video) return;
+    if (!stage || !video) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) return;
 
-    let frame = 0;
+    let raf = 0;
     let duration = 0;
     let lastTime = -1;
 
-    const syncFrame = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = experience.getBoundingClientRect();
-        const scrollable = Math.max(1, experience.offsetHeight - window.innerHeight);
-        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-        if (duration > 0) {
-          const nextTime = Math.min(duration - 0.04, Math.max(0, progress * duration));
-          if (Math.abs(nextTime - lastTime) > 0.035) {
-            video.currentTime = nextTime;
-            lastTime = nextTime;
+    const updateFromScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const rect = stage.getBoundingClientRect();
+        const viewport = window.innerHeight;
+        // Map the video’s ordinary passage through the viewport to its timeline.
+        // No sticky positioning, scroll snapping, wheel interception or forced wait.
+        const progress = Math.min(1, Math.max(0, (viewport - rect.top) / (viewport + rect.height)));
+        if (duration > 0 && video.readyState >= 2) {
+          const time = Math.min(duration - 0.05, Math.max(0, progress * duration));
+          if (Math.abs(time - lastTime) >= 0.025) {
+            video.currentTime = time;
+            lastTime = time;
           }
         }
-        experience.style.setProperty("--journey-progress", String(progress));
+        stage.style.setProperty("--journey-progress", String(progress));
         const active = Math.min(steps.length - 1, Math.floor(progress * steps.length));
-        experience.querySelectorAll<HTMLElement>("[data-journey-step]").forEach((node, index) => {
+        stage.querySelectorAll<HTMLElement>("[data-journey-step]").forEach((node, index) => {
           node.dataset.active = String(index === active);
         });
       });
@@ -46,25 +48,25 @@ export function StoryJourney({ steps }: { steps: JourneyStep[] }) {
 
     const onMetadata = () => {
       duration = Number.isFinite(video.duration) ? video.duration : 0;
-      syncFrame();
+      updateFromScroll();
     };
 
     video.addEventListener("loadedmetadata", onMetadata);
-    window.addEventListener("scroll", syncFrame, { passive: true });
-    window.addEventListener("resize", syncFrame);
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    window.addEventListener("resize", updateFromScroll);
     if (video.readyState >= 1) onMetadata();
-    else syncFrame();
+    else updateFromScroll();
 
     return () => {
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(raf);
       video.removeEventListener("loadedmetadata", onMetadata);
-      window.removeEventListener("scroll", syncFrame);
-      window.removeEventListener("resize", syncFrame);
+      window.removeEventListener("scroll", updateFromScroll);
+      window.removeEventListener("resize", updateFromScroll);
     };
   }, [steps.length]);
 
   return (
-    <div className="journey-experience journey-video-scrub" ref={experienceRef}>
+    <div className="journey-experience journey-video-scrub" ref={stageRef}>
       <div className="journey-visual journey-visual-real journey-video-stage">
         <video
           ref={videoRef}
@@ -73,22 +75,22 @@ export function StoryJourney({ steps }: { steps: JourneyStep[] }) {
           poster={growthPoster}
           muted
           playsInline
-          preload="metadata"
-          aria-label="Time-lapse video of a seedling sprouting and growing from rich soil"
+          preload="auto"
+          disablePictureInPicture
+          aria-label="Time-lapse video of a seedling sprouting and growing from soil"
         />
         <div className="journey-video-shade" aria-hidden="true" />
         <span className="journey-visual-index">01 / 07</span>
         <span className="journey-visual-caption">From the first sign of life.</span>
-        <span className="journey-visual-credit">SCROLL TO GROW · NATURE IN MOTION</span>
-        <span className="journey-video-hint" aria-hidden="true">SCROLL TO CONTROL THE STORY ↓</span>
+        <span className="journey-visual-credit">A LIVING STORY · FROM SOIL TO VALUE</span>
+        <div className="journey-progress-track" aria-hidden="true"><span /></div>
       </div>
-      <div className="story-steps journey-video-steps" role="list" aria-label="The journey from seed to shared value">
+      <div className="journey-video-steps" role="list" aria-label="From seed to shared value">
         {steps.map((step, index) => (
-          <article key={step.title} role="listitem" data-journey-step={index} data-active={index === 0} className="story-step journey-step">
+          <div key={step.title} role="listitem" data-journey-step={index} data-active={index === 0}>
             <span>0{index + 1}</span>
             <strong>{step.title}</strong>
-            <small>{step.description}</small>
-          </article>
+          </div>
         ))}
       </div>
     </div>
