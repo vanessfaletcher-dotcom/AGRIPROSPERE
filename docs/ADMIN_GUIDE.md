@@ -33,7 +33,7 @@ Project and article translations are stored separately for French, English and A
 
 - Projects: create/edit portfolio records, divisions, location, image path, feature flag, ordering, SEO and all translations.
 - News & articles: create/edit editorial records, image path, author, category, SEO and all translations.
-- Enquiries: review submitted messages and update status.
+- Enquiries: review submitted messages and update status. When Resend is configured, each successful database insert triggers an internal notification email; a mail-provider failure does not discard the saved inquiry.
 - Media library: upload PDF/JPEG/PNG files into the private `company-private` bucket, register them as drafts, and capture alt text in French, English and Arabic. The private bucket is limited to 20 MB and its MIME allowlist is enforced by Storage. These uploads are not public. The `site-media` bucket is public by design; do not place unapproved drafts there. A separate approval-and-publish operation is still required before private assets can be promoted to public website media.
 - Website settings: store structured JSON settings and control whether each setting is public.
 - Dashboard: live record counts and editorial workflow shortcuts.
