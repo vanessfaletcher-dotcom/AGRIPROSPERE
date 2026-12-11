@@ -141,6 +141,26 @@ export async function saveMediaAsset(form: FormData) {
   redirect("/admin/media?saved=1");
 }
 
+export async function updateMediaAsset(form: FormData) {
+  const { supabase, user } = await requireAdmin(["super_admin", "administrator", "content_manager"]);
+  const id = value(form, "id");
+  const approval = value(form, "approval_status");
+  if (!id || !["draft", "review", "approved"].includes(approval)) throw new Error("Invalid media review details.");
+  const altText = {
+    en: optional(form, "alt_en"),
+    fr: optional(form, "alt_fr"),
+    ar: optional(form, "alt_ar"),
+  };
+  const { error } = await supabase.from("media_assets").update({
+    approval_status: approval,
+    alt_text: altText,
+    is_public: false,
+  }).eq("id", id);
+  if (error) throw new Error(error.message);
+  await supabase.from("admin_audit_logs").insert({ actor_user_id: user.id, action: "media.reviewed", entity_type: "media_asset", entity_id: id, details: { approval_status: approval } });
+  revalidatePath("/admin/media");
+}
+
 export async function signOutAdmin() {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
