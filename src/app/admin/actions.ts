@@ -32,7 +32,7 @@ export async function saveProject(form: FormData) {
     throw new Error("Please provide a valid slug, division and workflow status.");
   }
   const payload = {
-    slug, division, country: optional(form, "country"), location: optional(form, "location"),
+    slug, division, country: optional(form, "country"), location: optional(form, "location"), featured_image_path: optional(form, "featured_image_path"),
     status, is_featured: form.get("is_featured") === "on",
     sort_order: Number(value(form, "sort_order") || 0),
     published_at: status === "published" ? new Date().toISOString() : null,
