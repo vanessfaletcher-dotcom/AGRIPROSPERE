@@ -90,6 +90,7 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
      <Image unoptimized width={1400} height={560} className="division-media" style={{width:"100%",height:"clamp(220px, 34vw, 420px)",objectFit:"cover",borderRadius:18}} src={group.image} alt={`${group.title} production and farming`} loading="lazy" />
      <div className="production-items-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12}}>
       {group.items.map((item,j)=><article className="production-item-card" key={item.name} style={{padding:18,border:"1px solid rgba(36,70,49,.14)",borderRadius:14,background:"var(--surface, #fff)"}}>
+       <Image unoptimized width={900} height={650} className="production-item-image" style={{width:"100%",height:150,objectFit:"cover",borderRadius:10,marginBottom:12}} src={item.image} alt={`${item.name} crop and production`} loading="lazy" />
        <span className="kicker">{String(j+1).padStart(2,"0")} / {group.title}</span><h3 style={{marginTop:8,marginBottom:8}}>{item.name}</h3><p style={{margin:0,fontSize:14,lineHeight:1.6,color:"var(--muted, #64746a)"}}>{fr?"Production, collecte, conditionnement et valorisation selon les besoins des marchés locaux et régionaux.":"Production, harvesting, handling and value addition adapted to local and regional markets."}</p>
       </article>)}
      </div>
