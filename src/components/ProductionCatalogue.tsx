@@ -56,7 +56,6 @@ const constructionVideos = [
  {id:"yVhXhtpIRfM",title:"How new road infrastructure is supporting communities in DR Congo",category:"Roads · bridges · drainage · DR Congo",description:"UNOPS and the World Bank document road, bridge and drainage works improving rural connectivity.",source:"UNOPS / World Bank"},
  {id:"elYZ_EcGZlU",title:"Kenya’s community-powered road project",category:"Road construction · local enterprise · Kenya",description:"A World Bank film on labour-based road maintenance, local jobs and rural connectivity in Kenya.",source:"World Bank"},
  {id:"Oemj8h6DA44",title:"Inside Nigeria’s Ibom Deep Seaport development",category:"Port development · maritime infrastructure · Nigeria",description:"A documentary-style overview of the proposed deep-seaport project, engineering plans and regional trade ambitions.",source:"Waka Droid Documentary"}
- {id:"qSzHKaNLEqI",title:"The female factor — farming catfish in Nigeria",category:"Aquaculture · women-led enterprise · Nigeria",description:"FAO profiles a Nigerian woman entrepreneur and the potential of catfish farming for jobs and market opportunities.",source:"FAO"}
 ];
 
 export function ProductionCatalogue({locale}:{locale:Locale}) {
