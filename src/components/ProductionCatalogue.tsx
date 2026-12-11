@@ -68,8 +68,8 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
     <div className="section-heading"><div><div className="kicker">0{i+1} / AGRIPROSPÈRE</div><h2>{group.title}</h2></div><span className="section-index">{group.items.length} {fr?"filières":"items"}</span></div>
     <div className="division-grid">
      {group.items.map((item,j)=><article className="division-card" key={item}>
-      <div className="division-media" style={{backgroundImage:`url("${group.image}")`,minHeight:190}}/>
-      <div className="division-content"><span className="kicker">{String(j+1).padStart(2,"0")} / {group.title}</span><h3>{item}</h3><p>{fr?"Production, collecte, conditionnement et valorisation selon les besoins des marchés locaux et régionaux.":"Production, harvesting, handling and value addition adapted to local and regional markets."}</p></div>
+      <img className="division-media" src={`https://loremflickr.com/900/650/${item.imageQuery}`} alt={`${item.name} farming and production`} loading="lazy" decoding="async" />
+      <div className="division-content"><span className="kicker">{String(j+1).padStart(2,"0")} / {group.title}</span><h3>{item.name}</h3><p>{fr?"Production, collecte, conditionnement et valorisation selon les besoins des marchés locaux et régionaux.":"Production, harvesting, handling and value addition adapted to local and regional markets."}</p></div>
      </article>)}
     </div>
    </section>)}
