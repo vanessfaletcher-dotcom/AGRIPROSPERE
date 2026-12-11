@@ -23,8 +23,9 @@ export default async function AdminProjectsPage() {
   if (error) throw new Error(error.message);
 
   const companyProjects = (projects ?? []).filter((project) => project.project_type === "company");
+  const activeCompanyProjects = companyProjects.filter((project) => project.status !== "archived");
   const counts = new Map<string, number>();
-  for (const project of companyProjects) {
+  for (const project of activeCompanyProjects) {
     counts.set(project.division, (counts.get(project.division) ?? 0) + 1);
   }
 
@@ -42,7 +43,7 @@ export default async function AdminProjectsPage() {
       <div className="admin-panel">
         <p className="admin-eyebrow">CATEGORY COVERAGE</p>
         <h2>20 company projects per category</h2>
-        <p className="admin-muted">The count below includes every company project record, including drafts and archived records. Drafts remain unpublished.</p>
+        <p className="admin-muted">Counts include draft, review, approved and published company projects; archived records are excluded. Drafts remain unpublished.</p>
         <div className="admin-metric-grid">
           {categories.map(([value, label]) => {
             const count = counts.get(value) ?? 0;
