@@ -64,28 +64,33 @@ export async function POST(request: Request) {
     const from = process.env.RESEND_FROM_EMAIL;
     const to = process.env.INQUIRY_NOTIFICATION_EMAIL;
     if (resendKey && from && to) {
-      const resend = new Resend(resendKey);
-      const result = await resend.emails.send({
-        from,
-        to,
-        subject: `New AGRIPROSPÈRE inquiry — ${inquiryType}`,
-        text: [
-          `Name: ${body.name}`,
-          `Email: ${body.email}`,
-          `Phone: ${body.phone || "Not provided"}`,
-          `Organisation: ${body.company || "Not provided"}`,
-          `Category: ${inquiryType}`,
-          `Language: ${body.locale}`,
-          "",
-          "Message:",
-          body.message,
-        ].join("\\n"),
-      });
-      if (result.error) {
-        console.error("Inquiry notification failed", { name: result.error.name, message: result.error.message });
+      try {
+        const resend = new Resend(resendKey);
+        const result = await resend.emails.send({
+          from,
+          to,
+          subject: `New AGRIPROSPÈRE inquiry — ${inquiryType}`,
+          text: [
+            `Name: ${body.name}`,
+            `Email: ${body.email}`,
+            `Phone: ${body.phone || "Not provided"}`,
+            `Organisation: ${body.company || "Not provided"}`,
+            `Category: ${inquiryType}`,
+            `Language: ${body.locale}`,
+            "",
+            "Message:",
+            body.message,
+          ].join("\n"),
+        });
+        if (result.error) {
+          console.error("Inquiry notification failed", { name: result.error.name, message: result.error.message });
+          notification = "failed";
+        } else {
+          notification = "sent";
+        }
+      } catch (emailError) {
+        console.error("Inquiry notification request failed", emailError);
         notification = "failed";
-      } else {
-        notification = "sent";
       }
     }
 
