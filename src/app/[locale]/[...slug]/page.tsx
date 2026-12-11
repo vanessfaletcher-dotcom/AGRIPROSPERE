@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
 
 const pageTitles: Record<Locale, Record<string, string>> = {
@@ -73,12 +74,61 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
   const showForm = ["contact", "اتصل-بنا", "partenariats", "partnerships", "الشراكات", "investissement", "investment", "الاستثمار"].includes(key);
   const formCategory = key.includes("parten") || key.includes("الشرا") ? "partnership" : key.includes("invest") || key.includes("الاست") ? "investment" : "general";
   const isContactPage = ["contact", "اتصل-بنا"].includes(key);
+  const isAbout = ["a-propos", "about", "من-نحن"].includes(key);
 
   return (
     <main>
       <section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE</div><h1>{title}</h1></div></section>
       <section className="section"><div className="container">
-        {categoryDivision ? (
+        {isAbout ? (
+          <div className="about-experience">
+            <section className="about-opening">
+              <div className="about-opening-copy">
+                <ScrollReveal><span className="about-overline">{locale === "fr" ? "NOTRE HISTOIRE · DEPUIS 2015" : locale === "ar" ? "قصتنا · منذ 2015" : "OUR STORY · BUILDING SINCE 2015"}</span>
+                  <h2>{locale === "fr" ? <>Faire grandir les idées.<br/><em>Bâtir l’avenir.</em></> : locale === "ar" ? <>ننمي الأفكار.<br/><em>ونبني المستقبل.</em></> : <>Growing ideas.<br/><em>Building the future.</em></>}</h2>
+                  <p>{locale === "fr" ? "AGRIPROSPÈRE est une entreprise multisectorielle tournée vers les opportunités qui font avancer les marchés africains. Nous relions agriculture, production, logistique, immobilier, investissement et partenariats dans une même ambition : transformer le potentiel en valeur durable." : locale === "ar" ? "AGRIPROSPÈRE شركة متعددة القطاعات تركز على الفرص التي تدفع الأسواق الأفريقية إلى الأمام. نربط الزراعة والإنتاج والخدمات اللوجستية والعقارات والاستثمار والشراكات ضمن طموح واحد: تحويل الإمكانات إلى قيمة مستدامة." : "AGRIPROSPÈRE is a multi-sector company focused on opportunities that move African markets forward. We connect agriculture, production, logistics, real estate, investment and partnerships through one ambition: turning potential into lasting value."}</p>
+                  <div className="about-opening-actions"><Link className="cta" href={`/${locale}/${t.slugs[8]}`}>{locale === "fr" ? "Parlons de votre projet" : locale === "ar" ? "لنتحدث عن مشروعك" : "Let’s build together"} ↗</Link><a className="about-text-link" href="#about-pillars">{locale === "fr" ? "Explorer notre vision" : locale === "ar" ? "اكتشف رؤيتنا" : "Explore our vision"} ↓</a></div>
+                </ScrollReveal>
+              </div>
+              <div className="about-opening-visual" aria-label="Agricultural landscape at sunrise">
+                <div className="about-orbit about-orbit-one"/><div className="about-orbit about-orbit-two"/>
+                <div className="about-visual-caption"><span>AGRIPROSPÈRE</span><strong>2015 <i>—</i> ∞</strong><small>{locale === "fr" ? "UNE VISION EN MOUVEMENT" : locale === "ar" ? "رؤية متجددة" : "A VISION IN MOTION"}</small></div>
+                <span className="about-visual-index">01 / 03</span>
+              </div>
+            </section>
+            <section className="about-manifesto" id="about-pillars">
+              <ScrollReveal><span className="about-overline">{locale === "fr" ? "NOTRE RAISON D’ÊTRE" : locale === "ar" ? "غايتنا" : "OUR PURPOSE"}</span>
+                <h2>{locale === "fr" ? <>Le potentiel est partout.<br/><em>Les possibilités aussi.</em></> : locale === "ar" ? <>الإمكانات في كل مكان.<br/><em>والفرص كذلك.</em></> : <>Potential is everywhere.<br/><em>So are possibilities.</em></>}</h2>
+              </ScrollReveal>
+              <div className="about-manifesto-bottom"><p>{locale === "fr" ? "Nous croyons que le progrès se construit lorsque les ressources, les compétences et les capitaux se rencontrent. Notre rôle est d’identifier les occasions, de créer des connexions utiles et de soutenir des initiatives capables de générer une valeur concrète." : locale === "ar" ? "نؤمن بأن التقدم يتحقق عندما تلتقي الموارد والخبرات ورؤوس الأموال. ويتمثل دورنا في تحديد الفرص وبناء روابط فعالة ودعم المبادرات القادرة على خلق قيمة حقيقية." : "We believe progress happens when resources, expertise and capital meet. Our role is to identify opportunities, create meaningful connections and support initiatives with the potential to generate tangible value."}</p><span className="about-manifesto-mark">A<span> / </span>P</span></div>
+            </section>
+            <section className="about-pillars-section">
+              <div className="about-section-heading"><ScrollReveal><span className="about-overline">{locale === "fr" ? "UN ÉCOSYSTÈME DE POSSIBILITÉS" : locale === "ar" ? "منظومة من الفرص" : "AN ECOSYSTEM OF OPPORTUNITY"}</span><h2>{locale === "fr" ? "Plusieurs secteurs. Une vision connectée." : locale === "ar" ? "قطاعات متعددة. رؤية مترابطة." : "Many sectors. One connected vision."}</h2></ScrollReveal></div>
+              <div className="about-pillar-grid">
+                {[
+                  {n:"01",en:"Agriculture & crop production",fr:"Agriculture et production végétale",ar:"الزراعة والإنتاج النباتي",dEn:"Cultivation, farm development and stronger agricultural value chains.",dFr:"Culture, développement agricole et renforcement des chaînes de valeur.",dAr:"الزراعة وتطوير المزارع وتعزيز سلاسل القيمة الزراعية.",ic:"✳"},
+                  {n:"02",en:"Agribusiness & processing",fr:"Agrobusiness et transformation",ar:"الأعمال الزراعية والتصنيع",dEn:"Services, equipment, handling and value addition from harvest to market.",dFr:"Services, équipements, manutention et valorisation des récoltes jusqu’au marché.",dAr:"الخدمات والمعدات والتداول وإضافة القيمة من الحصاد إلى السوق.",ic:"◈"},
+                  {n:"03",en:"Shipping & logistics",fr:"Transport maritime et logistique",ar:"الشحن والخدمات اللوجستية",dEn:"Cargo movement, storage and connections between regional and global markets.",dFr:"Transport de marchandises, stockage et connexions entre marchés régionaux et mondiaux.",dAr:"نقل البضائع والتخزين والربط بين الأسواق الإقليمية والعالمية.",ic:"↗"},
+                  {n:"04",en:"Real estate & infrastructure",fr:"Immobilier et infrastructures",ar:"العقارات والبنية التحتية",dEn:"Residential, commercial and enabling infrastructure opportunities.",dFr:"Opportunités résidentielles, commerciales et infrastructures structurantes.",dAr:"فرص سكنية وتجارية ومشاريع بنية تحتية داعمة.",ic:"⌂"},
+                  {n:"05",en:"Investment",fr:"Investissement",ar:"الاستثمار",dEn:"Opportunity identification and disciplined, long-term value creation.",dFr:"Identification d’opportunités et création de valeur durable et rigoureuse.",dAr:"تحديد الفرص وخلق قيمة طويلة الأجل بمنهج منضبط.",ic:"◎"},
+                  {n:"06",en:"Fisheries & aquaculture",fr:"Pêche et aquaculture",ar:"مصايد الأسماك والاستزراع المائي",dEn:"Aquatic food production, aquaculture development and market access.",dFr:"Production aquatique, développement de l’aquaculture et accès aux marchés.",dAr:"إنتاج الأغذية المائية وتطوير الاستزراع المائي والوصول إلى الأسواق.",ic:"≈"},
+                  {n:"07",en:"Strategic partnerships",fr:"Partenariats stratégiques",ar:"الشراكات الاستراتيجية",dEn:"Working with public, private, institutional and community stakeholders.",dFr:"Coopération avec les acteurs publics, privés, institutionnels et communautaires.",dAr:"التعاون مع الجهات العامة والخاصة والمؤسسية والمجتمعية.",ic:"⌘"},
+                  {n:"08",en:"Production & enterprise",fr:"Production et entreprises",ar:"الإنتاج والمؤسسات",dEn:"Building practical pathways from local capability to commercial opportunity.",dFr:"Créer des passerelles concrètes entre capacités locales et opportunités commerciales.",dAr:"بناء مسارات عملية تربط القدرات المحلية بالفرص التجارية.",ic:"✧"}
+                ].map((item,i)=><ScrollReveal key={item.n} delay={i*65}><article className="about-pillar-card"><div className="about-pillar-top"><span>{item.n} / 08</span><b>{item.ic}</b></div><h3>{locale === "fr" ? item.fr : locale === "ar" ? item.ar : item.en}</h3><p>{locale === "fr" ? item.dFr : locale === "ar" ? item.dAr : item.dEn}</p><span className="about-pillar-line"/></article></ScrollReveal>)}
+              </div>
+            </section>
+            <section className="about-belief-section">
+              <div className="about-belief-image"><div className="about-belief-stamp">GROW<br/>WITH<br/>PURPOSE</div></div>
+              <div className="about-belief-copy"><ScrollReveal><span className="about-overline">{locale === "fr" ? "CE QUI NOUS GUIDE" : locale === "ar" ? "ما يوجهنا" : "WHAT GUIDES US"}</span>
+                <h2>{locale === "fr" ? "Le progrès se construit avec intention." : locale === "ar" ? "التقدم يُبنى برؤية وهدف." : "Progress is built with intention."}</h2>
+                <div className="about-value-row"><b>01</b><div><strong>{locale === "fr" ? "Vision à long terme" : locale === "ar" ? "رؤية طويلة الأمد" : "Long-term thinking"}</strong><p>{locale === "fr" ? "Privilégier les fondations solides et la valeur durable." : locale === "ar" ? "إعطاء الأولوية للأسس المتينة والقيمة المستدامة." : "Prioritising strong foundations and lasting value."}</p></div></div>
+                <div className="about-value-row"><b>02</b><div><strong>{locale === "fr" ? "Partenariats utiles" : locale === "ar" ? "شراكات فعالة" : "Purposeful partnerships"}</strong><p>{locale === "fr" ? "Relier les bonnes expertises autour d’objectifs communs." : locale === "ar" ? "ربط الخبرات المناسبة حول أهداف مشتركة." : "Bringing the right expertise together around shared goals."}</p></div></div>
+                <div className="about-value-row"><b>03</b><div><strong>{locale === "fr" ? "Développement responsable" : locale === "ar" ? "تنمية مسؤولة" : "Responsible development"}</strong><p>{locale === "fr" ? "Considérer les réalités locales et les perspectives futures." : locale === "ar" ? "مراعاة الواقع المحلي وآفاق المستقبل." : "Respecting local realities and future opportunities."}</p></div></div>
+              </ScrollReveal></div>
+            </section>
+            <section className="about-final-cta"><ScrollReveal><span className="about-overline">{locale === "fr" ? "L’AVENIR SE CONSTRUIT ENSEMBLE" : locale === "ar" ? "نبني المستقبل معاً" : "THE FUTURE IS BUILT TOGETHER"}</span><h2>{locale === "fr" ? "Une idée. Une ambition. Construisons la suite." : locale === "ar" ? "فكرة. طموح. لنصنع الخطوة القادمة." : "An idea. An ambition. Let’s shape what comes next."}</h2><Link className="cta" href={`/${locale}/${t.slugs[8]}`}>{locale === "fr" ? "Entrer en contact" : locale === "ar" ? "تواصل معنا" : "Start a conversation"} ↗</Link></ScrollReveal></section>
+          </div>
+        ) : categoryDivision ? (
           <>
             <Link className="text-link" href={`/${locale}/${projectPrefix}`}>← {locale === "fr" ? "Tous les projets" : locale === "ar" ? "كل المشاريع" : "All Company Projects"}</Link>
             <PublishedPortfolio locale={locale} kind="projects" division={categoryDivision} page={page} basePath={`/${locale}/${projectPrefix}/${categoryDivision}`} />
