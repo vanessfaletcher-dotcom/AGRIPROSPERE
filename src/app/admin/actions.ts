@@ -270,3 +270,42 @@ export async function signOutAdmin() {
   await supabase.auth.signOut();
   redirect("/admin/login");
 }
+
+
+export async function registerFirstAdministrator(form: FormData) {
+  const token = value(form, "bootstrap_token");
+  const email = value(form, "email").toLowerCase();
+  const password = value(form, "password");
+  const confirmation = value(form, "confirm_password");
+  const expectedToken = process.env.ADMIN_BOOTSTRAP_TOKEN;
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!expectedToken || !supabaseUrl || !serviceKey || token !== expectedToken) {
+    throw new Error("This one-time registration link is invalid or expired.");
+  }
+  if (email !== "vanessfaletcher@gmail.com") throw new Error("This registration is reserved for the designated administrator email.");
+  if (password.length < 12 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+    throw new Error("Use at least 12 characters, including uppercase, lowercase and a number.");
+  }
+  if (password !== confirmation) throw new Error("The passwords do not match.");
+
+  const baseUrl = supabaseUrl.replace(/\\/$/, "");
+  const headers = { apikey: serviceKey, Authorization: "Bearer " + serviceKey, "Content-Type": "application/json" };
+  const usersResponse = await fetch(baseUrl + "/auth/v1/admin/users?page=1&per_page=1000", { headers, cache: "no-store" });
+  if (!usersResponse.ok) throw new Error("Could not verify whether first-time registration is still available.");
+  const payload = await usersResponse.json();
+  const users = Array.isArray(payload.users) ? payload.users : [];
+  const alreadyRegistered = users.some((user: { email?: string; app_metadata?: Record<string, unknown> }) =>
+    user.email?.toLowerCase() === email || ["super_admin", "administrator", "content_manager", "project_manager", "inquiry_manager"].includes(String(user.app_metadata?.role || ""))
+  );
+  if (alreadyRegistered) redirect("/admin/login?setup=used");
+
+  const created = await fetch(baseUrl + "/auth/v1/admin/users", {
+    method: "POST", headers, cache: "no-store",
+    body: JSON.stringify({ email, password, email_confirm: true, app_metadata: { role: "super_admin" } }),
+  });
+  const result = await created.json();
+  if (!created.ok) throw new Error(result.msg || result.message || result.error_description || "Administrator registration failed.");
+  redirect("/admin/login?setup=complete");
+}
