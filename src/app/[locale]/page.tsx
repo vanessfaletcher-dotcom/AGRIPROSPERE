@@ -3,6 +3,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { StoryJourney } from "@/components/StoryJourney";
 import { CinematicMotion } from "@/components/CinematicMotion";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const divisions = [
   { category: "shipping", image: "https://images.pexels.com/photos/28185416/pexels-photo-28185416.jpeg?auto=compress&cs=tinysrgb&w=1400", title: { fr: "Transport maritime et logistique", en: "Shipping and logistics", ar: "الشحن والخدمات اللوجستية" }, copy: { fr: "Conteneurs, fret, stockage et circulation des marchandises au service des échanges régionaux et internationaux.", en: "Container freight, cargo handling, storage and the movement of goods across regional and international markets.", ar: "نقل الحاويات والبضائع والتخزين وحركة السلع عبر الأسواق الإقليمية والدولية." } },
@@ -23,6 +24,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const isFr = locale === "fr";
   const isAr = locale === "ar";
   const copy = (fr: string, en: string, ar: string) => isFr ? fr : isAr ? ar : en;
+  const supabase = await createSupabaseServerClient();
+  const { data: homepageSetting } = await supabase.from("site_settings").select("value").eq("key", "homepage.content").eq("is_public", true).maybeSingle();
+  const homepageContent = (homepageSetting?.value ?? {}) as Partial<Record<Locale, Record<string, string>>>;
+  const editable = homepageContent[locale] ?? {};
+  const homeText = (key: string, fallback: string) => editable[key]?.trim() || fallback;
 
   return (
     <main>
@@ -30,9 +36,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <section className="hero">
         <div className="hero-image-note">{copy("Une vision. Plusieurs leviers. Un avenir commun.","One vision. Many levers. A shared future.","رؤية واحدة. روافع متعددة. ومستقبل مشترك.")}</div>
         <div className="container hero-inner">
-          <div className="homepage-founding-mark"><span className="homepage-founding-year">2015</span><span className="homepage-founding-copy">{copy("DEPUIS 2015","BUILDING SINCE 2015","نبني منذ عام 2015")}</span></div><div className="eyebrow">{t.heroEyebrow}</div>
-          <h1>{t.heroTitle[0]}<br /><em>{t.heroTitle[1]}</em></h1>
-          <p className="hero-copy">{t.heroCopy}</p>
+          <div className="homepage-founding-mark"><span className="homepage-founding-year">2015</span><span className="homepage-founding-copy">{copy("DEPUIS 2015","BUILDING SINCE 2015","نبني منذ عام 2015")}</span></div><div className="eyebrow">{homeText("hero_eyebrow", t.heroEyebrow)}</div>
+          <h1>{homeText("hero_title_line_1", t.heroTitle[0])}<br /><em>{homeText("hero_title_line_2", t.heroTitle[1])}</em></h1>
+          <p className="hero-copy">{homeText("hero_copy", t.heroCopy)}</p>
           <div className="hero-actions">
             <a className="cta" href={`/${locale}/${t.slugs[4]}`}>{t.projects} ↗</a>
             <a className="cta cta-light" href={`/${locale}/${t.slugs[6]}`}>{t.partner} ↗</a>
@@ -46,8 +52,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <div className="story-backdrop" />
         <div className="container story-content">
           <ScrollReveal><div className="kicker">{copy("DE LA TERRE À LA VALEUR","FROM SOIL TO VALUE","من الأرض إلى القيمة")}</div>
-            <h2>{copy("Tout commence par une graine.","Every great thing starts with a seed.","كل شيء عظيم يبدأ ببذرة.")}</h2>
-            <p>{copy("Cultiver. Transformer. Construire. Investir. Une vision qui relie les ressources, les savoir-faire et les opportunités.","Cultivate. Process. Build. Invest. A vision connecting resources, expertise and opportunity.","نزرع. نُحوّل. نبني. نستثمر. رؤية تربط الموارد والخبرات والفرص.")}</p>
+            <h2>{homeText("story_title", copy("Tout commence par une graine.","Every great thing starts with a seed.","كل شيء عظيم يبدأ ببذرة."))}</h2>
+            <p>{homeText("story_copy", copy("Cultiver. Transformer. Construire. Investir. Une vision qui relie les ressources, les savoir-faire et les opportunités.","Cultivate. Process. Build. Invest. A vision connecting resources, expertise and opportunity.","نزرع. نُحوّل. نبني. نستثمر. رؤية تربط الموارد والخبرات والفرص."))}</p>
           </ScrollReveal>
           <StoryJourney steps={[
             { title: copy("LA GRAINE","THE SEED","البذرة"), description: copy("Le début d’une ambition","The beginning of an ambition","بداية الطموح") },
@@ -64,10 +70,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <section className="section intro-section">
         <div className="container intro-grid">
           <ScrollReveal><div className="kicker">AGRIPROSPÈRE / {copy("NOTRE VISION","OUR VISION","رؤيتنا")}</div>
-            <h2 className="editorial-heading">{copy("Faire grandir les idées. Construire ce qui dure.","Growing ideas. Building what lasts.","ننمي الأفكار. ونبني ما يدوم.")}</h2>
+            <h2 className="editorial-heading">{homeText("vision_title", copy("Faire grandir les idées. Construire ce qui dure.","Growing ideas. Building what lasts.","ننمي الأفكار. ونبني ما يدوم."))}</h2>
           </ScrollReveal>
           <ScrollReveal delay={120}><div className="intro-copy">
-            <p>{copy("Réunir les mondes de l’agriculture, de l’immobilier et de l’investissement pour imaginer des réponses concrètes aux ambitions du continent.","Bringing agriculture, real estate and investment together to shape practical responses to the continent’s ambitions.","نجمع الزراعة والعقارات والاستثمار لصياغة حلول عملية لطموحات القارة.")}</p>
+            <p>{homeText("vision_copy", copy("Réunir les mondes de l’agriculture, de l’immobilier et de l’investissement pour imaginer des réponses concrètes aux ambitions du continent.","Bringing agriculture, real estate and investment together to shape practical responses to the continent’s ambitions.","نجمع الزراعة والعقارات والاستثمار لصياغة حلول عملية لطموحات القارة."))}</p>
             <a className="text-link" href={`/${locale}/${t.slugs[1]}`}>{t.about} ↗</a>
           </div></ScrollReveal>
         </div>
@@ -75,7 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
       <section className="section section-soft company-categories-section">
         <div className="container">
-          <ScrollReveal><div className="section-heading company-categories-heading"><div><div className="kicker">{copy("NOS DOMAINES ET PROJETS","OUR COMPANY PROJECTS","مجالاتنا ومشاريع الشركة")}</div><h2>{copy("Explorez nos projets par catégorie","Explore Company Projects by Category","استكشف مشاريع الشركة حسب الفئة")}</h2><p className="section-intro-copy">{copy("Parcourez les réalisations et initiatives de l’entreprise, organisées par domaine d’activité.","Explore the company’s projects and initiatives, organised by business category.","استكشف مشاريع الشركة ومبادراتها المصنفة حسب مجال العمل.")}</p></div><span className="section-index">01 — 10</span></div></ScrollReveal>
+          <ScrollReveal><div className="section-heading company-categories-heading"><div><div className="kicker">{copy("NOS DOMAINES ET PROJETS","OUR COMPANY PROJECTS","مجالاتنا ومشاريع الشركة")}</div><h2>{homeText("categories_title", copy("Explorez nos projets par catégorie","Explore Company Projects by Category","استكشف مشاريع الشركة حسب الفئة"))}</h2><p className="section-intro-copy">{copy("Parcourez les réalisations et initiatives de l’entreprise, organisées par domaine d’activité.","Explore the company’s projects and initiatives, organised by business category.","استكشف مشاريع الشركة ومبادراتها المصنفة حسب مجال العمل.")}</p></div><span className="section-index">01 — 10</span></div></ScrollReveal>
           <div className="division-grid">
             {divisions.map((item, i) => <ScrollReveal key={item.category} delay={i * 60}>
               <a className="division-card" aria-label={`${item.title[locale]} — ${copy("Voir les projets","Explore projects","استكشف المشاريع")}`} href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}/${item.category}`}>
@@ -97,7 +103,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
       <section className="section section-dark">
         <div className="container">
-          <ScrollReveal><div className="section-heading"><div><div className="kicker">{copy("NOS ENGAGEMENTS","OUR PRINCIPLES","مبادئنا")}</div><h2>{copy("La confiance se construit.","Trust is built.","الثقة تُبنى.")}</h2></div></div></ScrollReveal>
+          <ScrollReveal><div className="section-heading"><div><div className="kicker">{copy("NOS ENGAGEMENTS","OUR PRINCIPLES","مبادئنا")}</div><h2>{homeText("principles_title", copy("La confiance se construit.","Trust is built.","الثقة تُبنى."))}</h2></div></div></ScrollReveal>
           <div className="principle-grid">
             {[
               [copy("Développement responsable","Responsible development","تنمية مسؤولة"),"01"],
@@ -109,7 +115,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
       </section>
 
-      <section className="cta-band"><div className="kicker">{copy("ET SI NOUS BÂTISSIONS ENSEMBLE ?","WHAT COULD WE BUILD TOGETHER?","ماذا يمكننا أن نبني معاً؟")}</div><h2>{copy("Les grandes transformations commencent par une conversation.","Big transformations begin with a conversation.","التحولات الكبرى تبدأ بحوار.")}</h2><div className="cta-band-actions"><a className="cta" href={`/${locale}/${t.slugs[8]}`}>{copy("Parlons de votre projet","Let’s talk about your project","لنتحدث عن مشروعك")} ↗</a><a className="cta cta-light" href={`/${locale}/${t.slugs[6]}`}>{t.partner} ↗</a></div></section>
+      <section className="cta-band"><div className="kicker">{copy("ET SI NOUS BÂTISSIONS ENSEMBLE ?","WHAT COULD WE BUILD TOGETHER?","ماذا يمكننا أن نبني معاً؟")}</div><h2>{homeText("cta_title", copy("Les grandes transformations commencent par une conversation.","Big transformations begin with a conversation.","التحولات الكبرى تبدأ بحوار."))}</h2><div className="cta-band-actions"><a className="cta" href={`/${locale}/${t.slugs[8]}`}>{copy("Parlons de votre projet","Let’s talk about your project","لنتحدث عن مشروعك")} ↗</a><a className="cta cta-light" href={`/${locale}/${t.slugs[6]}`}>{t.partner} ↗</a></div></section>
     </main>
   );
 }
