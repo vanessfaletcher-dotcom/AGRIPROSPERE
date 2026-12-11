@@ -73,9 +73,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="section section-soft company-categories-section">
         <div className="container">
-          <ScrollReveal><div className="section-heading"><div><div className="kicker">{copy("NOS DOMAINES ET PROJETS","OUR COMPANY PROJECTS","مجالاتنا ومشاريع الشركة")}</div><h2>{copy("Explorez nos projets par catégorie","Explore Company Projects by Category","استكشف مشاريع الشركة حسب الفئة")}</h2></div><span className="section-index">01 — 10</span></div></ScrollReveal>
+          <ScrollReveal><div className="section-heading company-categories-heading"><div><div className="kicker">{copy("NOS DOMAINES ET PROJETS","OUR COMPANY PROJECTS","مجالاتنا ومشاريع الشركة")}</div><h2>{copy("Explorez nos projets par catégorie","Explore Company Projects by Category","استكشف مشاريع الشركة حسب الفئة")}</h2><p className="section-intro-copy">{copy("Parcourez les réalisations et initiatives de l’entreprise, organisées par domaine d’activité.","Explore the company’s projects and initiatives, organised by business category.","استكشف مشاريع الشركة ومبادراتها المصنفة حسب مجال العمل.")}</p></div><span className="section-index">01 — 10</span></div></ScrollReveal>
           <div className="division-grid">
             {divisions.map((item, i) => <ScrollReveal key={item.category} delay={i * 60}>
               <a className="division-card" href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}/${item.category}`}>
