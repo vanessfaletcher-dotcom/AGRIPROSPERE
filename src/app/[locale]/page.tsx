@@ -15,7 +15,7 @@ const divisions = [
     href: 3,
   },
   {
-    image: "https://images.unsplash.com/photo-149乎?auto=format&fit=crop&w=1400&q=88",
+    image: "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=88",
     title: { fr: "Investissement et partenariats", en: "Investment and partnerships", ar: "الاستثمار والشراكات" },
     copy: { fr: "Des alliances structurées autour d’une ambition commune et d’une vision de long terme.", en: "Partnerships built around shared ambition and a long-term view.", ar: "شراكات تقوم على طموح مشترك ورؤية طويلة الأمد." },
     href: 5,
