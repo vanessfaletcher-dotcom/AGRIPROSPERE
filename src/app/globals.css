@@ -422,3 +422,39 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
 .media-review-form{display:grid;gap:7px;min-width:210px}
 .media-review-form input,.media-review-form select{width:100%;min-width:180px;padding:8px 10px;border:1px solid rgba(18,59,42,.18);border-radius:8px;background:#fff;font:inherit;font-size:12px}
 .media-review-form button{justify-self:start;border:0;background:transparent;cursor:pointer;padding:5px 0}
+
+
+/* Seed-to-tree cinematic growth sequence */
+.journey-visual{isolation:isolate;background:#102d20}
+.journey-scene-stack{position:absolute;inset:0;z-index:-2}
+.journey-scene{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.055);transition:opacity 1s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.journey-scene.is-visible{opacity:1;transform:scale(1)}
+.growth-art{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--growth-progress:0}
+.growth-sun{position:absolute;width:clamp(90px,15vw,190px);aspect-ratio:1;border-radius:50%;right:12%;top:12%;background:radial-gradient(circle,rgba(247,244,234,.34),rgba(220,232,216,.04) 68%,transparent 70%);filter:blur(2px)}
+.growth-horizon{position:absolute;left:0;right:0;bottom:24%;height:1px;background:rgba(247,244,234,.52);box-shadow:0 0 35px rgba(220,232,216,.25)}
+.growth-soil{position:absolute;left:0;right:0;bottom:0;height:25%;background:linear-gradient(180deg,rgba(57,47,32,.82),rgba(22,31,24,.98));border-top:1px solid rgba(220,232,216,.32)}
+.growth-soil span{position:absolute;top:28%;left:12%;width:76%;height:1px;background:rgba(220,232,216,.1);transform:rotate(-2deg)}
+.growth-soil span:nth-child(2){top:57%;transform:rotate(2deg)}
+.growth-soil span:nth-child(3){top:78%;left:25%;width:48%;transform:rotate(-1deg)}
+.growth-plant{position:absolute;width:min(52vw,490px);height:92%;left:50%;bottom:3%;transform:translateX(-50%);overflow:visible}
+.growth-stem,.growth-root,.growth-leaf,.growth-fruit,.growth-seed{vector-effect:non-scaling-stroke}
+.growth-stem{fill:none;stroke:#9fc58d;stroke-width:5;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:calc(260 * (1 - var(--growth-progress)));transition:stroke-dashoffset 1.2s ease}
+.growth-root{fill:none;stroke:#c4a77b;stroke-width:3;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:calc(240 * (1 - var(--growth-progress)));transition:stroke-dashoffset 1.4s ease .1s}
+.growth-leaf{fill:#70a96b;stroke:#c1d9ae;stroke-width:1.4;transform-box:fill-box;transform-origin:bottom center;opacity:0;transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.leaf-left{transform:rotate(-32deg) scale(.2)}.leaf-right{transform:rotate(32deg) scale(.2)}.leaf-upper-left{transform:rotate(-25deg) scale(.2)}.leaf-upper-right{transform:rotate(25deg) scale(.2)}
+.growth-fruit{fill:#dce8d8;opacity:0;transform:scale(.2);transform-origin:260px 45px;transition:opacity .8s ease,transform 1s ease}
+.growth-seed{fill:#c9a66b;opacity:.95;transition:opacity .5s ease}
+.growth-stage-0{--growth-progress:.06}.growth-stage-1{--growth-progress:.2}.growth-stage-2{--growth-progress:.42}.growth-stage-3{--growth-progress:.62}.growth-stage-4{--growth-progress:.82}.growth-stage-5{--growth-progress:1}.growth-stage-6{--growth-progress:1}
+.growth-stage-2 .leaf-left,.growth-stage-3 .leaf-left,.growth-stage-4 .leaf-left,.growth-stage-5 .leaf-left,.growth-stage-6 .leaf-left,.growth-stage-3 .leaf-right,.growth-stage-4 .leaf-right,.growth-stage-5 .leaf-right,.growth-stage-6 .leaf-right,.growth-stage-4 .leaf-upper-left,.growth-stage-5 .leaf-upper-left,.growth-stage-6 .leaf-upper-left,.growth-stage-5 .leaf-upper-right,.growth-stage-6 .leaf-upper-right{opacity:1;transform:rotate(0) scale(1)}
+.growth-stage-6 .growth-fruit{opacity:1;transform:scale(1)}
+.growth-stage-0 .growth-seed,.growth-stage-1 .growth-seed{opacity:1}.growth-stage-2 .growth-seed,.growth-stage-3 .growth-seed,.growth-stage-4 .growth-seed,.growth-stage-5 .growth-seed,.growth-stage-6 .growth-seed{opacity:0}
+.growth-art-label{position:absolute;right:22px;top:22px;color:rgba(255,255,255,.7);font-size:9px;letter-spacing:.2em}
+.journey-visual-index{z-index:3}.journey-visual-caption{z-index:3}
+.journey-step{min-width:0;padding:22px 18px;border:1px solid rgba(220,232,216,.12);border-radius:14px;background:rgba(10,37,27,.18)}
+.story-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.journey-step span{display:block;color:#9fca9c;font-size:10px;letter-spacing:.14em;margin-bottom:15px}
+.journey-step strong{display:block;color:#fff;font:500 clamp(16px,1.6vw,22px) Georgia,serif;margin-bottom:9px}
+.journey-step small{display:block;color:rgba(255,255,255,.66);font-size:11px;line-height:1.6}
+.journey-step.is-active{border-color:rgba(112,169,107,.72);background:rgba(112,169,107,.14)}
+@media(max-width:760px){.growth-plant{width:88vw;height:82%;bottom:6%}.growth-art-label{font-size:8px;right:14px;top:14px}.story-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-step{padding:16px 13px}.journey-visual-caption{left:18px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){.journey-scene,.growth-stem,.growth-root,.growth-leaf,.growth-fruit,.growth-seed{transition:none!important}.growth-leaf{opacity:1;transform:none}.growth-fruit{opacity:1;transform:none}}
