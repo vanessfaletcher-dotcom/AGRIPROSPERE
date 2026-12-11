@@ -676,3 +676,8 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
  .division-card,.division-media,.published-project-card{transition:none!important}
  .division-card:hover,.published-project-card:hover{transform:none}
 }
+
+.contact-direct-details{display:grid;gap:10px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid rgba(18,59,42,.12)}
+.contact-direct-details h2{margin:0 0 5px;font:500 28px/1.1 Georgia,serif;color:var(--forest)}
+.contact-direct-details a{width:fit-content;color:var(--forest);font-size:14px;font-weight:750;overflow-wrap:anywhere}
+.contact-direct-details a:hover{text-decoration:underline;text-decoration-color:var(--growth);text-underline-offset:4px}
