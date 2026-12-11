@@ -6,9 +6,9 @@ const films = [
     category: { fr: "MANIOC & AGROFORESTERIE", en: "CASSAVA & AGROFORESTRY", ar: "الكسافا والحراجة الزراعية" },
     title: { fr: "Les productrices de manioc en Côte d’Ivoire", en: "Women cassava growers in Côte d’Ivoire", ar: "مزارعات الكسافا في ساحل العاج" },
     description: {
-      fr: "Un aperçu des opérations de transformation qui ajoutent de la valeur aux récoltes locales et rapprochent la production des marchés.",
-      en: "A look at processing operations that add value to local harvests and connect agricultural production with market demand.",
-      ar: "نظرة على عمليات التصنيع التي تضيف قيمة للمحاصيل المحلية وتربط الإنتاج الزراعي باحتياجات الأسواق."
+      fr: "Un reportage sur les productrices de manioc qui renforcent la résilience agricole grâce à l’agroforesterie et à la valorisation des récoltes.",
+      en: "A field story about women cassava growers strengthening farm resilience through agroforestry and value-added products.",
+      ar: "تقرير ميداني عن مزارعات الكسافا اللواتي يعززن مرونة الزراعة من خلال الحراجة الزراعية والمنتجات ذات القيمة المضافة."
     }
   },
   {
@@ -16,9 +16,9 @@ const films = [
     category: { fr: "CAFÉ & CHAÎNES DE VALEUR", en: "COFFEE & VALUE CHAINS", ar: "القهوة وسلاسل القيمة" },
     title: { fr: "Derrière chaque tasse de café", en: "Behind every cup of coffee", ar: "وراء كل فنجان قهوة" },
     description: {
-      fr: "Un film documentaire sur un système agricole diversifié qui associe arbres, cultures et savoir-faire locaux.",
-      en: "A documentary on a diverse farming system combining trees, crops and local knowledge in a productive landscape.",
-      ar: "فيلم وثائقي عن نظام زراعي متنوع يجمع بين الأشجار والمحاصيل والمعرفة المحلية."
+      fr: "Un film sur les personnes et les systèmes agricoles derrière le café, de la culture à la récolte et aux marchés.",
+      en: "A film about the people and farming systems behind coffee, from cultivation and harvesting to the wider value chain.",
+      ar: "فيلم عن الأشخاص والأنظمة الزراعية وراء القهوة، من الزراعة والحصاد إلى سلسلة القيمة."
     }
   },
   {
@@ -26,9 +26,9 @@ const films = [
     category: { fr: "AQUACULTURE & PÊCHE", en: "AQUACULTURE & FISHERIES", ar: "الاستزراع المائي ومصايد الأسماك" },
     title: { fr: "Le poisson-chat, une activité porteuse au Nigeria", en: "Catfish is good business in Nigeria", ar: "تربية سمك السلور مشروع واعد في نيجيريا" },
     description: {
-      fr: "Une visite documentaire d’un grand ouvrage routier et de ses connexions, illustrant l’importance des infrastructures pour la mobilité.",
-      en: "A documentary field tour of a major bridge and its connecting roads, showing how transport infrastructure supports mobility.",
-      ar: "جولة وثائقية في جسر رئيسي والطرق المتصلة به، توضح دور البنية التحتية في دعم التنقل."
+      fr: "Un reportage sur les pisciculteurs nigérians qui développent la production commerciale du poisson-chat, les systèmes d’alimentation et l’accès aux marchés.",
+      en: "An FAO documentary on Nigerian fish farmers growing commercial catfish production, improving feed systems and reaching markets.",
+      ar: "فيلم وثائقي عن مزارعي الأسماك في نيجيريا الذين يطورون إنتاج سمك السلور التجاري وأنظمة الأعلاف والوصول إلى الأسواق."
     }
   }
 ];
