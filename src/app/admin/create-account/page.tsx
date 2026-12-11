@@ -2,6 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { registerFirstAdministrator } from "../actions";
 
+export const instant = false;
+
 
 async function registrationUsed() {
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
