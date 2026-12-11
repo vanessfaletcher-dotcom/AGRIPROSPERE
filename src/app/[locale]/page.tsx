@@ -5,51 +5,84 @@ import { CinematicMotion } from "@/components/CinematicMotion";
 
 const divisions = [
   {
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1400&q=88",
-    title: { fr: "Agriculture et agro-industrie", en: "Agriculture and agribusiness", ar: "الزراعة والصناعات الزراعية" },
-    copy: { fr: "Des champs aux chaînes de transformation : imaginer une agriculture productive et durable.", en: "From field to processing line: imagining productive, resilient agriculture.", ar: "من الحقول إلى خطوط التحويل: تصور زراعة منتجة ومستدامة." },
+    image: "https://images.pexels.com/photos/28185416/pexels-photo-28185416.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    title: { fr: "Transport maritime et logistique", en: "Shipping and logistics", ar: "الشحن والخدمات اللوجستية" },
+    copy: { fr: "Conteneurs, fret, stockage et circulation des marchandises au service des échanges régionaux et internationaux.", en: "Container freight, cargo handling, storage and the movement of goods across regional and international markets.", ar: "نقل الحاويات والبضائع والتخزين وحركة السلع عبر الأسواق الإقليمية والدولية." },
+    href: 6,
+  },
+  {
+    image: "https://images.pexels.com/photos/37201230/pexels-photo-37201230.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    title: { fr: "Production agricole", en: "Crop production", ar: "الإنتاج الزراعي" },
+    copy: { fr: "Préparation des terres, mise en culture et développement de filières végétales adaptées aux territoires.", en: "Land preparation, planting and the development of crop-growing systems suited to local conditions.", ar: "تهيئة الأراضي والزراعة وتطوير سلاسل المحاصيل الملائمة للبيئة المحلية." },
     href: 2,
   },
   {
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=88",
-    title: { fr: "Immobilier et développement", en: "Real estate and development", ar: "العقارات والتطوير" },
-    copy: { fr: "Des lieux conçus pour connecter les personnes, les entreprises et les territoires.", en: "Places designed to connect people, businesses and communities.", ar: "مساحات مصممة لربط الناس والشركات والمجتمعات." },
+    image: "https://images.pexels.com/photos/32935254/pexels-photo-32935254.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    title: { fr: "Agriculture et agro-industrie", en: "Agriculture and agribusiness", ar: "الزراعة والصناعات الزراعية" },
+    copy: { fr: "Relier les producteurs, les récoltes, les marchés et les opportunités de croissance agricole.", en: "Connecting farmers, harvests, markets and opportunities across the agricultural value chain.", ar: "ربط المزارعين والمحاصيل والأسواق وفرص النمو عبر سلسلة القيمة الزراعية." },
+    href: 2,
+  },
+  {
+    image: "https://images.pexels.com/photos/2889193/pexels-photo-2889193.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    title: { fr: "Transformation agroalimentaire", en: "Agro-processing", ar: "التصنيع الزراعي والغذائي" },
+    copy: { fr: "Valoriser les récoltes par le tri, le conditionnement, la conservation et la transformation des produits agricoles.", en: "Adding value to harvests through sorting, packaging, preservation and food processing.", ar: "إضافة قيمة للمحاصيل عبر الفرز والتعبئة والحفظ والتصنيع الغذائي." },
+    href: 2,
+  },
+  {
+    image: "https://images.pexels.com/photos/36622005/pexels-photo-36622005.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    title: { fr: "Habitat et immobilier", en: "Housing and real estate", ar: "الإسكان والعقارات" },
+    copy: { fr: "Développement résidentiel, habitat de qualité et projets immobiliers pensés pour durer.", en: "Residential development, quality housing and property projects designed for long-term value.", ar: "التطوير السكني والإسكان الجيد والمشاريع العقارية المصممة للاستدامة." },
     href: 3,
   },
   {
     image: "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=88",
-    title: { fr: "Investissement et partenariats", en: "Investment and partnerships", ar: "الاستثمار والشراكات" },
-    copy: { fr: "Des alliances structurées autour d’une ambition commune et d’une vision de long terme.", en: "Partnerships built around shared ambition and a long-term view.", ar: "شراكات تقوم على طموح مشترك ورؤية طويلة الأمد." },
+    title: { fr: "Investissement", en: "Investment", ar: "الاستثمار" },
+    copy: { fr: "Identifier et structurer des opportunités avec une approche disciplinée et une vision de long terme.", en: "Identifying and structuring opportunities with a disciplined approach and a long-term perspective.", ar: "تحديد الفرص وهيكلتها بمنهج منضبط ورؤية طويلة الأمد." },
     href: 5,
+  },
+  {
+    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=88",
+    title: { fr: "Partenariats stratégiques", en: "Strategic partnerships", ar: "الشراكات الاستراتيجية" },
+    copy: { fr: "Construire des collaborations solides avec les acteurs publics, privés et communautaires.", en: "Building strong collaborations with public, private and community stakeholders.", ar: "بناء تعاون متين مع الجهات العامة والخاصة والمجتمعية." },
+    href: 6,
   },
 ];
 
 const concepts = [
   {
     number: "01",
-    type: { fr: "CONCEPT AGRICOLE", en: "AGRICULTURE CONCEPT", ar: "مفهوم زراعي" },
-    title: { fr: "Le corridor des récoltes", en: "The Harvest Corridor", ar: "ممر الحصاد" },
-    place: { fr: "Vision conceptuelle · Bassin du Congo", en: "Concept vision · Congo Basin", ar: "رؤية تصورية · حوض الكونغو" },
-    copy: { fr: "Un modèle intégré reliant production, stockage, logistique et transformation agroalimentaire.", en: "An integrated model connecting cultivation, storage, logistics and food processing.", ar: "نموذج متكامل يربط الإنتاج والتخزين والخدمات اللوجستية والتصنيع الغذائي." },
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1500&q=88",
+    type: { fr: "CONCEPT LOGISTIQUE", en: "SHIPPING & LOGISTICS CONCEPT", ar: "مفهوم للشحن والخدمات اللوجستية" },
+    title: { fr: "Le corridor portuaire", en: "The Port & Trade Gateway", ar: "بوابة الميناء والتجارة" },
+    place: { fr: "Concept illustratif · Afrique centrale", en: "Illustrative concept · Central Africa", ar: "مفهوم توضيحي · أفريقيا الوسطى" },
+    copy: { fr: "Une plateforme de conteneurs, de stockage et de coordination du fret reliant les producteurs aux marchés.", en: "A container, storage and freight-coordination platform connecting producers with regional and international markets.", ar: "منصة للحاويات والتخزين وتنسيق الشحن تربط المنتجين بالأسواق الإقليمية والدولية." },
+    image: "https://images.pexels.com/photos/28185416/pexels-photo-28185416.jpeg?auto=compress&cs=tinysrgb&w=1600",
     size: "wide",
   },
   {
     number: "02",
-    type: { fr: "CONCEPT IMMOBILIER", en: "REAL ESTATE CONCEPT", ar: "مفهوم عقاري" },
-    title: { fr: "Les jardins urbains", en: "The Urban Gardens", ar: "الحدائق الحضرية" },
-    place: { fr: "Vision conceptuelle · Brazzaville", en: "Concept vision · Brazzaville", ar: "رؤية تصورية · برازافيل" },
-    copy: { fr: "Un quartier mixte associant habitat contemporain, espaces verts et services de proximité.", en: "A mixed-use district bringing together contemporary homes, green spaces and everyday services.", ar: "حي متعدد الاستخدامات يجمع بين السكن المعاصر والمساحات الخضراء والخدمات." },
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=88",
+    type: { fr: "CONCEPT DE PRODUCTION", en: "CROP PRODUCTION CONCEPT", ar: "مفهوم للإنتاج الزراعي" },
+    title: { fr: "Les terres productives", en: "The Productive Fields", ar: "الحقول المنتجة" },
+    place: { fr: "Concept illustratif · Bassin du Congo", en: "Illustrative concept · Congo Basin", ar: "مفهوم توضيحي · حوض الكونغو" },
+    copy: { fr: "Un modèle de culture structuré autour de la préparation des sols, des semences, de la récolte et du stockage.", en: "A crop-production model built around land preparation, planting, harvesting and storage.", ar: "نموذج للإنتاج الزراعي يرتكز على تهيئة التربة والزراعة والحصاد والتخزين." },
+    image: "https://images.pexels.com/photos/37201230/pexels-photo-37201230.jpeg?auto=compress&cs=tinysrgb&w=1200",
     size: "tall",
   },
   {
     number: "03",
-    type: { fr: "CONCEPT AGRO-INDUSTRIEL", en: "AGRO-INDUSTRIAL CONCEPT", ar: "مفهوم للصناعات الزراعية" },
+    type: { fr: "CONCEPT AGRO-INDUSTRIEL", en: "AGRO-PROCESSING CONCEPT", ar: "مفهوم للتصنيع الزراعي" },
     title: { fr: "La maison de transformation", en: "The Processing House", ar: "مركز التحويل" },
-    place: { fr: "Vision conceptuelle · Afrique centrale", en: "Concept vision · Central Africa", ar: "رؤية تصورية · أفريقيا الوسطى" },
-    copy: { fr: "Une plateforme de transformation pensée pour rapprocher les producteurs des marchés.", en: "A processing hub designed to bring producers closer to markets.", ar: "مركز تحويل يهدف إلى تقريب المنتجين من الأسواق." },
-    image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1200&q=88",
+    place: { fr: "Concept illustratif · Afrique centrale", en: "Illustrative concept · Central Africa", ar: "مفهوم توضيحي · أفريقيا الوسطى" },
+    copy: { fr: "Un centre de tri, de conditionnement et de transformation pour rapprocher les récoltes des consommateurs.", en: "A sorting, packaging and processing center that brings harvests closer to consumers.", ar: "مركز للفرز والتعبئة والتصنيع يقرّب المحاصيل من المستهلكين." },
+    image: "https://images.pexels.com/photos/2889193/pexels-photo-2889193.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    size: "tall",
+  },
+  {
+    number: "04",
+    type: { fr: "CONCEPT RÉSIDENTIEL", en: "HOUSING CONCEPT", ar: "مفهوم سكني" },
+    title: { fr: "Les jardins urbains", en: "The Urban Gardens", ar: "الحدائق الحضرية" },
+    place: { fr: "Concept illustratif · Brazzaville", en: "Illustrative concept · Brazzaville", ar: "مفهوم توضيحي · برازافيل" },
+    copy: { fr: "Un quartier résidentiel associant logements contemporains, espaces verts et services de proximité.", en: "A residential district combining contemporary homes, green spaces and everyday services.", ar: "حي سكني يجمع بين المساكن المعاصرة والمساحات الخضراء والخدمات اليومية." },
+    image: "https://images.pexels.com/photos/36622005/pexels-photo-36622005.jpeg?auto=compress&cs=tinysrgb&w=1200",
     size: "tall",
   },
 ];
@@ -67,7 +100,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       <section className="hero">
         <div className="hero-image-note">{copy("Une vision. Plusieurs leviers. Un avenir commun.","One vision. Many levers. A shared future.","رؤية واحدة. روافع متعددة. ومستقبل مشترك.")}</div>
         <div className="container hero-inner">
-          <div className="eyebrow">{t.heroEyebrow}</div>
+          <div className="founded-note">{copy("ÉTABLIE EN 2015","ESTABLISHED IN 2015","تأسست عام 2015")} <span>·</span> {copy("UNE AMBITION AFRICAINE","AN AFRICAN AMBITION","طموح أفريقي")}</div><div className="eyebrow">{t.heroEyebrow}</div>
           <h1>{t.heroTitle[0]}<br /><em>{t.heroTitle[1]}</em></h1>
           <p className="hero-copy">{t.heroCopy}</p>
           <div className="hero-actions">
@@ -112,7 +145,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
       <section className="section section-soft">
         <div className="container">
-          <ScrollReveal><div className="section-heading"><div><div className="kicker">{copy("NOS MÉTIERS","WHAT WE DO","مجالات عملنا")}</div><h2>{t.divisionsTitle}</h2></div><span className="section-index">01 — 03</span></div></ScrollReveal>
+          <ScrollReveal><div className="section-heading"><div><div className="kicker">{copy("NOS MÉTIERS","WHAT WE DO","مجالات عملنا")}</div><h2>{t.divisionsTitle}</h2></div><span className="section-index">01 — 07</span></div></ScrollReveal>
           <div className="division-grid">
             {divisions.map((item, i) => <ScrollReveal key={item.href} delay={i * 100}>
               <a className="division-card" href={`/${locale}/${t.slugs[item.href]}`}>
@@ -126,18 +159,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
       <section className="section concepts-section">
         <div className="container">
-          <ScrollReveal><div className="section-heading"><div><div className="kicker">{copy("PROJETS & POSSIBLES","PROJECTS & POSSIBILITIES","المشاريع والاحتمالات")}</div><h2>{copy("Des idées qui prennent forme.","Ideas taking shape.","أفكار تتشكل.")}</h2></div><p className="section-aside">{copy("Sélection de concepts visuels — exemples de présentation, non contractuels.","A selection of visual concepts — illustrative examples, not confirmed company projects.","مجموعة مفاهيم بصرية — أمثلة توضيحية وليست مشاريع مؤكدة للشركة.")}</p></div></ScrollReveal>
+          <ScrollReveal><div className="section-heading"><div><div className="kicker">{copy("CONCEPTS DE DÉVELOPPEMENT","DEVELOPMENT CONCEPTS","مفاهيم تنموية")}</div><h2>{copy("Des ambitions à mettre en œuvre.","Ambitions ready to take shape.","طموحات قابلة للتحقق.")}</h2></div><p className="section-aside">{copy("Des pistes visuelles pour illustrer les secteurs et les types de projets envisageables.","Illustrative directions showing the sectors and types of projects the company may pursue.","تصورات بصرية توضح القطاعات وأنواع المشاريع الممكنة.")}</p></div></ScrollReveal>
           <div className="concept-grid">
             {concepts.map((item, i) => <ScrollReveal key={item.number} delay={i * 90} className={`concept-wrap concept-${item.size}`}>
               <article className="concept-card">
                 <div className="concept-photo" style={{ backgroundImage: `url("${item.image}")` }} />
                 <div className="concept-shade" />
-                <div className="concept-top"><span>{item.number} / 03</span><span className="demo-tag">{copy("PROPOSITION VISUELLE","VISUAL CONCEPT","مفهوم بصري")}</span></div>
+                <div className="concept-top"><span>{item.number} / 03</span><span className="demo-tag">{copy("CONCEPT ILLUSTRATIF","ILLUSTRATIVE CONCEPT","مفهوم توضيحي")}</span></div>
                 <div className="concept-info"><span className="kicker">{item.type[locale]}</span><h3>{item.title[locale]}</h3><p>{item.copy[locale]}</p><small>{item.place[locale]}</small></div>
               </article>
             </ScrollReveal>)}
           </div>
-          <p className="demo-disclaimer">{copy("Images et intitulés provisoires destinés à la visualisation du site. Ils seront remplacés par les projets réels et validés d’AGRIPROSPÈRE.","Temporary images and concept names for website visualization. These will be replaced with AGRIPROSPÈRE’s real, approved projects.","صور وأسماء مؤقتة لعرض تصميم الموقع. سيتم استبدالها بمشاريع AGRIPROSPÈRE الحقيقية والمعتمدة.")}</p>
+          <p className="demo-disclaimer">{copy("Ces concepts et visuels sont des exemples de présentation. Ils ne représentent pas des projets réalisés ou actuellement confirmés par AGRIPROSPÈRE.","These concepts and photographs are illustrative placeholders, not completed or currently confirmed AGRIPROSPÈRE projects.","هذه المفاهيم والصور أمثلة توضيحية وليست مشاريع منفذة أو مؤكدة حاليًا من AGRIPROSPÈRE.")}</p>
         </div>
       </section>
 
