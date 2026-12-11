@@ -18,7 +18,7 @@ export default async function AdminProjectsPage() {
   const supabase = await createSupabaseServerClient();
   const { data: projects, error } = await supabase
     .from("projects")
-    .select("id,slug,division,project_type,status,is_featured,updated_at,project_translations(locale,title)")
+    .select("id,slug,division,project_type,status,is_featured,updated_at,project_start_date,project_completion_date,project_video_url,project_video_path,project_translations(locale,title)")
     .order("updated_at", { ascending: false });
   if (error) throw new Error(error.message);
 
@@ -61,7 +61,7 @@ export default async function AdminProjectsPage() {
       <div className="admin-table-wrap">
         <table className="admin-table">
           <thead>
-            <tr><th>Company project</th><th>Category</th><th>Status</th><th>Featured</th><th>Last updated</th><th /></tr>
+            <tr><th>Company project</th><th>Category</th><th>Project dates</th><th>Media</th><th>Status</th><th>Last updated</th><th /></tr>
           </thead>
           <tbody>
             {companyProjects.map((project) => {
@@ -79,7 +79,7 @@ export default async function AdminProjectsPage() {
               );
             })}
             {companyProjects.length === 0 ? (
-              <tr><td colSpan={6} className="admin-empty">No company projects yet. Create the first project profile.</td></tr>
+              <tr><td colSpan={7} className="admin-empty">No company projects yet. Create the first project profile.</td></tr>
             ) : null}
           </tbody>
         </table>
