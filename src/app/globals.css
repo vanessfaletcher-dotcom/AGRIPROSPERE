@@ -803,3 +803,7 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
 .published-article-card-copy small{margin-top:auto;padding-top:4px;color:#7a857d;font-size:11px}
 @media(max-width:900px){.published-project-grid,.published-article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.published-project-grid,.published-article-grid{grid-template-columns:1fr}.published-article-image{aspect-ratio:16/10}.published-article-card-copy{padding:20px}}
+
+.article-related-project{max-width:760px;margin:54px auto 0;padding:28px 30px;border:1px solid rgba(18,59,42,.14);border-left:4px solid var(--growth);border-radius:10px;background:#f7f9f5}
+.article-related-project h2{margin:10px 0 8px;color:var(--forest);font:500 28px/1.15 Georgia,serif}
+.article-related-project p{margin:0 0 14px;color:#657168;font-size:14px}
