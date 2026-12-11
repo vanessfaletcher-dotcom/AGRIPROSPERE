@@ -2,16 +2,36 @@ import Link from "next/link";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Locale } from "@/lib/i18n";
 
+const divisionLabels: Record<string, string> = {
+  agribusiness: "AGRIBUSINESS",
+  agriculture: "AGRICULTURE",
+  agro_processing: "AGRO-PROCESSING",
+  crop_production: "CROP PRODUCTION",
+  fisheries: "FISHERIES",
+  infrastructure: "INFRASTRUCTURE",
+  investment: "INVESTMENT",
+  partnerships: "PARTNERSHIPS",
+  real_estate: "REAL ESTATE",
+  shipping: "SHIPPING & LOGISTICS",
+};
+
 export async function PublishedPortfolio({ locale, kind }: { locale: Locale; kind: "projects" | "news" }) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     return <div className="published-empty">Connect the public Supabase environment to display approved content.</div>;
   }
   const supabase = await createSupabaseServerClient();
   if (kind === "projects") {
-    const { data, error } = await supabase.from("projects").select("id,slug,division,country,location,featured_image_path,project_translations!inner(title,summary,description,locale)").eq("status", "published").eq("project_translations.locale", locale).order("sort_order");
+    const { data, error } = await supabase
+      .from("projects")
+      .select("id,slug,division,country,location,featured_image_path,project_video_url,project_video_path,project_translations!inner(title,summary,description,locale)")
+      .eq("project_type", "company")
+      .eq("status", "published")
+      .eq("project_translations.locale", locale)
+      .order("sort_order");
     if (error) throw new Error(error.message);
-    return <section className="published-content-section"><div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / PORTFOLIO</div><h2>{locale === "fr" ? "Projets publiés" : locale === "en" ? "Published projects" : "المشاريع المنشورة"}</h2></div></div>
-      {data?.length ? <div className="published-project-grid">{data.map((project) => { const tr = project.project_translations[0]; return <Link className="published-project-card" key={project.id} href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}/${project.slug}`}><div className="published-project-image" role="img" aria-label={tr.title} style={project.featured_image_path ? { backgroundImage: 'url("' + project.featured_image_path + '")' } : undefined}><span>{project.division === "real_estate" ? "REAL ESTATE" : "AGRICULTURE"}</span></div><div className="published-project-copy"><h3>{tr.title}</h3><p>{tr.summary || tr.description || ""}</p><small>{[project.location, project.country].filter(Boolean).join(" · ")}</small></div></Link>; })}</div> : <div className="published-empty">{locale === "fr" ? "Aucun projet n’a encore été approuvé et publié. Les projets apparaîtront ici après validation dans l’espace d’administration." : locale === "en" ? "No projects have been approved and published yet. Projects will appear here after review in the admin workspace." : "لم تتم الموافقة على أي مشروع ونشره بعد. ستظهر المشاريع هنا بعد مراجعتها في لوحة الإدارة."}</div>}
+    const heading = locale === "fr" ? "Projets de l’entreprise" : locale === "en" ? "Company Projects" : "مشاريع الشركة";
+    return <section className="published-content-section"><div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / COMPANY PORTFOLIO</div><h2>{heading}</h2></div></div>
+      {data?.length ? <div className="published-project-grid">{data.map((project) => { const tr = project.project_translations[0]; const hasVideo = Boolean(project.project_video_url || project.project_video_path); return <Link className="published-project-card" key={project.id} href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}/${project.slug}`}><div className="published-project-image" role="img" aria-label={tr.title} style={project.featured_image_path ? { backgroundImage: 'url("' + project.featured_image_path + '")' } : undefined}><span>{divisionLabels[project.division] || project.division.toUpperCase()}</span>{hasVideo ? <span className="published-project-video-label">VIDEO</span> : null}</div><div className="published-project-copy"><h3>{tr.title}</h3><p>{tr.summary || tr.description || ""}</p><small>{[project.location, project.country].filter(Boolean).join(" · ")}</small></div></Link>; })}</div> : <div className="published-empty">{locale === "fr" ? "Aucun projet de l’entreprise n’est publié pour le moment." : locale === "en" ? "Company projects will appear here when published from the admin workspace." : "ستظهر مشاريع الشركة هنا عند نشرها من لوحة الإدارة."}</div>}
     </section>;
   }
   const { data, error } = await supabase.from("articles").select("id,slug,category,published_at,article_translations!inner(title,excerpt,body,locale)").eq("status", "published").eq("article_translations.locale", locale).order("published_at", { ascending: false });
