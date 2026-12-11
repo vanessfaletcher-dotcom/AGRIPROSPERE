@@ -1,6 +1,7 @@
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { StoryJourney } from "@/components/StoryJourney";
+import { CinematicMotion } from "@/components/CinematicMotion";
 
 const divisions = [
   {
@@ -62,6 +63,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <main>
+      <CinematicMotion />
       <section className="hero">
         <div className="hero-image-note">{copy("Une vision. Plusieurs leviers. Un avenir commun.","One vision. Many levers. A shared future.","رؤية واحدة. روافع متعددة. ومستقبل مشترك.")}</div>
         <div className="container hero-inner">
