@@ -52,7 +52,7 @@ export function StoryJourney({ steps }: { steps: JourneyStep[] }) {
 
   return (
     <div className="journey-experience">
-      <div className="journey-visual" aria-label={`Growth journey: ${steps[active]?.title ?? ""}`}>
+      <div className="journey-visual" role="img" aria-label={`Growth journey: ${steps[active]?.title ?? ""}`}>
         <div className="journey-scene-stack" aria-hidden="true">
           {scenes.map((scene, index) => <div key={scene + index} className={`journey-scene ${active === index ? "is-visible" : ""}`} style={{ backgroundImage: `linear-gradient(180deg,rgba(10,37,27,.04),rgba(10,37,27,.58)),url("${scene}")` }} />)}
         </div>
@@ -61,9 +61,9 @@ export function StoryJourney({ steps }: { steps: JourneyStep[] }) {
         <span className="journey-visual-caption">{steps[active]?.title}</span>
       </div>
       <div className="journey-track" aria-hidden="true"><div className="journey-track-fill" style={{ width: `${((active + 1) / steps.length) * 100}%` }} /></div>
-      <div className="story-steps" aria-label="The journey from seed to shared value">
+      <div className="story-steps" role="list" aria-label="The journey from seed to shared value">
         {steps.map((step, index) => (
-          <article key={step.title} data-journey-step={index} className={`story-step journey-step ${active === index ? "is-active" : ""}`}>
+          <article key={step.title} role="listitem" aria-current={active === index ? "step" : undefined} data-journey-step={index} className={`story-step journey-step ${active === index ? "is-active" : ""}`}>
             <span>0{index + 1}</span><strong>{step.title}</strong><small>{step.description}</small>
           </article>
         ))}
