@@ -3,6 +3,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { StoryJourney } from "@/components/StoryJourney";
 import { CinematicMotion } from "@/components/CinematicMotion";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
+import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const divisions = [
@@ -101,6 +102,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       </section>
 
 
+
+      <ClientReviewsSection locale={locale} />
 
       <section className="section section-dark">
         <div className="container">
