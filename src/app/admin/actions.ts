@@ -196,7 +196,7 @@ export async function publishApprovedMedia(form: FormData) {
   }).eq("id", id).eq("approval_status", "approved").eq("is_public", false).select("id").maybeSingle();
   if (updateError || !updatedAsset) {
     await supabase.storage.from("site-media").remove([destination]);
-    throw new Error(updateError.message);
+    throw new Error(updateError?.message ?? "The asset approval changed during publishing. Please refresh and try again.");
   }
 
   const { error: auditError } = await supabase.from("admin_audit_logs").insert({
