@@ -681,3 +681,17 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
 .contact-direct-details h2{margin:0 0 5px;font:500 28px/1.1 Georgia,serif;color:var(--forest)}
 .contact-direct-details a{width:fit-content;color:var(--forest);font-size:14px;font-weight:750;overflow-wrap:anywhere}
 .contact-direct-details a:hover{text-decoration:underline;text-decoration-color:var(--growth);text-underline-offset:4px}
+
+
+/* Homepage founding year and ten-project showcase markers */
+.homepage-founding-mark{display:flex;align-items:center;gap:15px;width:fit-content;margin:0 0 22px;padding:10px 18px 10px 12px;border:1px solid rgba(220,232,216,.42);border-radius:18px;background:rgba(8,31,21,.42);backdrop-filter:blur(14px);box-shadow:0 12px 36px rgba(0,0,0,.12)}
+.homepage-founding-year{font-family:Georgia,serif;font-size:clamp(42px,5.5vw,68px);font-weight:500;line-height:.9;letter-spacing:-.07em;color:#e5f0df}
+.homepage-founding-copy{max-width:125px;color:#d9e6d3;font-size:10px;font-weight:850;line-height:1.5;letter-spacing:.15em}
+.published-project-image{position:relative}
+.published-showcase-number{position:absolute!important;top:13px!important;left:auto!important;right:13px!important;bottom:auto!important;z-index:2;display:inline-flex;align-items:center;justify-content:center;padding:7px 10px!important;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(10,37,27,.72);color:#fff!important;font-size:9px!important;font-weight:850;letter-spacing:.13em;line-height:1.1;backdrop-filter:blur(10px)}
+@media(max-width:700px){
+ .homepage-founding-mark{gap:11px;margin-bottom:18px;padding:9px 13px 9px 10px;border-radius:14px}
+ .homepage-founding-year{font-size:48px}
+ .homepage-founding-copy{font-size:9px;max-width:105px}
+ .published-showcase-number{top:8px!important;right:8px!important;padding:6px 8px!important;font-size:8px!important}
+}
