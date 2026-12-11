@@ -538,3 +538,30 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
  .journey-video-stage{position:relative;top:auto}
  .journey-video-steps>div{opacity:1}
 }
+
+
+/* Expanded sector portfolio and founding-year treatment */
+.founded-note{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:9px 13px;border:1px solid rgba(220,232,216,.32);border-radius:999px;background:rgba(10,37,27,.28);color:rgba(255,255,255,.9);font-size:9px;font-weight:800;letter-spacing:.16em;backdrop-filter:blur(12px)}
+.founded-note span{color:var(--growth)}
+.division-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.division-card{grid-column:span 3;min-height:450px}
+.division-card:nth-child(n+5){grid-column:span 4}
+.division-content h3{font-size:clamp(25px,2.1vw,34px)}
+.concept-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.concept-wide{grid-column:span 2}
+.concept-card{height:500px}
+.concept-info h3{font-size:clamp(27px,2.4vw,38px)}
+@media(max-width:1050px){
+ .division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .division-card,.division-card:nth-child(n+5){grid-column:auto;min-height:430px}
+ .concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .concept-wide{grid-column:span 2}
+}
+@media(max-width:700px){
+ .founded-note{font-size:8px;letter-spacing:.1em}
+ .division-grid{grid-template-columns:1fr}
+ .division-card,.division-card:nth-child(n+5){grid-column:auto;min-height:410px}
+ .concept-grid{grid-template-columns:1fr}
+ .concept-wide{grid-column:auto}
+ .concept-card{height:430px}
+}
