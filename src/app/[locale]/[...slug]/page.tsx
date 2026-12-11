@@ -52,8 +52,11 @@ const descriptions: Record<Locale, Record<string, string>> = {
   },
 };
 
-export default async function GenericPage({ params }: { params: Promise<{ locale: string; slug: string[] }> }) {
+export default async function GenericPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string[] }>; searchParams?: Promise<{ page?: string }> }) {
   const { locale: rawLocale, slug } = await params;
+  const query = searchParams ? await searchParams : {};
+  const requestedPage = Number.parseInt(query.page || "1", 10);
+  const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
   const key = slug.join("/");
@@ -78,12 +81,12 @@ export default async function GenericPage({ params }: { params: Promise<{ locale
         {categoryDivision ? (
           <>
             <Link className="text-link" href={`/${locale}/${projectPrefix}`}>← {locale === "fr" ? "Tous les projets" : locale === "ar" ? "كل المشاريع" : "All Company Projects"}</Link>
-            <PublishedPortfolio locale={locale} kind="projects" division={categoryDivision} />
+            <PublishedPortfolio locale={locale} kind="projects" division={categoryDivision} page={page} />
           </>
         ) : projectsIndex ? (
           <>
             <div className="content-grid"><article className="content-card"><h2>{t.vision}</h2><p>{descriptions[locale][key]}</p></article></div>
-            <PublishedPortfolio locale={locale} kind="projects" />
+            <PublishedPortfolio locale={locale} kind="projects" page={page} />
           </>
         ) : sectorDivisions ? (
           <>
