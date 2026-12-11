@@ -206,7 +206,23 @@ export async function publishApprovedMedia(form: FormData) {
     entity_id: id,
     details: { from_bucket: "company-private", to_bucket: "site-media", storage_path: destination },
   });
-  if (auditError) throw new Error("Media was published, but its audit entry could not be saved. Please notify the administrator.");
+  if (auditError) {
+    // Keep the public bucket and media registry consistent if audit logging fails.
+    const { error: rollbackError } = await supabase.from("media_assets").update({
+      storage_bucket: "company-private",
+      storage_path: asset.storage_path,
+      is_public: false,
+    }).eq("id", id).eq("storage_bucket", "site-media").eq("storage_path", destination);
+    if (!rollbackError) {
+      const { error: cleanupError } = await supabase.storage.from("site-media").remove([destination]);
+      if (cleanupError) {
+        console.error("Published media rollback cleanup failed", { assetId: id, message: cleanupError.message });
+      }
+    } else {
+      console.error("Published media registry rollback failed", { assetId: id, message: rollbackError.message });
+    }
+    throw new Error("Publishing could not be fully recorded. Refresh the media library and verify the asset before retrying.");
+  }
   revalidatePath("/admin/media");
   revalidatePath("/", "layout");
 }
