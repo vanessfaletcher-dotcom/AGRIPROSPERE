@@ -426,10 +426,10 @@ html[data-scrolled="true"] .nav { background:rgba(247,244,234,.94); border-color
 
 /* Seed-to-tree cinematic growth sequence */
 .journey-visual{isolation:isolate;background:#102d20}
-.journey-scene-stack{position:absolute;inset:0;z-index:-2}
+.journey-scene-stack{position:absolute;inset:0;z-index:0}
 .journey-scene{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.055);transition:opacity 1s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
 .journey-scene.is-visible{opacity:1;transform:scale(1)}
-.growth-art{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--growth-progress:0}
+.growth-art{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;--growth-progress:0}
 .growth-sun{position:absolute;width:clamp(90px,15vw,190px);aspect-ratio:1;border-radius:50%;right:12%;top:12%;background:radial-gradient(circle,rgba(247,244,234,.34),rgba(220,232,216,.04) 68%,transparent 70%);filter:blur(2px)}
 .growth-horizon{position:absolute;left:0;right:0;bottom:24%;height:1px;background:rgba(247,244,234,.52);box-shadow:0 0 35px rgba(220,232,216,.25)}
 .growth-soil{position:absolute;left:0;right:0;bottom:0;height:25%;background:linear-gradient(180deg,rgba(57,47,32,.82),rgba(22,31,24,.98));border-top:1px solid rgba(220,232,216,.32)}
