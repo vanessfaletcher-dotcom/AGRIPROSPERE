@@ -127,7 +127,9 @@ export async function saveMediaAsset(form: FormData) {
   const path = value(form, "storage_path");
   const type = value(form, "media_type");
   const approval = value(form, "approval_status");
-  if (!bucket || !path || !["image", "video", "document"].includes(type) || !["draft", "review", "approved"].includes(approval)) throw new Error("Complete all required media fields.");
+  if (!["site-media", "company-private"].includes(bucket) || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}\/[a-f0-9-]{36}-[a-zA-Z0-9._-]{1,100}$/.test(path) || !["image", "video", "document"].includes(type) || !["draft", "review", "approved"].includes(approval)) throw new Error("Invalid media library, file path or approval status.");
+  if (bucket === "site-media" && type === "document") throw new Error("Documents must be stored in the private company library.");
+  if (bucket === "company-private" && type === "video") throw new Error("Video files are not allowed in the private document library.");
   const { error } = await supabase.from("media_assets").insert({
     storage_bucket: bucket, storage_path: path, media_type: type, approval_status: approval,
     is_public: form.get("is_public") === "on",
