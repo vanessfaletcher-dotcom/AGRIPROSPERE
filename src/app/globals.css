@@ -807,3 +807,14 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
 .article-related-project{max-width:760px;margin:54px auto 0;padding:28px 30px;border:1px solid rgba(18,59,42,.14);border-left:4px solid var(--growth);border-radius:10px;background:#f7f9f5}
 .article-related-project h2{margin:10px 0 8px;color:var(--forest);font:500 28px/1.15 Georgia,serif}
 .article-related-project p{margin:0 0 14px;color:#657168;font-size:14px}
+
+
+/* Long-form newsroom reading experience */
+.article-reading-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;color:#68766d;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.article-reading-meta span+span{padding-left:16px;border-left:1px solid rgba(25,70,45,.22)}
+.published-detail:has(.article-reading-meta) .published-detail-heading{max-width:900px;padding-bottom:36px}
+.published-detail:has(.article-reading-meta) .published-detail-heading>p{max-width:790px}
+.published-detail:has(.article-reading-meta) .published-detail-image{margin-bottom:66px}
+.published-detail:has(.article-reading-meta) .published-detail-body{max-width:760px;margin:0 auto 88px;font-size:18px;line-height:2}
+.published-detail:has(.article-reading-meta) .published-detail-body p{font-size:18px;line-height:2;margin:0 0 1.65em;color:#3f4d44}
+@media(max-width:640px){.published-detail:has(.article-reading-meta) .published-detail-body p{font-size:16px;line-height:1.9}.article-reading-meta{font-size:10px}}
