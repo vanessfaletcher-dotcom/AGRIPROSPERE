@@ -106,7 +106,7 @@ a { color: inherit; text-decoration: none; }
 .division-card::before { content:""; position:absolute; inset:0; background:linear-gradient(transparent 20%,rgba(10,37,27,.92)); transition:.4s; }
 .division-card:hover::before { background:linear-gradient(transparent 5%,rgba(10,37,27,.96)); }
 .division-card:hover .division-media { transform:scale(1.05); }
-.division-media { position:absolute; inset:0; background-position:center; background-size:cover; transition:.7s cubic-bezier(.2,.75,.25,1); }
+.division-media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; transition:.7s cubic-bezier(.2,.75,.25,1); }
 .division-content { position:absolute; z-index:2; inset:auto 28px 28px; }
 .division-content h3 { font-family:Georgia,serif; font-size:34px; margin:8px 0 10px; }
 .division-content p { color:rgba(255,255,255,.78); line-height:1.55; }
