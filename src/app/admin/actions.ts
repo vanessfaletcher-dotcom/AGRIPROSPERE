@@ -164,7 +164,7 @@ export async function saveFeaturedVideo(form: FormData) {
   const path = value(form, "storage_path");
   const displayName = value(form, "display_name");
   const order = value(form, "order");
-  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}\\/[a-f0-9-]{36}-[a-zA-Z0-9._-]{1,100}$/.test(path) || !/^FEATURED-(01|02|03) .{5,120}$/.test(displayName) || !["01", "02", "03"].includes(order)) {
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}\/[a-f0-9-]{36}-[a-zA-Z0-9._-]{1,100}$/.test(path) || !/^FEATURED-(01|02|03) .{5,120}$/.test(displayName) || !["01", "02", "03"].includes(order)) {
     throw new Error("Invalid featured video details.");
   }
   const altText = {
