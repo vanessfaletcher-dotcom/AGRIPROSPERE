@@ -84,8 +84,8 @@ export function ProjectFields({ project = {}, translations = [] }: { project?: P
         <label>Project video URL
           <input type="url" name="project_video_url" defaultValue={project.project_video_url ?? ""} placeholder="https://youtube.com/... or https://vimeo.com/..." />
         </label>
-        <label>Uploaded video storage path
-          <input name="project_video_path" defaultValue={project.project_video_path ?? ""} placeholder="projects/slug/video.mp4" />
+        <label>Direct video file URL (MP4)
+          <input name="project_video_path" defaultValue={project.project_video_path ?? ""} placeholder="https://res.cloudinary.com/.../video.mp4" />
         </label>
         <label>Image source URL
           <input type="url" name="image_source_url" defaultValue={project.image_source_url ?? ""} placeholder="Original public image page URL" />
