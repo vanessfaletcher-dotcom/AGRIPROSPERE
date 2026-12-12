@@ -53,6 +53,24 @@ function renderStructuredText(raw: string, key: string, forceList = false) {
     ? <ul key={key + "-list-" + index}>{block.value.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}</ul>
     : <p key={key + "-paragraph-" + index}>{block.value[0]}</p>);
 }
+function getVideoEmbedUrl(value: string | null) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase().replace(/^www\\./, "");
+    let videoId = "";
+    if (host === "youtu.be") videoId = url.pathname.split("/").filter(Boolean)[0] || "";
+    else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      videoId = url.searchParams.get("v") || url.pathname.match(/\\/(?:embed|shorts|live)\\/([^/?]+)/)?.[1] || "";
+    }
+    if (videoId && /^[a-zA-Z0-9_-]{6,}$/.test(videoId)) return `https://www.youtube-nocookie.com/embed/${videoId}`;
+    if (host === "vimeo.com" || host === "player.vimeo.com") {
+      const id = url.pathname.split("/").filter(Boolean).pop() || "";
+      if (/^\\d+$/.test(id)) return `https://player.vimeo.com/video/${id}`;
+    }
+  } catch { return null; }
+  return null;
+}
 function dateLabel(value: string | null, locale: Locale) {
   return value ? new Date(value + "T00:00:00").toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" }) : null;
 }
@@ -73,7 +91,7 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
     const translation = Array.isArray(data.project_translations) ? data.project_translations[0] : data.project_translations;
     if (!translation) notFound();
     const tr = translation as Translation;
-    const videoSource = data.project_video_url || data.project_video_path;
+    const videoSource = data.project_video_url || data.project_video_path;\n    const videoEmbedUrl = getVideoEmbedUrl(data.project_video_url);
     const startDate = dateLabel(data.project_start_date, locale);
     const completionDate = dateLabel(data.project_completion_date, locale);
     const labels = locale === "fr"
@@ -86,7 +104,7 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
       <Link className="text-link" href={`/${locale}/${collection}`}>← {backLabel}</Link>
       <header className="published-detail-heading"><span className="kicker">{divisionLabels[data.division] || data.division.toUpperCase()}{" · "}{data.location || data.country || "AFRICA"}</span><h1>{tr.title}</h1>{tr.summary ? <p>{tr.summary}</p> : null}</header>
       {data.featured_image_path ? <div className="published-detail-image" role="img" aria-label={tr.title} style={{ backgroundImage: `url("${data.featured_image_path}")` }} /> : null}
-      {videoSource ? <section className="published-detail-video"><h2>{labels.video}</h2><video controls playsInline preload="metadata" src={videoSource}>Your browser does not support embedded video.</video></section> : null}
+      {videoSource ? <section className="published-detail-video"><h2>{labels.video}</h2>{videoEmbedUrl ? <iframe src={videoEmbedUrl} title={tr.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> : <video controls playsInline preload="metadata" src={videoSource}>Your browser does not support embedded video.</video>}</section> : null}
       <article className="published-detail-body">
         {tr.description ? <section><h2>{labels.overview}</h2>{renderStructuredText(tr.description, "description")}</section> : null}
         {tr.objectives ? <section><h2>{labels.objectives}</h2>{renderStructuredText(tr.objectives, "objectives", true)}</section> : null}
