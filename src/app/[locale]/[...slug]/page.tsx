@@ -134,7 +134,6 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
               <div className="about-film-grid">
                 {[
                   {id:"JFaRs8L8QnY",category:"AGROFORESTRY · TANZANIA",title:"Kihamba agroforestry and resilient farming",description:"A documentary look at a traditional multi-layer farming system."},
-                  {id:"Y_O1ObZprp8",category:"INFRASTRUCTURE · NIGERIA",title:"Second Niger Bridge and highway",description:"A field tour of a major bridge and its connecting road infrastructure."},
                   {id:"Re_NbJHOrmk",category:"AGRO-PROCESSING · BENIN",title:"Palm oil production and local enterprise",description:"A documentary on smallholder harvesting and artisanal processing."}
                 ].map((film,i)=><ScrollReveal key={film.id} delay={i*90}><article className="about-film-card"><div className="about-film-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${film.id}`} title={film.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div><div className="about-film-copy"><span>{film.category}</span><h3>{film.title}</h3><p>{film.description}</p><a href={`https://www.youtube.com/watch?v=${film.id}`} target="_blank" rel="noreferrer">{locale === "fr" ? "Voir la vidéo originale" : locale === "ar" ? "مشاهدة الفيديو الأصلي" : "Watch original video"} ↗</a></div></article></ScrollReveal>)}
               </div>
