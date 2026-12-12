@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { productionGroups, productionCount } from "@/data/production-catalog";
 import type { Locale } from "@/lib/i18n";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const fieldVideos = [
  {id:"UanIO5AbSOI",title:"AgriHub Congo — industrial processing project",category:"Agro-processing · Republic of the Congo",description:"Seed processing, industrial infrastructure, storage and logistics."},
@@ -47,11 +48,21 @@ const constructionVideos = [
  {id:"elYZ_EcGZlU",title:"Kenya’s community-powered road project",category:"Road construction · local enterprise · Kenya",description:"A World Bank film on labour-based road maintenance, local jobs and rural connectivity in Kenya.",source:"World Bank"},
 ];
 
-export function ProductionCatalogue({locale}:{locale:Locale}) {
+export async function ProductionCatalogue({locale}:{locale:Locale}) {
+ const supabase = await createSupabaseServerClient();
+ const { data: hostedVideoAssets } = await supabase.from("media_assets").select("storage_path,alt_text").eq("media_type","video").eq("approval_status","approved").eq("is_public",true).eq("storage_bucket","site-media").order("created_at",{ascending:false});
+ const hostedVideos = (hostedVideoAssets ?? []).map((asset) => ({
+  src: supabase.storage.from("site-media").getPublicUrl(asset.storage_path).data.publicUrl,
+  title: asset.alt_text?.[locale] || asset.alt_text?.en || "AGRIPROSPÈRE video",
+ }));
  const fr=locale==="fr";
  return <main>
   <section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / {fr?"FILIÈRES":"PRODUCTION"}</div><h1>{fr?"Cultures, élevage & aquaculture":"Crops, livestock & aquaculture"}</h1><p>{fr?"Un aperçu des principales filières agricoles et alimentaires.":"Explore our production sectors, from field crops to livestock and aquaculture."}</p><span>{productionCount} {fr?"filières":"production lines"} · 12 {fr?"familles":"groups"} · {fieldVideos.length + constructionVideos.length} {fr?"vidéos":"videos"}</span></div></section>
 
+  {hostedVideos.length > 0 ? <section className="section production-video-section"><div className="container">
+   <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / MEDIA LIBRARY</div><h2>{fr?"Vidéos hébergées par AGRIPROSPÈRE":"Videos hosted by AGRIPROSPÈRE"}</h2><p>{fr?"Des vidéos publiées directement depuis notre bibliothèque multimédia.":"Videos published directly from our own media library."}</p></div><span className="section-index">{hostedVideos.length} {fr?"VIDÉOS":"VIDEOS"}</span></div>
+   <div className="production-video-grid">{hostedVideos.map((video,index)=><article className="production-video-card" key={video.src}><div className="production-video-embed"><video src={video.src} controls playsInline preload="metadata" /></div><div className="production-video-copy"><h3>{video.title}</h3></div></article>)}</div>
+  </div></section> : null}
   <section className="section production-video-section"><div className="container">
    <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / FILMS DE TERRAIN</div><h2>{fr?"Voir les filières en action":"See the work in action"}</h2><p>{fr?"Une sélection de films sur les cultures, les élevages, l’aquaculture et les chaînes de valeur africaines.":"A curated selection covering crops, livestock, aquaculture and African value chains."}</p></div><span className="section-index">{fieldVideos.length} {fr?"FILMS AGRICOLES":"AGRICULTURE FILMS"}</span></div>
    <div className="production-video-grid production-video-embed-grid">
