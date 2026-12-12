@@ -95,7 +95,13 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
     const translation = Array.isArray(data.project_translations) ? data.project_translations[0] : data.project_translations;
     if (!translation) notFound();
     const tr = translation as Translation;
-    const videoSource = data.project_video_url || data.project_video_path;
+    const storedVideoPath = data.project_video_path?.trim() || null;
+    const storedVideoUrl = storedVideoPath
+      ? /^https?:\\/\\//i.test(storedVideoPath)
+        ? storedVideoPath
+        : supabase.storage.from("site-media").getPublicUrl(storedVideoPath).data.publicUrl
+      : null;
+    const videoSource = storedVideoUrl || data.project_video_url;
     const startDate = dateLabel(data.project_start_date, locale);
     const completionDate = dateLabel(data.project_completion_date, locale);
     const labels = locale === "fr"
