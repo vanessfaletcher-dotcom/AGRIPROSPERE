@@ -3,6 +3,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { StoryJourney } from "@/components/StoryJourney";
 import { CinematicMotion } from "@/components/CinematicMotion";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
+import { FeaturedCompanyVideos } from "@/components/FeaturedCompanyVideos";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -48,6 +49,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <div className="floating-panel"><strong>01 / 03</strong><span>{copy("Une ambition multisectorielle","A multi-sector ambition","طموح متعدد القطاعات")}</span></div>
         <div className="hero-scroll">{copy("DÉFILER POUR EXPLORER","SCROLL TO EXPLORE","مرر للاستكشاف")} <span /></div>
       </section>
+
+      <FeaturedCompanyVideos locale={locale} />
 
       <section className="story-section">
         <div className="story-backdrop" />
