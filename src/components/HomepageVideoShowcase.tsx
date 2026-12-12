@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const films = [
   {
@@ -23,7 +24,13 @@ const films = [
   }
 ];
 
-export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
+export async function HomepageVideoShowcase({ locale }: { locale: Locale }) {
+  const supabase = await createSupabaseServerClient();
+  const { data: hostedAssets } = await supabase.from("media_assets").select("storage_path,alt_text").eq("media_type","video").eq("approval_status","approved").eq("is_public",true).eq("storage_bucket","site-media").order("created_at",{ascending:false}).limit(4);
+  const hostedVideos = (hostedAssets ?? []).map((asset) => ({
+    src: supabase.storage.from("site-media").getPublicUrl(asset.storage_path).data.publicUrl,
+    title: asset.alt_text?.[locale] || asset.alt_text?.en || "AGRIPROSPÈRE video",
+  }));
   const fr = locale === "fr";
   const ar = locale === "ar";
   const copy = (f: string, e: string, a: string) => fr ? f : ar ? a : e;
@@ -39,6 +46,17 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
           <a className="text-link" href={`/${locale}/productions`}>{copy("Toutes les vidéos", "Explore all videos", "استكشف جميع الفيديوهات")} ↗</a>
         </div>
         <div className="homepage-video-grid">
+          {hostedVideos.map((video, index) => (
+            <article className="homepage-video-card" key={video.src}>
+              <div className="homepage-video-frame">
+                <video src={video.src} title={video.title} controls playsInline preload="metadata" />
+              </div>
+              <div className="homepage-video-copy">
+                <span className="kicker">0{index + 1} / AGRIPROSPÈRE MEDIA</span>
+                <h3>{video.title}</h3>
+              </div>
+            </article>
+          ))}
           {films.map((film, index) => (
             <article className="homepage-video-card" key={film.id}>
               <div className="homepage-video-frame">
