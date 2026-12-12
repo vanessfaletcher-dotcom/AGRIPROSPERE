@@ -957,3 +957,7 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
 @media(max-width:900px){.about-film-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.about-film-section{padding:75px 0 10px}.about-film-grid{grid-template-columns:1fr}.about-film-copy p{min-height:0}.about-reviews-wrap{margin-top:65px}}
 @media(prefers-reduced-motion:reduce){.about-film-card{transition:none}.about-film-card:hover{transform:none}}
+
+
+/* Native video players used by the featured company video library */
+.featured-company-videos .production-video-embed video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#050806}
