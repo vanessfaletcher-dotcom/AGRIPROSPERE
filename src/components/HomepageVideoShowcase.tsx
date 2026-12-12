@@ -20,16 +20,6 @@ const films = [
       en: "A film about the people and farming systems behind coffee, from cultivation and harvesting to the wider value chain.",
       ar: "فيلم عن الأشخاص والأنظمة الزراعية وراء القهوة، من الزراعة والحصاد إلى سلسلة القيمة."
     }
-  },
-  {
-    id: "gMg73Ypwb0g",
-    category: { fr: "AQUACULTURE & PÊCHE", en: "AQUACULTURE & FISHERIES", ar: "الاستزراع المائي ومصايد الأسماك" },
-    title: { fr: "L’élevage commercial du poisson-chat", en: "Commercial catfish farming", ar: "تربية سمك السلور" },
-    description: {
-      fr: "Un reportage sur le développement de la production commerciale du poisson-chat, les systèmes d’alimentation et l’accès aux marchés.",
-      en: "A documentary on commercial catfish production, improved feed systems and access to markets.",
-      ar: "فيلم وثائقي عن تطوير إنتاج سمك السلور التجاري وأنظمة الأعلاف والوصول إلى الأسواق."
-    }
   }
 ];
 
