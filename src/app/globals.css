@@ -839,7 +839,7 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
 .client-reviews-section h2{margin:10px 0;font:500 clamp(38px,5vw,62px)/1.04 Georgia,serif;color:var(--forest)}
 .client-reviews-section .section-heading p{color:#69766c}
 .reviews-marquee{overflow:hidden;padding:8px 0 20px}
-.reviews-track{display:flex;width:max-content;gap:18px;animation:reviews-scroll 75s linear infinite}
+.reviews-track{display:flex;width:max-content;gap:18px;animation:reviews-scroll 360s linear infinite}
 .reviews-marquee:hover .reviews-track{animation-play-state:paused}
 .review-card{display:flex;flex-direction:column;flex:0 0 350px;min-height:260px;padding:24px;border:1px solid #e0e8dc;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(18,59,42,.06)}
 .review-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
