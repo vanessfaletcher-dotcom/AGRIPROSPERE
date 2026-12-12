@@ -42,13 +42,13 @@ export async function FeaturedCompanyVideos({ locale }: { locale: Locale }) {
         <div className="production-video-grid production-video-embed-grid">
           {videos.map((video) => {
             const metadata = video.alt_text ?? {};
-            const title = metadata[`title_${locale}`] || metadata.title_en || (video.display_name ?? "").replace(/^FEATURED-\\d+\\s*/, "");
+            const title = metadata[`title_${locale}`] || metadata.title_en || (video.display_name ?? "").replace(/^FEATURED-\d+\s*/, "");
             const description = metadata[`description_${locale}`] || metadata.description_en || metadata.en || "";
             const src = supabase.storage.from(video.storage_bucket).getPublicUrl(video.storage_path).data.publicUrl;
             return (
               <article className="production-video-card" key={video.id}>
                 <div className="production-video-embed"><video controls playsInline preload="metadata" src={src} aria-label={title}>Your browser does not support embedded video.</video></div>
-                <div className="production-video-copy"><span className="kicker">AGRIPROSPÈRE · {video.display_name?.slice(10, 12) || "VIDEO"}</span><h3>{title}</h3><p>{description}</p></div>
+                <div className="production-video-copy"><span className="kicker">AGRIPROSPÈRE · {video.display_name?.slice(9, 11) || "VIDEO"}</span><h3>{title}</h3><p>{description}</p></div>
               </article>
             );
           })}
