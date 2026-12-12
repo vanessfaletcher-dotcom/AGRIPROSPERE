@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
+import { FeaturedCompanyVideos } from "@/components/FeaturedCompanyVideos";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
@@ -80,6 +81,7 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
   return (
     <main>
       <section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE</div><h1>{title}</h1></div></section>
+      {projectsIndex || categoryDivision ? <FeaturedCompanyVideos locale={locale} /> : null}
       <section className="section"><div className="container">
         {isAbout ? (
           <div className="about-experience">
