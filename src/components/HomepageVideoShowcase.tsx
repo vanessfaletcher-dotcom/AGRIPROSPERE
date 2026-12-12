@@ -4,7 +4,7 @@ const films = [
   {
     id: "bY864fi0Ano",
     category: { fr: "MANIOC & AGROFORESTERIE", en: "CASSAVA & AGROFORESTRY", ar: "الكسافا والحراجة الزراعية" },
-    title: { fr: "Les productrices de manioc en Côte d’Ivoire", en: "Women cassava growers in Côte d’Ivoire", ar: "مزارعات الكسافا في ساحل العاج" },
+    title: { fr: "Les productrices de manioc", en: "Women cassava growers", ar: "مزارعات الكسافا" },
     description: {
       fr: "Un reportage sur les productrices de manioc qui renforcent la résilience agricole grâce à l’agroforesterie et à la valorisation des récoltes.",
       en: "A field story about women cassava growers strengthening farm resilience through agroforestry and value-added products.",
@@ -24,11 +24,11 @@ const films = [
   {
     id: "gMg73Ypwb0g",
     category: { fr: "AQUACULTURE & PÊCHE", en: "AQUACULTURE & FISHERIES", ar: "الاستزراع المائي ومصايد الأسماك" },
-    title: { fr: "Le poisson-chat, une activité porteuse au Nigeria", en: "Catfish is good business in Nigeria", ar: "تربية سمك السلور مشروع واعد في نيجيريا" },
+    title: { fr: "L’élevage commercial du poisson-chat", en: "Commercial catfish farming", ar: "تربية سمك السلور" },
     description: {
-      fr: "Un reportage sur les pisciculteurs nigérians qui développent la production commerciale du poisson-chat, les systèmes d’alimentation et l’accès aux marchés.",
-      en: "An FAO documentary on Nigerian fish farmers growing commercial catfish production, improving feed systems and reaching markets.",
-      ar: "فيلم وثائقي عن مزارعي الأسماك في نيجيريا الذين يطورون إنتاج سمك السلور التجاري وأنظمة الأعلاف والوصول إلى الأسواق."
+      fr: "Un reportage sur le développement de la production commerciale du poisson-chat, les systèmes d’alimentation et l’accès aux marchés.",
+      en: "A documentary on commercial catfish production, improved feed systems and access to markets.",
+      ar: "فيلم وثائقي عن تطوير إنتاج سمك السلور التجاري وأنظمة الأعلاف والوصول إلى الأسواق."
     }
   }
 ];
@@ -65,7 +65,6 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
                 <span className="kicker">0{index + 1} / {film.category[locale]}</span>
                 <h3>{film.title[locale]}</h3>
                 <p>{film.description[locale]}</p>
-                <a href={`https://www.youtube.com/watch?v=${film.id}`} target="_blank" rel="noreferrer">{copy("Ouvrir la vidéo originale", "Open original video", "افتح الفيديو الأصلي")} ↗</a>
               </div>
             </article>
           ))}
