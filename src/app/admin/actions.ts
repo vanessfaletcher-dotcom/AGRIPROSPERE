@@ -159,6 +159,56 @@ export async function saveSetting(form: FormData) {
   redirect("/admin/settings?saved=1");
 }
 
+export async function saveFeaturedVideo(form: FormData) {
+  const { supabase, user } = await requireAdmin(["super_admin", "administrator", "content_manager"]);
+  const path = value(form, "storage_path");
+  const displayName = value(form, "display_name");
+  const order = value(form, "order");
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}\\/[a-f0-9-]{36}-[a-zA-Z0-9._-]{1,100}$/.test(path) || !/^FEATURED-(01|02|03) .{5,120}$/.test(displayName) || !["01", "02", "03"].includes(order)) {
+    throw new Error("Invalid featured video details.");
+  }
+  const altText = {
+    en: value(form, "description_en"),
+    fr: value(form, "description_fr"),
+    ar: value(form, "description_ar"),
+    title_en: value(form, "title_en"),
+    title_fr: value(form, "title_fr"),
+    title_ar: value(form, "title_ar"),
+    description_en: value(form, "description_en"),
+    description_fr: value(form, "description_fr"),
+    description_ar: value(form, "description_ar"),
+  };
+  if (Object.values(altText).some((entry) => !entry)) throw new Error("Each video needs a title and description in all three site languages.");
+  const { data: existing, error: lookupError } = await supabase.from("media_assets")
+    .select("id").eq("display_name", displayName).eq("storage_bucket", "site-media").limit(1).maybeSingle();
+  if (lookupError) throw new Error(lookupError.message);
+  const payload = {
+    storage_bucket: "site-media",
+    storage_path: path,
+    media_type: "video",
+    approval_status: "approved",
+    is_public: true,
+    display_name: displayName,
+    alt_text: altText,
+  };
+  if (existing) {
+    const { error } = await supabase.from("media_assets").update(payload).eq("id", existing.id);
+    if (error) throw new Error(error.message);
+  } else {
+    const { error } = await supabase.from("media_assets").insert(payload);
+    if (error) throw new Error(error.message);
+  }
+  const { error: auditError } = await supabase.from("admin_audit_logs").insert({
+    actor_user_id: user.id,
+    action: existing ? "media.featured_video_replaced" : "media.featured_video_published",
+    entity_type: "media_asset",
+    entity_id: existing?.id ?? null,
+    details: { display_name: displayName, storage_path: path, order },
+  });
+  if (auditError) throw new Error(auditError.message);
+  revalidatePath("/", "layout");
+}
+
 export async function saveMediaAsset(form: FormData) {
   const { supabase, user } = await requireAdmin(["super_admin", "administrator", "content_manager"]);
   const bucket = value(form, "storage_bucket");
