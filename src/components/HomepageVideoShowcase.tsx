@@ -56,8 +56,8 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
       <div className="container">
         <div className="section-heading">
           <div>
-            <div className="kicker">AGRIPROSPÈRE / {copy("FILMS & PROJETS", "FILMS & PROJECTS", "أفلام ومشاريع")}</div>
-            <h2>{copy("Les projets prennent vie en images.", "See projects come to life.", "شاهد المشاريع تنبض بالحياة.")}</h2>
+            <div className="kicker">AGRIPROSPÈRE / {copy("VIDÉOS PAR SECTEUR", "SECTOR VIDEOS", "فيديوهات حسب القطاع")}</div>
+            <h2>{copy("Explorez nos secteurs en images.", "Explore our sectors on video.", "استكشف قطاعاتنا من خلال الفيديو.")}</h2>
             <p className="section-intro-copy">{copy("Regardez nos vidéos sur la transformation agricole, les cultures, la logistique et le développement immobilier.", "Watch our videos on agricultural processing, crop production, logistics and real estate development.", "شاهد مقاطع الفيديو حول التصنيع الزراعي وإنتاج المحاصيل والخدمات اللوجستية والتطوير العقاري.")}</p>
           </div>
           <a className="text-link" href={`/${locale}/productions`}>{copy("Toutes les vidéos", "Explore all videos", "استكشف جميع الفيديوهات")} ↗</a>
