@@ -47,11 +47,27 @@ const constructionVideos = [
  {id:"elYZ_EcGZlU",title:"Kenya’s community-powered road project",category:"Road construction · local enterprise · Kenya",description:"A World Bank film on labour-based road maintenance, local jobs and rural connectivity in Kenya.",source:"World Bank"},
 ];
 
+const hostedVideos = [
+ {id:"cassava-processing-stock",src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1796984860/agriprospere/company-projects/videos/cassava-processing-stock.mp4",title:"Cassava processing",category:"Agro-processing",description:"Video footage focused on cassava processing operations and value addition."},
+ {id:"tropical-crop-harvest-stock",src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest-stock.mp4",title:"Tropical crop harvest",category:"Crop production",description:"Harvest footage illustrating crop production activities in tropical farming systems."},
+ {id:"cargo-terminal-stock",src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1796984885/agriprospere/company-projects/videos/cargo-terminal-stock.mp4",title:"Cargo terminal operations",category:"Shipping & logistics",description:"Footage of cargo handling and freight movement within a terminal environment."},
+ {id:"residential-development-stock",src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1796984875/agriprospere/company-projects/videos/residential-development-stock.mp4",title:"Residential development",category:"Real estate",description:"Video footage presenting a residential development and property planning environment."},
+];
+
 export function ProductionCatalogue({locale}:{locale:Locale}) {
  const fr=locale==="fr";
  return <main>
   <section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / {fr?"FILIÈRES":"PRODUCTION"}</div><h1>{fr?"Cultures, élevage & aquaculture":"Crops, livestock & aquaculture"}</h1><p>{fr?"Un aperçu des principales filières agricoles et alimentaires.":"Explore our production sectors, from field crops to livestock and aquaculture."}</p><span>{productionCount} {fr?"filières":"production lines"} · 12 {fr?"familles":"groups"} · {fieldVideos.length + constructionVideos.length} {fr?"vidéos":"videos"}</span></div></section>
 
+  <section className="section hosted-video-section"><div className="container">
+   <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / VIDÉOS INTÉGRÉES</div><h2>{fr?"Vidéos hébergées directement":"Videos hosted directly on our site"}</h2><p>{fr?"Lancez la lecture directement sur cette page, sans lecteur vidéo externe.":"Play the videos directly on this page, without an external video player."}</p></div><span className="section-index">{hostedVideos.length} {fr?"VIDÉOS":"VIDEOS"}</span></div>
+   <div className="production-video-grid production-video-embed-grid">
+    {hostedVideos.map(video=><article className="production-video-card" key={video.id}>
+     <div className="production-video-embed"><video controls playsInline preload="metadata" src={video.src} aria-label={video.title}/></div>
+     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p></div>
+    </article>)}
+   </div>
+  </div></section>
   <section className="section production-video-section"><div className="container">
    <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / FILMS DE TERRAIN</div><h2>{fr?"Voir les filières en action":"See the work in action"}</h2><p>{fr?"Une sélection de films sur les cultures, les élevages, l’aquaculture et les chaînes de valeur africaines.":"A curated selection covering crops, livestock, aquaculture and African value chains."}</p></div><span className="section-index">{fieldVideos.length} {fr?"FILMS AGRICOLES":"AGRICULTURE FILMS"}</span></div>
    <div className="production-video-grid production-video-embed-grid">
