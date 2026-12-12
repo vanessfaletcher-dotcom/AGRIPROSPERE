@@ -77,7 +77,6 @@ export function FeaturedVideoUploader() {
     setBusy(true);
     setMessage("Uploading and publishing the three featured videos…");
     const supabase = createSupabaseBrowserClient();
-    const uploadedPaths: string[] = [];
 
     try {
       for (let index = 0; index < featuredCopy.length; index += 1) {
@@ -91,7 +90,6 @@ export function FeaturedVideoUploader() {
           upsert: false,
         });
         if (error) throw error;
-        uploadedPaths.push(path);
 
         const metadata = new FormData();
         metadata.set("storage_path", path);
@@ -106,7 +104,6 @@ export function FeaturedVideoUploader() {
       setMessage("All three featured videos are live on the homepage and Company Projects page.");
       form.reset();
     } catch (error) {
-      await supabase.storage.from("site-media").remove(uploadedPaths);
       setMessage(error instanceof Error ? error.message : "The video upload did not complete. Please try again.");
     } finally {
       setBusy(false);
