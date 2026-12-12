@@ -97,7 +97,7 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
     const tr = translation as Translation;
     const storedVideoPath = data.project_video_path?.trim() || null;
     const storedVideoUrl = storedVideoPath
-      ? /^https?:\\/\\//i.test(storedVideoPath)
+      ? storedVideoPath.startsWith("http://") || storedVideoPath.startsWith("https://")
         ? storedVideoPath
         : supabase.storage.from("site-media").getPublicUrl(storedVideoPath).data.publicUrl
       : null;
