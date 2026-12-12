@@ -2,23 +2,47 @@ import type { Locale } from "@/lib/i18n";
 
 const films = [
   {
-    id: "bY864fi0Ano",
-    category: { fr: "MANIOC & AGROFORESTERIE", en: "CASSAVA & AGROFORESTRY", ar: "الكسافا والحراجة الزراعية" },
-    title: { fr: "Les productrices de manioc", en: "Women cassava growers", ar: "مزارعات الكسافا" },
+    id: "cassava-processing-stock",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1796984860/agriprospere/company-projects/videos/cassava-processing-stock.mp4",
+    category: { fr: "TRANSFORMATION DU MANIOC", en: "CASSAVA PROCESSING", ar: "معالجة الكسافا" },
+    title: { fr: "Transformation du manioc", en: "Cassava processing", ar: "معالجة الكسافا" },
     description: {
-      fr: "Un reportage sur les productrices de manioc qui renforcent la résilience agricole grâce à l’agroforesterie et à la valorisation des récoltes.",
-      en: "A field story about women cassava growers strengthening farm resilience through agroforestry and value-added products.",
-      ar: "تقرير ميداني عن مزارعات الكسافا اللواتي يعززن مرونة الزراعة من خلال الحراجة الزراعية والمنتجات ذات القيمة المضافة."
+      fr: "Une séquence vidéo consacrée aux opérations de transformation et à la valorisation du manioc.",
+      en: "Video footage focused on cassava processing operations and value addition.",
+      ar: "لقطات فيديو تركز على عمليات معالجة الكسافا وإضافة القيمة."
     }
   },
   {
-    id: "CIWXTwtES5I",
-    category: { fr: "CAFÉ & CHAÎNES DE VALEUR", en: "COFFEE & VALUE CHAINS", ar: "القهوة وسلاسل القيمة" },
-    title: { fr: "Derrière chaque tasse de café", en: "Behind every cup of coffee", ar: "وراء كل فنجان قهوة" },
+    id: "tropical-crop-harvest-stock",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest-stock.mp4",
+    category: { fr: "PRODUCTION VÉGÉTALE", en: "CROP PRODUCTION", ar: "الإنتاج النباتي" },
+    title: { fr: "Récolte de cultures tropicales", en: "Tropical crop harvest", ar: "حصاد المحاصيل الاستوائية" },
     description: {
-      fr: "Un film sur les personnes et les systèmes agricoles derrière le café, de la culture à la récolte et aux marchés.",
-      en: "A film about the people and farming systems behind coffee, from cultivation and harvesting to the wider value chain.",
-      ar: "فيلم عن الأشخاص والأنظمة الزراعية وراء القهوة، من الزراعة والحصاد إلى سلسلة القيمة."
+      fr: "Des images de récolte illustrant les activités de production végétale en milieu tropical.",
+      en: "Harvest footage illustrating crop production activities in tropical farming systems.",
+      ar: "لقطات حصاد توضح أنشطة إنتاج المحاصيل في النظم الزراعية الاستوائية."
+    }
+  },
+  {
+    id: "cargo-terminal-stock",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1796984885/agriprospere/company-projects/videos/cargo-terminal-stock.mp4",
+    category: { fr: "LOGISTIQUE PORTUAIRE", en: "PORT LOGISTICS", ar: "الخدمات اللوجستية للموانئ" },
+    title: { fr: "Opérations de terminal de marchandises", en: "Cargo terminal operations", ar: "عمليات محطة الشحن" },
+    description: {
+      fr: "Une séquence sur les opérations de manutention et la circulation des marchandises dans un terminal.",
+      en: "Footage of cargo handling and freight movement within a terminal environment.",
+      ar: "لقطات لمناولة البضائع وحركة الشحن داخل المحطة."
+    }
+  },
+  {
+    id: "residential-development-stock",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1796984875/agriprospere/company-projects/videos/residential-development-stock.mp4",
+    category: { fr: "DÉVELOPPEMENT IMMOBILIER", en: "REAL ESTATE DEVELOPMENT", ar: "التطوير العقاري" },
+    title: { fr: "Développement résidentiel", en: "Residential development", ar: "التطوير السكني" },
+    description: {
+      fr: "Une séquence vidéo présentant un environnement de développement résidentiel et d’aménagement immobilier.",
+      en: "Video footage presenting a residential development and property planning environment.",
+      ar: "لقطات فيديو تعرض بيئة تطوير سكني وتخطيط عقاري."
     }
   }
 ];
@@ -34,7 +58,7 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
           <div>
             <div className="kicker">AGRIPROSPÈRE / {copy("FILMS & PROJETS", "FILMS & PROJECTS", "أفلام ومشاريع")}</div>
             <h2>{copy("Les projets prennent vie en images.", "See projects come to life.", "شاهد المشاريع تنبض بالحياة.")}</h2>
-            <p className="section-intro-copy">{copy("Découvrez une sélection de vidéos sur l’agriculture, la transformation et les infrastructures.", "Watch selected films covering agriculture, processing and infrastructure.", "شاهد مجموعة مختارة من الأفلام حول الزراعة والتصنيع والبنية التحتية.")}</p>
+            <p className="section-intro-copy">{copy("Regardez nos vidéos sur la transformation agricole, les cultures, la logistique et le développement immobilier.", "Watch our videos on agricultural processing, crop production, logistics and real estate development.", "شاهد مقاطع الفيديو حول التصنيع الزراعي وإنتاج المحاصيل والخدمات اللوجستية والتطوير العقاري.")}</p>
           </div>
           <a className="text-link" href={`/${locale}/productions`}>{copy("Toutes les vidéos", "Explore all videos", "استكشف جميع الفيديوهات")} ↗</a>
         </div>
@@ -42,14 +66,7 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
           {films.map((film, index) => (
             <article className="homepage-video-card" key={film.id}>
               <div className="homepage-video-frame">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${film.id}`}
-                  title={film.title[locale]}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
+                <video controls playsInline preload="metadata" src={film.src} aria-label={film.title[locale]} />
               </div>
               <div className="homepage-video-copy">
                 <span className="kicker">0{index + 1} / {film.category[locale]}</span>
