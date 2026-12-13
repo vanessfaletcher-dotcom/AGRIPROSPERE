@@ -2,7 +2,7 @@ name: Website quality checks
 
 on:
   push:
-    branches: ["main", "audit/**", "content/**"]
+    branches: ["main", "audit/**", "content/**", "fix/**"]
   pull_request:
     branches: ["main"]
 
