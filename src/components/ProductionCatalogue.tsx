@@ -113,7 +113,8 @@ const videoCategories: Record<string, [string, string]> = {
   resilience: ["AGRICULTURE DURABLE ET RÉSILIENCE", "الزراعة المستدامة والقدرة على الصمود"],
   crops: ["PRODUCTION AGRICOLE", "الإنتاج الزراعي"],
 };
-function localizedVideo(video: { id: string; title: string; category: string; description: string }, locale: Locale) {
+type CatalogVideo = { id: string; title: string; category: string; description: string; source?: string };
+function localizedVideo(video: CatalogVideo, locale: Locale): CatalogVideo {
   if (locale === "en") return video;
   const kind = videoKind(video);
   return {
