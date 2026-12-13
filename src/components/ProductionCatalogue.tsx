@@ -48,10 +48,10 @@ const constructionVideos = [
 ];
 
 const hostedVideos = [
- {id:"cassava-processing",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984860/agriprospere/company-projects/videos/cassava-processing.mp4",title:"Cassava processing",category:"Agro-processing",description:"Video footage focused on cassava processing operations and value addition."},
- {id:"tropical-crop-harvest",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest.mp4",title:"Tropical crop harvest",category:"Crop production",description:"A harvest film documenting tropical crop production activities."},
- {id:"cargo-terminal",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984885/agriprospere/company-projects/videos/cargo-terminal.mp4",title:"Cargo terminal operations",category:"Shipping & logistics",description:"Footage of cargo handling and freight movement within a terminal environment."},
- {id:"residential-development",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984875/agriprospere/company-projects/videos/residential-development.mp4",title:"Residential development",category:"Real estate",description:"Video footage presenting a residential development and property planning environment."},
+ {id:"cassava-processing",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984860/agriprospere/company-projects/videos/cassava-processing.mp4",title:"Cassava processing",category:"Agro-processing",description:"Video footage focused on cassava processing operations and value addition."},
+ {id:"tropical-crop-harvest",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest.mp4",title:"Tropical crop harvest",category:"Crop production",description:"A harvest film documenting tropical crop production activities."},
+ {id:"cargo-terminal",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984885/agriprospere/company-projects/videos/cargo-terminal.mp4",title:"Cargo terminal operations",category:"Shipping & logistics",description:"Footage of cargo handling and freight movement within a terminal environment."},
+ {id:"residential-development",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984875/agriprospere/company-projects/videos/residential-development.mp4",title:"Residential development",category:"Real estate",description:"Video footage presenting a residential development and property planning environment."},
 ];
 
 export function ProductionCatalogue({locale}:{locale:Locale}) {
@@ -60,10 +60,10 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
   <section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / {fr?"FILIÈRES":"PRODUCTION"}</div><h1>{fr?"Cultures, élevage & aquaculture":"Crops, livestock & aquaculture"}</h1><p>{fr?"Un aperçu des principales filières agricoles et alimentaires.":"Explore our production sectors, from field crops to livestock and aquaculture."}</p><span>{productionCount} {fr?"filières":"production lines"} · 12 {fr?"familles":"groups"} · {fieldVideos.length + constructionVideos.length} {fr?"vidéos":"videos"}</span></div></section>
 
   <section className="section hosted-video-section"><div className="container">
-   <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / VIDÉOS INTÉGRÉES</div><h2>{fr?"Vidéos hébergées directement":"Videos hosted directly on our site"}</h2><p>{fr?"Lancez la lecture directement sur cette page, sans lecteur vidéo externe.":"Play the videos directly on this page, without an external video player."}</p></div><span className="section-index">{hostedVideos.length} {fr?"VIDÉOS":"VIDEOS"}</span></div>
+   <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / VIDÉOS</div></div><span className="section-index">{hostedVideos.length} {fr?"VIDÉOS":"VIDEOS"}</span></div>
    <div className="production-video-grid production-video-embed-grid">
     {hostedVideos.map(video=><article className="production-video-card" key={video.id}>
-     <div className="production-video-embed"><video controls playsInline preload="metadata" src={video.src} aria-label={video.title}/></div>
+     <div className="production-video-embed"><video controls playsInline preload="auto" crossOrigin="anonymous" aria-label={video.title}><source src={video.src} type="video/mp4"/>Your browser does not support HTML5 video.</video></div>
      <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p></div>
     </article>)}
    </div>
@@ -73,7 +73,7 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
    <div className="production-video-grid production-video-embed-grid">
     {fieldVideos.map(video=><article className="production-video-card" key={video.id}>
      <div className="production-video-embed"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>
-     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p><a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">Open original video ↗</a></div>
+     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p></div>
     </article>)}
    </div>
    <div className="production-source-note"><strong>{fr?"Construction et infrastructures":"Construction and infrastructure"}:</strong> {fr?"La galerie officielle du Parc Agro de Bukanga-Lonzo documente les travaux de silos, de moulins, de serres et les équipes sur site.":"The official Parc Agro Bukanga-Lonzo gallery documents silo, mill and greenhouse construction, including workers on site."} <a href="https://www.parcagro.com/index.php/gallery?id=376" target="_blank" rel="noreferrer">{fr?"Voir la galerie source":"Open source gallery"} ↗</a></div>
@@ -83,7 +83,7 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
    <div className="production-video-grid production-video-embed-grid">
     {constructionVideos.map(video=><article className="production-video-card" key={video.id}>
      <div className="production-video-embed"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>
-     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p><small>{fr?"Source vidéo":"Video source"}: {video.source}</small><p><a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">{fr?"Voir la vidéo originale":"Watch original video"} ↗</a></p></div>
+     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p><small>{fr?"Source vidéo":"Video source"}: {video.source}</small></div>
     </article>)}
    </div>
    <div className="production-source-note">{fr?"Autres ressources documentées : les travaux de routes, ponts et drainage soutenus par UNOPS et la Banque mondiale en République démocratique du Congo.":"Additional documented coverage: road, bridge and drainage works supported by UNOPS and the World Bank in the Democratic Republic of the Congo."} <a href="https://www.unops.org/news-and-stories/videos/how-new-road-infrastructure-is-supporting-communities-in-democratic-republic-of-congo" target="_blank" rel="noreferrer">{fr?"Voir le reportage UNOPS":"View UNOPS report"} ↗</a></div>
