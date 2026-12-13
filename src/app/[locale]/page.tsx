@@ -28,8 +28,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const copy = (fr: string, en: string, ar: string) => isFr ? fr : isAr ? ar : en;
   const supabase = await createSupabaseServerClient();
   const { data: homepageSetting } = await supabase.from("site_settings").select("value").eq("key", "homepage.content").eq("is_public", true).maybeSingle();
-  const homepageContent = (homepageSetting?.value ?? {}) as Partial<Record<Locale, any>>;
-  const editable = homepageContent[locale] ?? {};
+  type EditableHomepageContent = { categories?: Record<string, { title?: string; image?: string; copy?: string }>; [key: string]: unknown };
+  const homepageContent = (homepageSetting?.value ?? {}) as Partial<Record<Locale, EditableHomepageContent>>;
+  const editable: EditableHomepageContent = homepageContent[locale] ?? {};
   const homeText = (key: string, fallback: string) => typeof editable[key] === "string" ? String(editable[key]).trim() || fallback : fallback;
 
   return (
