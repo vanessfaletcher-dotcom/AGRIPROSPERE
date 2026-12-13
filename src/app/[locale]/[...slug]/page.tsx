@@ -170,7 +170,7 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
               {isContactPage ? <div className="contact-direct-details">
                 <h2>{locale === "fr" ? "Contact direct" : locale === "ar" ? "تواصل مباشر" : "Direct contact"}</h2>
                 <a href="tel:+15867010681">+1 (586) 701-0681</a>
-                <a href="https://wa.me/15867010681" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+                <a href="https://wa.me/15867010681" target="_blank" rel="noreferrer">{locale === "fr" ? "Écrivez-nous sur WhatsApp" : locale === "ar" ? "راسلنا عبر واتساب" : "Message us on WhatsApp"} ↗</a>
                 <a href="mailto:agriprosperecongoo023@gmail.com">agriprosperecongoo023@gmail.com</a>
               </div> : null}
               {showForm ? <InquiryForm locale={locale} category={formCategory} /> : (
