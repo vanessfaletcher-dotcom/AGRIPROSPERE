@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n";
 const films = [
   {
     id: "cassava-processing",
-    src: "https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984860/agriprospere/company-projects/videos/cassava-processing.mp4",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984860/agriprospere/company-projects/videos/cassava-processing.mp4",
     category: { fr: "TRANSFORMATION DU MANIOC", en: "CASSAVA PROCESSING", ar: "معالجة الكسافا" },
     title: { fr: "Transformation du manioc", en: "Cassava processing", ar: "معالجة الكسافا" },
     description: {
@@ -14,7 +14,7 @@ const films = [
   },
   {
     id: "tropical-crop-harvest",
-    src: "https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest.mp4",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest.mp4",
     category: { fr: "PRODUCTION VÉGÉTALE", en: "CROP PRODUCTION", ar: "الإنتاج النباتي" },
     title: { fr: "Récolte de cultures tropicales", en: "Tropical crop harvest", ar: "حصاد المحاصيل الاستوائية" },
     description: {
@@ -25,7 +25,7 @@ const films = [
   },
   {
     id: "cargo-terminal",
-    src: "https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984885/agriprospere/company-projects/videos/cargo-terminal.mp4",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984885/agriprospere/company-projects/videos/cargo-terminal.mp4",
     category: { fr: "LOGISTIQUE PORTUAIRE", en: "PORT LOGISTICS", ar: "الخدمات اللوجستية للموانئ" },
     title: { fr: "Opérations de terminal de marchandises", en: "Cargo terminal operations", ar: "عمليات محطة الشحن" },
     description: {
@@ -36,7 +36,7 @@ const films = [
   },
   {
     id: "residential-development",
-    src: "https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984875/agriprospere/company-projects/videos/residential-development.mp4",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984875/agriprospere/company-projects/videos/residential-development.mp4",
     category: { fr: "DÉVELOPPEMENT IMMOBILIER", en: "REAL ESTATE DEVELOPMENT", ar: "التطوير العقاري" },
     title: { fr: "Développement résidentiel", en: "Residential development", ar: "التطوير السكني" },
     description: {
@@ -66,7 +66,7 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
           {films.map((film, index) => (
             <article className="homepage-video-card" key={film.id}>
               <div className="homepage-video-frame">
-                <video controls playsInline preload="metadata" src={film.src} aria-label={film.title[locale]} />
+                <video controls playsInline preload="auto" crossOrigin="anonymous" aria-label={film.title[locale]}><source src={film.src} type="video/mp4"/>Your browser does not support HTML5 video.</video>
               </div>
               <div className="homepage-video-copy">
                 <span className="kicker">0{index + 1} / {film.category[locale]}</span>
