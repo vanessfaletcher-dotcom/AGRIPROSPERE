@@ -63,7 +63,7 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
    <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / VIDÉOS</div></div><span className="section-index">{hostedVideos.length} {fr?"VIDÉOS":"VIDEOS"}</span></div>
    <div className="production-video-grid production-video-embed-grid">
     {hostedVideos.map(video=><article className="production-video-card" key={video.id}>
-     <div className="production-video-embed"><video controls playsInline preload="auto" crossOrigin="anonymous" aria-label={video.title}><source src={video.src} type="video/mp4"/>Your browser does not support HTML5 video.</video></div>
+     <div className="production-video-embed"><video controls playsInline preload="metadata" aria-label={video.title}><source src={video.src} type="video/mp4"/>Your browser does not support HTML5 video.</video></div>
      <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p></div>
     </article>)}
    </div>
