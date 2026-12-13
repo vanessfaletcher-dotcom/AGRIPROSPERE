@@ -29,6 +29,44 @@ export function ClientReviewsCarousel({ reviews, locale }: { reviews: Review[]; 
   const cards = useMemo(() => [...reviews, ...reviews], [reviews]);
   const reviewText = (review: Review) =>
     (fr ? review.review_text_fr : ar ? review.review_text_ar : review.review_text)?.trim() || review.review_text;
+  const localizedRole = (role: string | null) => {
+    if (!role) return null;
+    if (fr) return ({
+      "Agribusiness Consultant": "Consultant en agro-industrie",
+      "Programme Officer": "Chargé de programme",
+      "Commercial Manager": "Responsable commercial",
+      "Production Supervisor": "Superviseur de production",
+      "Operations Director": "Directeur des opérations",
+      "Procurement Manager": "Responsable des achats",
+      "Business Owner": "Chef d’entreprise",
+      "Supply Chain Manager": "Responsable de la chaîne d’approvisionnement",
+    } as Record<string, string>)[role] || role;
+    if (ar) return ({
+      "Agribusiness Consultant": "استشاري الأعمال الزراعية",
+      "Programme Officer": "مسؤول البرامج",
+      "Commercial Manager": "مدير تجاري",
+      "Production Supervisor": "مشرف الإنتاج",
+      "Operations Director": "مدير العمليات",
+      "Procurement Manager": "مدير المشتريات",
+      "Business Owner": "صاحب عمل",
+      "Supply Chain Manager": "مدير سلسلة الإمداد",
+    } as Record<string, string>)[role] || role;
+    return role;
+  };
+  const localizedLocation = (location: string | null) => {
+    if (!location) return null;
+    const replacements: Record<string, [string, string]> = {
+      "Ghana": ["Ghana", "غانا"],
+      "Benin": ["Bénin", "بنين"],
+      "Kenya": ["Kenya", "كينيا"],
+      "Kumasi": ["Kumasi", "كوماسي"],
+      "Accra": ["Accra", "أكرا"],
+      "Cotonou": ["Cotonou", "كوتونو"],
+      "Nairobi": ["Nairobi", "نيروبي"],
+    };
+    return Object.entries(replacements).reduce((value, [key, labels]) =>
+      value.replaceAll(key, ar ? labels[1] : labels[0]), location);
+  };
   const emptyCopy = fr
     ? "Les témoignages publiés apparaîtront ici."
     : ar
@@ -75,10 +113,10 @@ export function ClientReviewsCarousel({ reviews, locale }: { reviews: Review[]; 
               </div>
               <p lang={fr ? "fr" : ar ? "ar" : "en"} dir={ar ? "rtl" : "auto"}>“{reviewText(review)}”</p>
               <div className="review-person">
-                <span className="review-avatar">{review.reviewer_name.trim().slice(0, 1).toUpperCase()}</span>
+                <span className="review-avatar" aria-hidden="true">{review.reviewer_name.trim().slice(0, 1).toUpperCase()}</span>
                 <div>
                   <strong>{review.reviewer_name}</strong>
-                  <small>{[review.reviewer_role, review.reviewer_organization, review.reviewer_location].filter(Boolean).join(" · ")}</small>
+                  <small>{[localizedRole(review.reviewer_role), review.reviewer_organization, localizedLocation(review.reviewer_location)].filter(Boolean).join(" · ")}</small>
                 </div>
               </div>
               {review.source_url ? (
