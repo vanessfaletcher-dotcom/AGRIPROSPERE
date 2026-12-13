@@ -20,6 +20,15 @@ const divisionLabels: Record<Locale, Record<string, string>> = {
   },
 };
 
+
+function articleCategoryLabel(category: string | null, locale: Locale) {
+  if (!category || locale === "en") return category || "AGRIPROSPÈRE";
+  const key = category.toLowerCase().replaceAll("&", "and").replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "");
+  const aliases: Record<string, string> = { shipping_logistics: "shipping", shipping_and_logistics: "shipping", agro_processing: "agro_processing", crop_production: "crop_production", real_estate: "real_estate" };
+  const normalized = aliases[key] || key;
+  return divisionLabels[locale][normalized] || category;
+}
+
 export async function PublishedPortfolio({ locale, kind, division, limit, page = 1, basePath }: { locale: Locale; kind: "projects" | "news"; division?: string; limit?: number; page?: number; basePath?: string }) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     return <div className="published-empty">{locale === "fr" ? "Connectez l’environnement public Supabase pour afficher les contenus approuvés." : locale === "ar" ? "اربط بيئة Supabase العامة لعرض المحتوى المعتمد." : "Connect the public Supabase environment to display approved content."}</div>;
@@ -77,6 +86,6 @@ export async function PublishedPortfolio({ locale, kind, division, limit, page =
   const { data, error } = await supabase.from("articles").select("id,slug,category,featured_image_path,published_at,article_translations!inner(title,excerpt,body,locale)").eq("status", "published").eq("article_translations.locale", locale).order("published_at", { ascending: false });
   if (error) throw new Error(error.message);
   return <section className="published-content-section"><div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / {locale === "fr" ? "ACTUALITÉS" : locale === "ar" ? "غرفة الأخبار" : "NEWSROOM"}</div><h2>{locale === "fr" ? "Actualités publiées" : locale === "en" ? "Latest updates" : "آخر الأخبار"}</h2></div></div>
-    {data?.length ? <div className="published-article-grid">{data.map((article) => { const tr = article.article_translations[0]; return <Link className="published-article-card" key={article.id} href={`/${locale}/${locale === "fr" ? "actualites" : locale === "ar" ? "الأخبار" : "news"}/${article.slug}`}>{article.featured_image_path ? <div className="published-article-image" role="img" aria-label={tr.title} style={{ backgroundImage: `url("${article.featured_image_path}")` }} /> : null}<div className="published-article-card-copy"><span className="kicker">{article.category || "AGRIPROSPÈRE"}</span><h3>{tr.title}</h3><p>{tr.excerpt || tr.body || ""}</p><small>{article.published_at ? new Date(article.published_at).toLocaleDateString(locale) : ""}</small></div></Link>; })}</div> : <div className="published-empty">{locale === "fr" ? "Aucune actualité approuvée n’est publiée pour le moment." : locale === "en" ? "There are no approved news articles published yet." : "لا توجد أخبار معتمدة منشورة حتى الآن."}</div>}
+    {data?.length ? <div className="published-article-grid">{data.map((article) => { const tr = article.article_translations[0]; return <Link className="published-article-card" key={article.id} href={`/${locale}/${locale === "fr" ? "actualites" : locale === "ar" ? "الأخبار" : "news"}/${article.slug}`}>{article.featured_image_path ? <div className="published-article-image" role="img" aria-label={tr.title} style={{ backgroundImage: `url("${article.featured_image_path}")` }} /> : null}<div className="published-article-card-copy"><span className="kicker">{articleCategoryLabel(article.category, locale)}</span><h3>{tr.title}</h3><p>{tr.excerpt || tr.body || ""}</p><small>{article.published_at ? new Date(article.published_at).toLocaleDateString(locale) : ""}</small></div></Link>; })}</div> : <div className="published-empty">{locale === "fr" ? "Aucune actualité approuvée n’est publiée pour le moment." : locale === "en" ? "There are no approved news articles published yet." : "لا توجد أخبار معتمدة منشورة حتى الآن."}</div>}
   </section>;
 }
