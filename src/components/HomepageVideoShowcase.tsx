@@ -66,7 +66,7 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
           {films.map((film, index) => (
             <article className="homepage-video-card" key={film.id}>
               <div className="homepage-video-frame">
-                <video controls playsInline preload="auto" crossOrigin="anonymous" aria-label={film.title[locale]}><source src={film.src} type="video/mp4"/>Your browser does not support HTML5 video.</video>
+                <video controls playsInline preload="metadata" aria-label={film.title[locale]}><source src={film.src} type="video/mp4"/>Your browser does not support HTML5 video.</video>
               </div>
               <div className="homepage-video-copy">
                 <span className="kicker">0{index + 1} / {film.category[locale]}</span>
