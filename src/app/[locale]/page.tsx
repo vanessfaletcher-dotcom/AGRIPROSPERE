@@ -105,6 +105,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
 
 
+      <FeaturedCompanyVideos locale={locale} />
       <ClientReviewsSection locale={locale} />
 
       <section className="section section-dark">
@@ -120,8 +121,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           </div>
         </div>
       </section>
-
-      <FeaturedCompanyVideos locale={locale} />
 
       <section className="cta-band"><div className="kicker">{copy("ET SI NOUS BÂTISSIONS ENSEMBLE ?","WHAT COULD WE BUILD TOGETHER?","ماذا يمكننا أن نبني معاً؟")}</div><h2>{homeText("cta_title", copy("Les grandes transformations commencent par une conversation.","Big transformations begin with a conversation.","التحولات الكبرى تبدأ بحوار."))}</h2><div className="cta-band-actions"><a className="cta" href={`/${locale}/${t.slugs[8]}`}>{copy("Parlons de votre projet","Let’s talk about your project","لنتحدث عن مشروعك")} ↗</a><a className="cta cta-light" href={`/${locale}/${t.slugs[6]}`}>{t.partner} ↗</a></div></section>
     </main>
