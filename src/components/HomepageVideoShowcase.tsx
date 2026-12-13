@@ -68,6 +68,11 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
             </article>
           ))}
         </div>
+        <div className="cta-band-actions" style={{ marginTop: 32 }}>
+          <a className="cta" href={`/${locale}/productions`}>
+            {copy("Voir toutes les vidéos", "See more videos", "مشاهدة المزيد من الفيديوهات")} ↗
+          </a>
+        </div>
       </div>
     </section>
   );
