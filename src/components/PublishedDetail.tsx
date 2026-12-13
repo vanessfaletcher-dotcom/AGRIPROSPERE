@@ -32,6 +32,20 @@ const divisionLabels: Record<Locale, Record<string, string>> = {
   fr: { agribusiness: "AGRO-INDUSTRIE", agriculture: "AGRICULTURE", agro_processing: "TRANSFORMATION AGROALIMENTAIRE", crop_production: "PRODUCTION VÉGÉTALE", fisheries: "PÊCHE ET AQUACULTURE", infrastructure: "INFRASTRUCTURES", investment: "INVESTISSEMENT", partnerships: "PARTENARIATS", real_estate: "IMMOBILIER", shipping: "TRANSPORT ET LOGISTIQUE" },
   ar: { agribusiness: "الأعمال الزراعية", agriculture: "الزراعة", agro_processing: "التصنيع الزراعي والغذائي", crop_production: "الإنتاج النباتي", fisheries: "مصايد الأسماك والاستزراع المائي", infrastructure: "البنية التحتية", investment: "الاستثمار", partnerships: "الشراكات", real_estate: "العقارات", shipping: "الشحن والخدمات اللوجستية" },
 };
+
+function localizedProjectPlace(value: string | null, locale: Locale) {
+  if (!value || locale === "en") return value;
+  const terms: Array<[string, string, string]> = [
+    ["Republic of the Congo", "République du Congo", "جمهورية الكونغو"],
+    ["Democratic Republic of the Congo", "République démocratique du Congo", "جمهورية الكونغو الديمقراطية"],
+    ["Central Africa", "Afrique centrale", "وسط أفريقيا"],
+    ["Congo River", "fleuve Congo", "نهر الكونغو"],
+    ["Mozambique", "Mozambique", "موزمبيق"],
+    ["Africa", "Afrique", "أفريقيا"],
+  ];
+  return terms.reduce((text, [en, fr, ar]) => text.replaceAll(en, locale === "fr" ? fr : ar), value);
+}
+
 function renderStructuredText(raw: string, key: string, forceList = false) {
   const lines = raw.split(String.fromCharCode(10)).map((line) => line.replaceAll(String.fromCharCode(13), "").trim()).filter(Boolean);
   if (forceList && lines.length === 1) {
@@ -106,7 +120,7 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
 
     return <main className="published-detail"><div className="container">
       <Link className="text-link" href={`/${locale}/${collection}`}>← {backLabel}</Link>
-      <header className="published-detail-heading"><span className="kicker">{divisionLabels[locale][data.division] || data.division.toUpperCase()}{" · "}{data.location || data.country || "AFRICA"}</span><h1>{tr.title}</h1>{tr.summary ? <p>{tr.summary}</p> : null}</header>
+      <header className="published-detail-heading"><span className="kicker">{divisionLabels[locale][data.division] || data.division.toUpperCase()}{" · "}{localizedProjectPlace(data.location || data.country || "AFRICA", locale)}</span><h1>{tr.title}</h1>{tr.summary ? <p>{tr.summary}</p> : null}</header>
       {data.featured_image_path ? <div className="published-detail-image" role="img" aria-label={tr.title} style={{ backgroundImage: `url("${data.featured_image_path}")` }} /> : null}
       {videoSource ? <section className="published-detail-video"><h2>{labels.video}</h2><p className="published-detail-video-intro">{locale === "fr" ? "Découvrez les images et les étapes clés associées à ce projet. Lancez la lecture directement ci-dessous." : locale === "ar" ? "شاهد لقطات ومراحل هذا المشروع. ابدأ التشغيل مباشرة أدناه." : "Explore footage and key moments associated with this project. Press play below to watch it here."}</p>{videoEmbedUrl(videoSource) ? <div className="published-detail-video-frame"><iframe src={videoEmbedUrl(videoSource)!} title={`${tr.title} — ${labels.video}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div> : <video controls playsInline preload="metadata" src={videoSource}>{locale === "fr" ? "Votre navigateur ne prend pas en charge la lecture vidéo intégrée." : locale === "ar" ? "متصفحك لا يدعم تشغيل الفيديو المضمن." : "Your browser does not support embedded video."}</video>}</section> : null}
       <article className="published-detail-body">
@@ -116,7 +130,7 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
         {(startDate || completionDate || data.location || data.country) ? <section className="published-project-facts"><h2>{labels.timeline}</h2><dl>
           {startDate ? <div><dt>{labels.start}</dt><dd>{startDate}</dd></div> : null}
           {completionDate ? <div><dt>{labels.finish}</dt><dd>{completionDate}</dd></div> : null}
-          {data.location || data.country ? <div><dt>{labels.location}</dt><dd>{[data.location, data.country].filter(Boolean).join(", ")}</dd></div> : null}
+          {data.location || data.country ? <div><dt>{labels.location}</dt><dd>{[localizedProjectPlace(data.location, locale), localizedProjectPlace(data.country, locale)].filter(Boolean).join(", ")}</dd></div> : null}
         </dl></section> : null}
       </article>
     </div></main>;
