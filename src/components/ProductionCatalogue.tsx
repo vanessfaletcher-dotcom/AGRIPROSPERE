@@ -2,6 +2,250 @@ import Image from "next/image";
 import { productionGroups, productionCount } from "@/data/production-catalog";
 import type { Locale } from "@/lib/i18n";
 
+const groupNames: Record<string, [string, string]> = {
+  "Cereals & pseudocereals": ["Céréales et pseudo-céréales", "الحبوب والحبوب الكاذبة"],
+  "Pulses & legumes": ["Légumineuses", "البقوليات"],
+  "Roots & tubers": ["Racines et tubercules", "الجذور والدرنات"],
+  "Vegetables": ["Légumes", "الخضروات"],
+  "Fruits & melons": ["Fruits et melons", "الفواكه والشمام"],
+  "Tree nuts": ["Fruits à coque", "المكسرات"],
+  "Oilseeds": ["Graines oléagineuses", "البذور الزيتية"],
+  "Sugar, stimulant & beverage crops": ["Cultures sucrières, stimulantes et de boisson", "محاصيل السكر والمنبهات والمشروبات"],
+  "Spices & culinary herbs": ["Épices et herbes culinaires", "التوابل وأعشاب الطهي"],
+  "Fibre & industrial crops": ["Cultures de fibres et cultures industrielles", "محاصيل الألياف والمحاصيل الصناعية"],
+  "Forage & fodder crops": ["Cultures fourragères", "محاصيل العلف"],
+  "Livestock, poultry & aquaculture": ["Élevage, aviculture et aquaculture", "الثروة الحيوانية والدواجن والاستزراع المائي"],
+};
+
+const cropNames: Record<string, [string, string]> = {
+  "Rice":["Riz","الأرز"], "Wheat":["Blé","القمح"], "Maize (corn)":["Maïs","الذرة"], "Barley":["Orge","الشعير"], "Oats":["Avoine","الشوفان"], "Rye":["Seigle","الجاودار"], "Sorghum":["Sorgho","الذرة الرفيعة"], "Millet":["Mil","الدخن"], "Quinoa":["Quinoa","الكينوا"], "Buckwheat":["Sarrasin","الحنطة السوداء"], "Triticale":["Triticale","التريتيكال"],
+  "Kidney beans":["Haricots rouges","الفاصوليا الحمراء"], "Black beans":["Haricots noirs","الفاصوليا السوداء"], "Pinto beans":["Haricots pinto","فاصوليا بينتو"], "Navy beans":["Haricots blancs","الفاصوليا البيضاء"], "Lentils":["Lentilles","العدس"], "Chickpeas (garbanzo beans)":["Pois chiches","الحمص"], "Green peas":["Petits pois","البازلاء الخضراء"], "Pigeon peas":["Pois d’Angole","بازلاء الحمام"], "Cowpeas (black-eyed peas)":["Niébé","اللوبيا"], "Mung beans":["Haricots mungo","فاصوليا المونج"], "Fava beans (broad beans)":["Fèves","الفول"], "Lupins":["Lupins","الترمس"],
+  "Potatoes":["Pommes de terre","البطاطس"], "Sweet potatoes":["Patates douces","البطاطا الحلوة"], "Cassava (yuca)":["Manioc","الكسافا"], "Yams":["Ignames","اليام"], "Taro":["Taro","القلقاس"], "Turnips":["Navets","اللفت"], "Sugar beets":["Betteraves sucrières","بنجر السكر"], "Table beets":["Betteraves potagères","الشمندر"], "Carrots":["Carottes","الجزر"], "Radishes":["Radis","الفجل"], "Parsnips":["Panais","الجزر الأبيض"],
+  "Tomatoes":["Tomates","الطماطم"], "Onions":["Oignons","البصل"], "Garlic":["Ail","الثوم"], "Leeks":["Poireaux","الكراث"], "Cabbage":["Chou","الملفوف"], "Lettuce":["Laitue","الخس"], "Spinach":["Épinards","السبانخ"], "Kale":["Chou frisé","الكالي"], "Broccoli":["Brocoli","البروكلي"], "Cauliflower":["Chou-fleur","القرنبيط"], "Cucumbers":["Concombres","الخيار"], "Bell peppers":["Poivrons","الفلفل الحلو"], "Chili peppers":["Piments","الفلفل الحار"], "Eggplant (aubergine)":["Aubergines","الباذنجان"], "Zucchini (courgette)":["Courgettes","الكوسا"], "Pumpkins & squash":["Courges et potirons","القرع واليقطين"], "Asparagus":["Asperges","الهليون"], "Celery":["Céleri","الكرفس"], "Okra":["Gombo","البامية"], "Artichokes":["Artichauts","الخرشوف"],
+  "Bananas":["Bananes","الموز"], "Plantains":["Bananes plantain","موز الطبخ"], "Apples":["Pommes","التفاح"], "Grapes":["Raisins","العنب"], "Oranges":["Oranges","البرتقال"], "Lemons & limes":["Citrons et citrons verts","الليمون"], "Grapefruit":["Pamplemousses","الجريب فروت"], "Mangoes":["Mangues","المانجو"], "Pineapples":["Ananas","الأناناس"], "Avocados":["Avocats","الأفوكادو"], "Papayas":["Papayes","البابايا"], "Watermelons":["Pastèques","البطيخ"], "Cantaloupes & honeydew":["Melons","الشمام"], "Peaches & nectarines":["Pêches et nectarines","الخوخ والنكتارين"], "Pears":["Poires","الكمثرى"], "Plums":["Prunes","البرقوق"], "Cherries":["Cerises","الكرز"], "Strawberries":["Fraises","الفراولة"], "Blueberries":["Myrtilles","التوت الأزرق"], "Raspberries":["Framboises","توت العليق"], "Dates":["Dattes","التمر"], "Figs":["Figues","التين"], "Pomegranates":["Grenades","الرمان"],
+  "Almonds":["Amandes","اللوز"], "Walnuts":["Noix","الجوز"], "Cashews":["Noix de cajou","الكاجو"], "Pistachios":["Pistaches","الفستق"], "Hazelnuts":["Noisettes","البندق"], "Pecans":["Noix de pécan","جوز البيكان"], "Chestnuts":["Châtaignes","الكستناء"], "Macadamia nuts":["Noix de macadamia","مكسرات المكاديميا"], "Coconuts":["Noix de coco","جوز الهند"],
+  "Soybeans":["Soja","فول الصويا"], "Oil palm":["Palmier à huile","نخيل الزيت"], "Rapeseed (canola)":["Colza","الكانولا"], "Sunflower seeds":["Graines de tournesol","بذور دوار الشمس"], "Peanuts (groundnuts)":["Arachides","الفول السوداني"], "Olives":["Olives","الزيتون"], "Sesame seeds":["Graines de sésame","بذور السمسم"], "Safflower seeds":["Graines de carthame","بذور العصفر"], "Flaxseed (linseed)":["Graines de lin","بذور الكتان"], "Castor beans":["Graines de ricin","بذور الخروع"],
+  "Sugarcane":["Canne à sucre","قصب السكر"], "Coffee":["Café","القهوة"], "Tea":["Thé","الشاي"], "Cacao (cocoa)":["Cacao","الكاكاو"], "Tobacco":["Tabac","التبغ"], "Hops":["Houblon","الجنجل"], "Yerba mate":["Maté","المتة"],
+  "Black pepper":["Poivre noir","الفلفل الأسود"], "Vanilla":["Vanille","الفانيليا"], "Cinnamon":["Cannelle","القرفة"], "Ginger":["Gingembre","الزنجبيل"], "Turmeric":["Curcuma","الكركم"], "Saffron":["Safran","الزعفران"], "Cumin":["Cumin","الكمون"], "Coriander":["Coriandre","الكزبرة"], "Cardamom":["Cardamome","الهيل"], "Cloves":["Clous de girofle","القرنفل"], "Nutmeg":["Noix de muscade","جوزة الطيب"], "Mint":["Menthe","النعناع"], "Basil":["Basilic","الريحان"],
+  "Cotton":["Coton","القطن"], "Jute":["Jute","الجوت"], "Industrial hemp":["Chanvre industriel","القنب الصناعي"], "Flax (for linen)":["Lin textile","الكتان"], "Sisal":["Sisal","السيزال"], "Kenaf":["Kénaf","الكناف"], "Natural rubber (Hevea)":["Caoutchouc naturel (hévéa)","المطاط الطبيعي (الهيفيا)"], "Switchgrass (biofuel)":["Panic érigé (biocarburant)","عشب السويتشغراس (وقود حيوي)"],
+  "Alfalfa (lucerne)":["Luzerne","البرسيم الحجازي"], "Clover":["Trèfle","البرسيم"], "Timothy grass":["Fléole des prés","عشب تيموثي"], "Ryegrass":["Ray-grass","الراي غراس"], "Bermuda grass":["Herbe de Bermudes","عشب برمودا"], "Napier grass":["Herbe Napier","عشب نابيير"],
+  "Cattle (beef and dairy)":["Bovins (viande et lait)","الأبقار (اللحوم والألبان)"], "Pigs (pork)":["Porcs","الخنازير"], "Sheep (lamb, mutton, and wool)":["Ovins (agneau, mouton et laine)","الأغنام (اللحم والصوف)"], "Goats (meat and milk)":["Caprins (viande et lait)","الماعز (اللحوم والحليب)"], "Chickens (broilers and laying hens)":["Poulets de chair et poules pondeuses","دجاج اللحم والبيّاض"], "Turkeys":["Dindes","الديك الرومي"], "Ducks & geese":["Canards et oies","البط والإوز"], "Honeybees (honey and beeswax)":["Abeilles mellifères (miel et cire)","نحل العسل (العسل وشمع النحل)"], "Farmed fish (salmon, tilapia, carp, catfish)":["Poissons d’élevage (saumon, tilapia, carpe, poisson-chat)","الأسماك المستزرعة (السلمون والبلطي والشبوط والسلور)"], "Farmed shellfish (shrimp, oysters, mussels)":["Coquillages et crustacés d’élevage (crevettes, huîtres, moules)","المحار والقشريات المستزرعة (الروبيان والمحار وبلح البحر)"],
+};
+
+const filmTitles: Record<string, [string, string]> = {
+ "UanIO5AbSOI":["AgriHub Congo — projet de transformation industrielle","AgriHub Congo — مشروع التصنيع الصناعي"],
+ "PAXyE6z7Faw":["Expédition de machines agricoles vers le Congo","شحن الآلات الزراعية إلى الكونغو"],
+ "rMogCz5N_-8":["Agriculture à grande échelle et production alimentaire","الزراعة واسعة النطاق وإنتاج الغذاء"],
+ "awI5kSu9DhE":["Récoltes africaines et cultures d’exportation","المحاصيل الأفريقية والمحاصيل المخصصة للتصدير"],
+ "JFaRs8L8QnY":["Agroforesterie kihamba et agriculture résiliente","الحراجة الزراعية في كيها مب والزراعة المرنة"],
+ "jG_-e7y9F34":["Traditions du maïs et préparation du nsima au Malawi","تقاليد الذرة وإعداد النسيما في ملاوي"],
+ "Re_NbJHOrmk":["Productrices ouest-africaines et huile de palme traditionnelle","نساء غرب أفريقيا وإنتاج زيت النخيل التقليدي"],
+ "K8JKPVPBQSg":["Documentaire sur la riziculture","فيلم وثائقي عن زراعة الأرز"],
+ "ZP7pCjHCm1E":["Préparation mécanisée des terres et services de récolte","إعداد الأراضي آلياً وخدمات الحصاد"],
+ "0e5w74fbogU":["Unité de transformation de la farine de manioc","منشأة تصنيع دقيق الكسافا"],
+ "6rlckDZSzFw":["Développement de coopératives de pêche","تطوير التعاونيات السمكية"],
+ "x91aBym8iVw":["Corridors fluviaux et transport par voies navigables","الممرات النهرية والنقل عبر المجاري المائية"],
+ "bY864fi0Ano":["Des productrices de manioc renforcent les chaînes de valeur","مزارعات الكسافا يعززن سلاسل القيمة"],
+ "gMg73Ypwb0g":["L’élevage du poisson-chat comme activité commerciale","تربية سمك السلور كنشاط تجاري"],
+ "td71UDSwGJk":["Les haricots, moteur du changement au Malawi","الفاصوليا تقود التغيير في ملاوي"],
+ "AGr7DiMEFAY":["Les pisciculteurs du Zimbabwe à l’honneur","تسليط الضوء على مزارعي الأسماك في زيمبابوي"],
+ "4AKiaL4UoC8":["Jardins potagers communautaires : de la pépinière à la récolte","حدائق الخضروات المجتمعية من المشتل إلى الحصاد"],
+ "8t6uDyjgXkg":["Compétences agricoles en Afrique de l’Est","المهارات الزراعية في شرق أفريقيا"],
+ "Mxr8VtaIruQ":["Un marché à bétail transformé au Sénégal","تحول سوق الماشية في السنغال"],
+ "hf2b9FLsQcE":["L’herbe Napier, une filière fourragère au Kenya","عشب نابيير، نشاط زراعي واعد في كينيا"],
+ "3fRdq40HwRY":["Réunir les communautés autour d’une tasse de thé","جمع المجتمعات حول كوب من الشاي"],
+ "CIWXTwtES5I":["Derrière chaque tasse de café","وراء كل فنجان قهوة"],
+ "dD0-rimvGL4":["Les producteurs de bananes améliorent la santé des sols","مزارعو الموز يحسنون صحة التربة"],
+ "YOCTE6hUONQ":["Apiculture, production de miel et accès aux marchés en Ouganda","تربية النحل وإنتاج العسل والوصول إلى الأسواق في أوغندا"],
+ "guLYbHUxtAo":["L’agriculture communautaire renforce la production alimentaire","الزراعة المجتمعية تعزز إنتاج الغذاء"],
+ "2X5Y1abXFZ4":["Renforcer la résilience climatique grâce à la petite irrigation","تعزيز القدرة على مواجهة تغير المناخ عبر الري صغير النطاق"],
+ "17H_U-wwLEc":["Pratiques efficaces de riziculture et chaînes de valeur en Afrique subsaharienne","ممارسات فعالة لزراعة الأرز وسلاسل القيمة في أفريقيا جنوب الصحراء"],
+ "GFYoSxeN3Qk":["Renforcer les entreprises agricoles et les chaînes de valeur","تعزيز المؤسسات الزراعية وسلاسل القيمة"],
+ "EWDjkGnD5xo":["Programme de développement des chaînes de valeur agricoles","برنامج تطوير سلاسل القيمة الزراعية"],
+ "W_jJYTa2Yuo":["Recherche variétale participative sur le manioc","أبحاث أصناف الكسافا والاختبارات الميدانية التشاركية"],
+ "OzFSNZfBcFc":["L’agriculture intelligente face au climat en action","الزراعة الذكية مناخياً على أرض الواقع"],
+ "ouuFG1YVO5E":["Des pratiques agricoles résilientes et nutritives","ممارسات زراعية مرنة وغنية بالقيمة الغذائية"],
+ "lBwhVgux9i4":["Développer une riziculture africaine durable","تطوير زراعة أرز أفريقية مستدامة"],
+ "cAnKc4eoHtU":["Des pompes solaires pour alimenter les exploitations agricoles","مضخات المياه الشمسية لدعم المزارع الأفريقية"],
+ "WSwdtGt1CrM":["L’irrigation solaire transforme l’agriculture en Ouganda","الري بالطاقة الشمسية يغير الزراعة في أوغندا"],
+ "07L59PkD74o":["Conseils pour choisir et utiliser des aliments de qualité pour poissons","نصائح لاختيار واستخدام أعلاف الأسماك الجيدة"],
+ "S3d3-wvbVcE":["Construire des étangs en terre pour l’aquaculture","إنشاء أحواض ترابية للاستزراع المائي"],
+ "8VMJVrYm-Vc":["Restaurer la vallée du Tigré","إعادة تأهيل وادي تيغراي"],
+ "W0Ah9thSlaE":["La pisciculture au service de la conservation et des communautés en Zambie","تربية الأسماك لدعم الحفاظ على البيئة والمجتمعات في زامبيا"],
+ "QupXZIMP7sc":["Améliorer les moyens de subsistance et la résilience rurale","تحسين سبل العيش والقدرة على الصمود في المناطق الريفية"],
+ "9v1xlaAJyss":["Développer la pisciculture au Burkina Faso","توسيع الاستزراع السمكي في بوركينا فاسو"],
+ "qSzHKaNLEqI":["L’entrepreneuriat féminin dans l’élevage du poisson-chat","ريادة المرأة في تربية سمك السلور"],
+ "-y4FVL-1jJU":["Construire des voies d’accès : travaux routiers au Kenya","إنشاء طرق الوصول: أعمال الطرق في كينيا"],
+ "obuS12HuUSc":["Les grands projets d’infrastructure en RDC","مشاريع البنية التحتية الكبرى في جمهورية الكونغو الديمقراطية"],
+ "kP9VZv0sBrs":["Les grands travaux du Congo — 2006–2026","مشاريع البناء الكبرى في الكونغو — 2006–2026"],
+ "Y_O1ObZprp8":["Visite du deuxième pont du Niger et de ses voies d’accès","جولة في جسر النيجر الثاني والطرق المتصلة به"],
+ "gH4rztuvYsg":["Construction d’une maison en Afrique : travaux de structure","بناء منزل في أفريقيا: الأعمال الإنشائية"],
+ "yVhXhtpIRfM":["Les infrastructures routières renforcent les communautés en RDC","البنية التحتية للطرق تعزز المجتمعات في جمهورية الكونغو الديمقراطية"],
+ "elYZ_EcGZlU":["Un projet routier porté par les communautés au Kenya","مشروع طرق تقوده المجتمعات في كينيا"],
+ "Oemj8h6DA44":["Développement d’un port en eau profonde et infrastructures maritimes","تطوير ميناء للمياه العميقة والبنية التحتية البحرية"],
+};
+
+function videoKind(video: { title: string; category: string }) {
+  const value = (video.title + " " + video.category).toLowerCase();
+  if (/aquaculture|fish|fisher|catfish|pond|tilapia/.test(value)) return "fish";
+  if (/road|bridge|infrastructure|port|construction|house|highway|dams/.test(value)) return "build";
+  if (/ship|logistic|waterway|river|freight/.test(value)) return "logistics";
+  if (/processing|cassava flour|palm oil|value chain/.test(value)) return "processing";
+  if (/livestock|cattle|poultry|beekeep|honey|fodder|napier/.test(value)) return "livestock";
+  if (/irrigation|climate|agroforest|soil|regreen|resilien/.test(value)) return "resilience";
+  return "crops";
+}
+const videoDescriptions: Record<string, [string, string]> = {
+  fish: ["Ce film présente les pratiques de pisciculture, la gestion des élevages aquatiques et les possibilités de développement des filières halieutiques.", "يعرض هذا الفيلم ممارسات تربية الأسماك وإدارة المزارع المائية وفرص تطوير سلاسل المنتجات السمكية."],
+  build: ["Ce reportage présente des travaux de construction et d’infrastructures, ainsi que leur rôle dans l’amélioration des services et des liaisons territoriales.", "يعرض هذا التقرير أعمال البناء والبنية التحتية ودورها في تحسين الخدمات والربط بين المناطق."],
+  logistics: ["Cette vidéo présente les opérations de transport, de manutention et de logistique qui relient les producteurs aux marchés.", "يعرض هذا الفيديو عمليات النقل والمناولة والخدمات اللوجستية التي تربط المنتجين بالأسواق."],
+  processing: ["Ce film met en lumière la transformation des productions agricoles, la création de valeur et les liens entre production et débouchés commerciaux.", "يسلط هذا الفيلم الضوء على تصنيع المنتجات الزراعية وإضافة القيمة والربط بين الإنتاج والأسواق."],
+  livestock: ["Cette vidéo présente des activités d’élevage, de production animale et de développement de moyens de subsistance dans les communautés rurales.", "يعرض هذا الفيديو أنشطة تربية الماشية والإنتاج الحيواني وتنمية سبل العيش في المجتمعات الريفية."],
+  resilience: ["Ce reportage présente des pratiques agricoles durables qui renforcent la gestion des sols et de l’eau ainsi que la résilience des exploitations.", "يعرض هذا التقرير ممارسات زراعية مستدامة تعزز إدارة التربة والمياه وقدرة المزارع على الصمود."],
+  crops: ["Ce film présente des cultures, des pratiques de production et des initiatives qui contribuent au développement des filières agricoles.", "يعرض هذا الفيلم المحاصيل وممارسات الإنتاج والمبادرات التي تسهم في تطوير سلاسل القيمة الزراعية."],
+};
+const videoCategories: Record<string, [string, string]> = {
+  fish: ["PÊCHE ET AQUACULTURE", "مصايد الأسماك والاستزراع المائي"],
+  build: ["CONSTRUCTION ET INFRASTRUCTURES", "البناء والبنية التحتية"],
+  logistics: ["TRANSPORT ET LOGISTIQUE", "النقل والخدمات اللوجستية"],
+  processing: ["TRANSFORMATION AGROALIMENTAIRE", "التصنيع الزراعي والغذائي"],
+  livestock: ["ÉLEVAGE ET PRODUCTION ANIMALE", "الثروة الحيوانية والإنتاج الحيواني"],
+  resilience: ["AGRICULTURE DURABLE ET RÉSILIENCE", "الزراعة المستدامة والقدرة على الصمود"],
+  crops: ["PRODUCTION AGRICOLE", "الإنتاج الزراعي"],
+};
+function localizedVideo(video: { id: string; title: string; category: string; description: string }, locale: Locale) {
+  if (locale === "en") return video;
+  const kind = videoKind(video);
+  return {
+    ...video,
+    title: filmTitles[video.id]?.[locale === "fr" ? 0 : 1] || video.title,
+    category: videoCategories[kind][locale === "fr" ? 0 : 1],
+    description: videoDescriptions[kind][locale === "fr" ? 0 : 1],
+  };
+}
+
+const groupNames: Record<string, [string, string]> = {
+  "Cereals & pseudocereals": ["Céréales et pseudo-céréales", "الحبوب والحبوب الكاذبة"],
+  "Pulses & legumes": ["Légumineuses", "البقوليات"],
+  "Roots & tubers": ["Racines et tubercules", "الجذور والدرنات"],
+  "Vegetables": ["Légumes", "الخضروات"],
+  "Fruits & melons": ["Fruits et melons", "الفواكه والشمام"],
+  "Tree nuts": ["Fruits à coque", "المكسرات"],
+  "Oilseeds": ["Graines oléagineuses", "البذور الزيتية"],
+  "Sugar, stimulant & beverage crops": ["Cultures sucrières, stimulantes et de boisson", "محاصيل السكر والمنبهات والمشروبات"],
+  "Spices & culinary herbs": ["Épices et herbes culinaires", "التوابل وأعشاب الطهي"],
+  "Fibre & industrial crops": ["Cultures de fibres et cultures industrielles", "محاصيل الألياف والمحاصيل الصناعية"],
+  "Forage & fodder crops": ["Cultures fourragères", "محاصيل العلف"],
+  "Livestock, poultry & aquaculture": ["Élevage, aviculture et aquaculture", "الثروة الحيوانية والدواجن والاستزراع المائي"],
+};
+
+const cropNames: Record<string, [string, string]> = {
+  "Rice":["Riz","الأرز"], "Wheat":["Blé","القمح"], "Maize (corn)":["Maïs","الذرة"], "Barley":["Orge","الشعير"], "Oats":["Avoine","الشوفان"], "Rye":["Seigle","الجاودار"], "Sorghum":["Sorgho","الذرة الرفيعة"], "Millet":["Mil","الدخن"], "Quinoa":["Quinoa","الكينوا"], "Buckwheat":["Sarrasin","الحنطة السوداء"], "Triticale":["Triticale","التريتيكال"],
+  "Kidney beans":["Haricots rouges","الفاصوليا الحمراء"], "Black beans":["Haricots noirs","الفاصوليا السوداء"], "Pinto beans":["Haricots pinto","فاصوليا بينتو"], "Navy beans":["Haricots blancs","الفاصوليا البيضاء"], "Lentils":["Lentilles","العدس"], "Chickpeas (garbanzo beans)":["Pois chiches","الحمص"], "Green peas":["Petits pois","البازلاء الخضراء"], "Pigeon peas":["Pois d’Angole","بازلاء الحمام"], "Cowpeas (black-eyed peas)":["Niébé","اللوبيا"], "Mung beans":["Haricots mungo","فاصوليا المونج"], "Fava beans (broad beans)":["Fèves","الفول"], "Lupins":["Lupins","الترمس"],
+  "Potatoes":["Pommes de terre","البطاطس"], "Sweet potatoes":["Patates douces","البطاطا الحلوة"], "Cassava (yuca)":["Manioc","الكسافا"], "Yams":["Ignames","اليام"], "Taro":["Taro","القلقاس"], "Turnips":["Navets","اللفت"], "Sugar beets":["Betteraves sucrières","بنجر السكر"], "Table beets":["Betteraves potagères","الشمندر"], "Carrots":["Carottes","الجزر"], "Radishes":["Radis","الفجل"], "Parsnips":["Panais","الجزر الأبيض"],
+  "Tomatoes":["Tomates","الطماطم"], "Onions":["Oignons","البصل"], "Garlic":["Ail","الثوم"], "Leeks":["Poireaux","الكراث"], "Cabbage":["Chou","الملفوف"], "Lettuce":["Laitue","الخس"], "Spinach":["Épinards","السبانخ"], "Kale":["Chou frisé","الكالي"], "Broccoli":["Brocoli","البروكلي"], "Cauliflower":["Chou-fleur","القرنبيط"], "Cucumbers":["Concombres","الخيار"], "Bell peppers":["Poivrons","الفلفل الحلو"], "Chili peppers":["Piments","الفلفل الحار"], "Eggplant (aubergine)":["Aubergines","الباذنجان"], "Zucchini (courgette)":["Courgettes","الكوسا"], "Pumpkins & squash":["Courges et potirons","القرع واليقطين"], "Asparagus":["Asperges","الهليون"], "Celery":["Céleri","الكرفس"], "Okra":["Gombo","البامية"], "Artichokes":["Artichauts","الخرشوف"],
+  "Bananas":["Bananes","الموز"], "Plantains":["Bananes plantain","موز الطبخ"], "Apples":["Pommes","التفاح"], "Grapes":["Raisins","العنب"], "Oranges":["Oranges","البرتقال"], "Lemons & limes":["Citrons et citrons verts","الليمون"], "Grapefruit":["Pamplemousses","الجريب فروت"], "Mangoes":["Mangues","المانجو"], "Pineapples":["Ananas","الأناناس"], "Avocados":["Avocats","الأفوكادو"], "Papayas":["Papayes","البابايا"], "Watermelons":["Pastèques","البطيخ"], "Cantaloupes & honeydew":["Melons","الشمام"], "Peaches & nectarines":["Pêches et nectarines","الخوخ والنكتارين"], "Pears":["Poires","الكمثرى"], "Plums":["Prunes","البرقوق"], "Cherries":["Cerises","الكرز"], "Strawberries":["Fraises","الفراولة"], "Blueberries":["Myrtilles","التوت الأزرق"], "Raspberries":["Framboises","توت العليق"], "Dates":["Dattes","التمر"], "Figs":["Figues","التين"], "Pomegranates":["Grenades","الرمان"],
+  "Almonds":["Amandes","اللوز"], "Walnuts":["Noix","الجوز"], "Cashews":["Noix de cajou","الكاجو"], "Pistachios":["Pistaches","الفستق"], "Hazelnuts":["Noisettes","البندق"], "Pecans":["Noix de pécan","جوز البيكان"], "Chestnuts":["Châtaignes","الكستناء"], "Macadamia nuts":["Noix de macadamia","مكسرات المكاديميا"], "Coconuts":["Noix de coco","جوز الهند"],
+  "Soybeans":["Soja","فول الصويا"], "Oil palm":["Palmier à huile","نخيل الزيت"], "Rapeseed (canola)":["Colza","الكانولا"], "Sunflower seeds":["Graines de tournesol","بذور دوار الشمس"], "Peanuts (groundnuts)":["Arachides","الفول السوداني"], "Olives":["Olives","الزيتون"], "Sesame seeds":["Graines de sésame","بذور السمسم"], "Safflower seeds":["Graines de carthame","بذور العصفر"], "Flaxseed (linseed)":["Graines de lin","بذور الكتان"], "Castor beans":["Graines de ricin","بذور الخروع"],
+  "Sugarcane":["Canne à sucre","قصب السكر"], "Coffee":["Café","القهوة"], "Tea":["Thé","الشاي"], "Cacao (cocoa)":["Cacao","الكاكاو"], "Tobacco":["Tabac","التبغ"], "Hops":["Houblon","الجنجل"], "Yerba mate":["Maté","المتة"],
+  "Black pepper":["Poivre noir","الفلفل الأسود"], "Vanilla":["Vanille","الفانيليا"], "Cinnamon":["Cannelle","القرفة"], "Ginger":["Gingembre","الزنجبيل"], "Turmeric":["Curcuma","الكركم"], "Saffron":["Safran","الزعفران"], "Cumin":["Cumin","الكمون"], "Coriander":["Coriandre","الكزبرة"], "Cardamom":["Cardamome","الهيل"], "Cloves":["Clous de girofle","القرنفل"], "Nutmeg":["Noix de muscade","جوزة الطيب"], "Mint":["Menthe","النعناع"], "Basil":["Basilic","الريحان"],
+  "Cotton":["Coton","القطن"], "Jute":["Jute","الجوت"], "Industrial hemp":["Chanvre industriel","القنب الصناعي"], "Flax (for linen)":["Lin textile","الكتان"], "Sisal":["Sisal","السيزال"], "Kenaf":["Kénaf","الكناف"], "Natural rubber (Hevea)":["Caoutchouc naturel (hévéa)","المطاط الطبيعي (الهيفيا)"], "Switchgrass (biofuel)":["Panic érigé (biocarburant)","عشب السويتشغراس (وقود حيوي)"],
+  "Alfalfa (lucerne)":["Luzerne","البرسيم الحجازي"], "Clover":["Trèfle","البرسيم"], "Timothy grass":["Fléole des prés","عشب تيموثي"], "Ryegrass":["Ray-grass","الراي غراس"], "Bermuda grass":["Herbe de Bermudes","عشب برمودا"], "Napier grass":["Herbe Napier","عشب نابيير"],
+  "Cattle (beef and dairy)":["Bovins (viande et lait)","الأبقار (اللحوم والألبان)"], "Pigs (pork)":["Porcs","الخنازير"], "Sheep (lamb, mutton, and wool)":["Ovins (agneau, mouton et laine)","الأغنام (اللحم والصوف)"], "Goats (meat and milk)":["Caprins (viande et lait)","الماعز (اللحوم والحليب)"], "Chickens (broilers and laying hens)":["Poulets de chair et poules pondeuses","دجاج اللحم والبيّاض"], "Turkeys":["Dindes","الديك الرومي"], "Ducks & geese":["Canards et oies","البط والإوز"], "Honeybees (honey and beeswax)":["Abeilles mellifères (miel et cire)","نحل العسل (العسل وشمع النحل)"], "Farmed fish (salmon, tilapia, carp, catfish)":["Poissons d’élevage (saumon, tilapia, carpe, poisson-chat)","الأسماك المستزرعة (السلمون والبلطي والشبوط والسلور)"], "Farmed shellfish (shrimp, oysters, mussels)":["Coquillages et crustacés d’élevage (crevettes, huîtres, moules)","المحار والقشريات المستزرعة (الروبيان والمحار وبلح البحر)"],
+};
+
+const filmTitles: Record<string, [string, string]> = {
+ "UanIO5AbSOI":["AgriHub Congo — projet de transformation industrielle","AgriHub Congo — مشروع التصنيع الصناعي"],
+ "PAXyE6z7Faw":["Expédition de machines agricoles vers le Congo","شحن الآلات الزراعية إلى الكونغو"],
+ "rMogCz5N_-8":["Agriculture à grande échelle et production alimentaire","الزراعة واسعة النطاق وإنتاج الغذاء"],
+ "awI5kSu9DhE":["Récoltes africaines et cultures d’exportation","المحاصيل الأفريقية والمحاصيل المخصصة للتصدير"],
+ "JFaRs8L8QnY":["Agroforesterie kihamba et agriculture résiliente","الحراجة الزراعية في كيها مب والزراعة المرنة"],
+ "jG_-e7y9F34":["Traditions du maïs et préparation du nsima au Malawi","تقاليد الذرة وإعداد النسيما في ملاوي"],
+ "Re_NbJHOrmk":["Productrices ouest-africaines et huile de palme traditionnelle","نساء غرب أفريقيا وإنتاج زيت النخيل التقليدي"],
+ "K8JKPVPBQSg":["Documentaire sur la riziculture","فيلم وثائقي عن زراعة الأرز"],
+ "ZP7pCjHCm1E":["Préparation mécanisée des terres et services de récolte","إعداد الأراضي آلياً وخدمات الحصاد"],
+ "0e5w74fbogU":["Unité de transformation de la farine de manioc","منشأة تصنيع دقيق الكسافا"],
+ "6rlckDZSzFw":["Développement de coopératives de pêche","تطوير التعاونيات السمكية"],
+ "x91aBym8iVw":["Corridors fluviaux et transport par voies navigables","الممرات النهرية والنقل عبر المجاري المائية"],
+ "bY864fi0Ano":["Des productrices de manioc renforcent les chaînes de valeur","مزارعات الكسافا يعززن سلاسل القيمة"],
+ "gMg73Ypwb0g":["L’élevage du poisson-chat comme activité commerciale","تربية سمك السلور كنشاط تجاري"],
+ "td71UDSwGJk":["Les haricots, moteur du changement au Malawi","الفاصوليا تقود التغيير في ملاوي"],
+ "AGr7DiMEFAY":["Les pisciculteurs du Zimbabwe à l’honneur","تسليط الضوء على مزارعي الأسماك في زيمبابوي"],
+ "4AKiaL4UoC8":["Jardins potagers communautaires : de la pépinière à la récolte","حدائق الخضروات المجتمعية من المشتل إلى الحصاد"],
+ "8t6uDyjgXkg":["Compétences agricoles en Afrique de l’Est","المهارات الزراعية في شرق أفريقيا"],
+ "Mxr8VtaIruQ":["Un marché à bétail transformé au Sénégal","تحول سوق الماشية في السنغال"],
+ "hf2b9FLsQcE":["L’herbe Napier, une filière fourragère au Kenya","عشب نابيير، نشاط زراعي واعد في كينيا"],
+ "3fRdq40HwRY":["Réunir les communautés autour d’une tasse de thé","جمع المجتمعات حول كوب من الشاي"],
+ "CIWXTwtES5I":["Derrière chaque tasse de café","وراء كل فنجان قهوة"],
+ "dD0-rimvGL4":["Les producteurs de bananes améliorent la santé des sols","مزارعو الموز يحسنون صحة التربة"],
+ "YOCTE6hUONQ":["Apiculture, production de miel et accès aux marchés en Ouganda","تربية النحل وإنتاج العسل والوصول إلى الأسواق في أوغندا"],
+ "guLYbHUxtAo":["L’agriculture communautaire renforce la production alimentaire","الزراعة المجتمعية تعزز إنتاج الغذاء"],
+ "2X5Y1abXFZ4":["Renforcer la résilience climatique grâce à la petite irrigation","تعزيز القدرة على مواجهة تغير المناخ عبر الري صغير النطاق"],
+ "17H_U-wwLEc":["Pratiques efficaces de riziculture et chaînes de valeur en Afrique subsaharienne","ممارسات فعالة لزراعة الأرز وسلاسل القيمة في أفريقيا جنوب الصحراء"],
+ "GFYoSxeN3Qk":["Renforcer les entreprises agricoles et les chaînes de valeur","تعزيز المؤسسات الزراعية وسلاسل القيمة"],
+ "EWDjkGnD5xo":["Programme de développement des chaînes de valeur agricoles","برنامج تطوير سلاسل القيمة الزراعية"],
+ "W_jJYTa2Yuo":["Recherche variétale participative sur le manioc","أبحاث أصناف الكسافا والاختبارات الميدانية التشاركية"],
+ "OzFSNZfBcFc":["L’agriculture intelligente face au climat en action","الزراعة الذكية مناخياً على أرض الواقع"],
+ "ouuFG1YVO5E":["Des pratiques agricoles résilientes et nutritives","ممارسات زراعية مرنة وغنية بالقيمة الغذائية"],
+ "lBwhVgux9i4":["Développer une riziculture africaine durable","تطوير زراعة أرز أفريقية مستدامة"],
+ "cAnKc4eoHtU":["Des pompes solaires pour alimenter les exploitations agricoles","مضخات المياه الشمسية لدعم المزارع الأفريقية"],
+ "WSwdtGt1CrM":["L’irrigation solaire transforme l’agriculture en Ouganda","الري بالطاقة الشمسية يغير الزراعة في أوغندا"],
+ "07L59PkD74o":["Conseils pour choisir et utiliser des aliments de qualité pour poissons","نصائح لاختيار واستخدام أعلاف الأسماك الجيدة"],
+ "S3d3-wvbVcE":["Construire des étangs en terre pour l’aquaculture","إنشاء أحواض ترابية للاستزراع المائي"],
+ "8VMJVrYm-Vc":["Restaurer la vallée du Tigré","إعادة تأهيل وادي تيغراي"],
+ "W0Ah9thSlaE":["La pisciculture au service de la conservation et des communautés en Zambie","تربية الأسماك لدعم الحفاظ على البيئة والمجتمعات في زامبيا"],
+ "QupXZIMP7sc":["Améliorer les moyens de subsistance et la résilience rurale","تحسين سبل العيش والقدرة على الصمود في المناطق الريفية"],
+ "9v1xlaAJyss":["Développer la pisciculture au Burkina Faso","توسيع الاستزراع السمكي في بوركينا فاسو"],
+ "qSzHKaNLEqI":["L’entrepreneuriat féminin dans l’élevage du poisson-chat","ريادة المرأة في تربية سمك السلور"],
+ "-y4FVL-1jJU":["Construire des voies d’accès : travaux routiers au Kenya","إنشاء طرق الوصول: أعمال الطرق في كينيا"],
+ "obuS12HuUSc":["Les grands projets d’infrastructure en RDC","مشاريع البنية التحتية الكبرى في جمهورية الكونغو الديمقراطية"],
+ "kP9VZv0sBrs":["Les grands travaux du Congo — 2006–2026","مشاريع البناء الكبرى في الكونغو — 2006–2026"],
+ "Y_O1ObZprp8":["Visite du deuxième pont du Niger et de ses voies d’accès","جولة في جسر النيجر الثاني والطرق المتصلة به"],
+ "gH4rztuvYsg":["Construction d’une maison en Afrique : travaux de structure","بناء منزل في أفريقيا: الأعمال الإنشائية"],
+ "yVhXhtpIRfM":["Les infrastructures routières renforcent les communautés en RDC","البنية التحتية للطرق تعزز المجتمعات في جمهورية الكونغو الديمقراطية"],
+ "elYZ_EcGZlU":["Un projet routier porté par les communautés au Kenya","مشروع طرق تقوده المجتمعات في كينيا"],
+ "Oemj8h6DA44":["Développement d’un port en eau profonde et infrastructures maritimes","تطوير ميناء للمياه العميقة والبنية التحتية البحرية"],
+};
+
+function videoKind(video: { title: string; category: string }) {
+  const value = (video.title + " " + video.category).toLowerCase();
+  if (/aquaculture|fish|fisher|catfish|pond|tilapia/.test(value)) return "fish";
+  if (/road|bridge|infrastructure|port|construction|house|highway|dams/.test(value)) return "build";
+  if (/ship|logistic|waterway|river|freight/.test(value)) return "logistics";
+  if (/processing|cassava flour|palm oil|value chain/.test(value)) return "processing";
+  if (/livestock|cattle|poultry|beekeep|honey|fodder|napier/.test(value)) return "livestock";
+  if (/irrigation|climate|agroforest|soil|regreen|resilien/.test(value)) return "resilience";
+  return "crops";
+}
+const videoDescriptions: Record<string, [string, string]> = {
+  fish: ["Ce film présente les pratiques de pisciculture, la gestion des élevages aquatiques et les possibilités de développement des filières halieutiques.", "يعرض هذا الفيلم ممارسات تربية الأسماك وإدارة المزارع المائية وفرص تطوير سلاسل المنتجات السمكية."],
+  build: ["Ce reportage présente des travaux de construction et d’infrastructures, ainsi que leur rôle dans l’amélioration des services et des liaisons territoriales.", "يعرض هذا التقرير أعمال البناء والبنية التحتية ودورها في تحسين الخدمات والربط بين المناطق."],
+  logistics: ["Cette vidéo présente les opérations de transport, de manutention et de logistique qui relient les producteurs aux marchés.", "يعرض هذا الفيديو عمليات النقل والمناولة والخدمات اللوجستية التي تربط المنتجين بالأسواق."],
+  processing: ["Ce film met en lumière la transformation des productions agricoles, la création de valeur et les liens entre production et débouchés commerciaux.", "يسلط هذا الفيلم الضوء على تصنيع المنتجات الزراعية وإضافة القيمة والربط بين الإنتاج والأسواق."],
+  livestock: ["Cette vidéo présente des activités d’élevage, de production animale et de développement de moyens de subsistance dans les communautés rurales.", "يعرض هذا الفيديو أنشطة تربية الماشية والإنتاج الحيواني وتنمية سبل العيش في المجتمعات الريفية."],
+  resilience: ["Ce reportage présente des pratiques agricoles durables qui renforcent la gestion des sols et de l’eau ainsi que la résilience des exploitations.", "يعرض هذا التقرير ممارسات زراعية مستدامة تعزز إدارة التربة والمياه وقدرة المزارع على الصمود."],
+  crops: ["Ce film présente des cultures, des pratiques de production et des initiatives qui contribuent au développement des filières agricoles.", "يعرض هذا الفيلم المحاصيل وممارسات الإنتاج والمبادرات التي تسهم في تطوير سلاسل القيمة الزراعية."],
+};
+const videoCategories: Record<string, [string, string]> = {
+  fish: ["PÊCHE ET AQUACULTURE", "مصايد الأسماك والاستزراع المائي"],
+  build: ["CONSTRUCTION ET INFRASTRUCTURES", "البناء والبنية التحتية"],
+  logistics: ["TRANSPORT ET LOGISTIQUE", "النقل والخدمات اللوجستية"],
+  processing: ["TRANSFORMATION AGROALIMENTAIRE", "التصنيع الزراعي والغذائي"],
+  livestock: ["ÉLEVAGE ET PRODUCTION ANIMALE", "الثروة الحيوانية والإنتاج الحيواني"],
+  resilience: ["AGRICULTURE DURABLE ET RÉSILIENCE", "الزراعة المستدامة والقدرة على الصمود"],
+  crops: ["PRODUCTION AGRICOLE", "الإنتاج الزراعي"],
+};
+function localizedVideo(video: { id: string; title: string; category: string; description: string }, locale: Locale) {
+  if (locale === "en") return video;
+  const kind = videoKind(video);
+  return {
+    ...video,
+    title: filmTitles[video.id]?.[locale === "fr" ? 0 : 1] || video.title,
+    category: videoCategories[kind][locale === "fr" ? 0 : 1],
+    description: videoDescriptions[kind][locale === "fr" ? 0 : 1],
+  };
+}
+
 const fieldVideos = [
  {id:"UanIO5AbSOI",title:"AgriHub Congo — industrial processing project",category:"Agro-processing · Republic of the Congo",description:"Seed processing, industrial infrastructure, storage and logistics."},
  {id:"PAXyE6z7Faw",title:"Agricultural machinery shipment to Congo",category:"Agricultural logistics · Togo to Republic of the Congo",description:"Behind-the-scenes coverage of machinery shipment preparation and logistics."},
@@ -60,42 +304,43 @@ const constructionVideos = [
 
 export function ProductionCatalogue({locale}:{locale:Locale}) {
  const fr=locale==="fr";
- return <main>
-  <section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / {fr?"FILIÈRES":"PRODUCTION"}</div><h1>{fr?"Cultures, élevage & aquaculture":"Crops, livestock & aquaculture"}</h1><p>{fr?"Un aperçu des principales filières agricoles et alimentaires.":"Explore our production sectors, from field crops to livestock and aquaculture."}</p><span>{productionCount} {fr?"filières":"production lines"} · 12 {fr?"familles":"groups"} · {fieldVideos.length + constructionVideos.length} {fr?"vidéos":"videos"}</span></div></section>
-
+ const ar=locale==="ar";
+ const copy=(f:string,e:string,a:string)=>fr?f:ar?a:e;
+ return <main dir={ar?"rtl":"ltr"}>
+  <section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / {copy("FILIÈRES","PRODUCTION","القطاعات الإنتاجية")}</div><h1>{copy("Cultures, élevage et aquaculture","Crops, livestock and aquaculture","المحاصيل والثروة الحيوانية والاستزراع المائي")}</h1><p>{copy("Un aperçu des principales filières agricoles et alimentaires.","Explore our production sectors, from field crops to livestock and aquaculture.","استكشف القطاعات الإنتاجية من المحاصيل الزراعية إلى الثروة الحيوانية والاستزراع المائي.")}</p><span>{productionCount} {copy("filières","production lines","قطاعاً إنتاجياً")} · 12 {copy("familles","groups","مجموعة")} · {fieldVideos.length + constructionVideos.length} {copy("vidéos","videos","فيديو")}</span></div></section>
   <section className="section production-video-section"><div className="container">
-   <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / FILMS DE TERRAIN</div><h2>{fr?"Voir les filières en action":"See the work in action"}</h2><p>{fr?"Une sélection de films sur les cultures, les élevages, l’aquaculture et les chaînes de valeur africaines.":"A curated selection covering crops, livestock, aquaculture and African value chains."}</p></div><span className="section-index">42 {fr?"FILMS AGRICOLES":"AGRICULTURE FILMS"}</span></div>
+   <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / {copy("FILMS DE TERRAIN","FIELD FILMS","أفلام ميدانية")}</div><h2>{copy("Les filières en action","See the work in action","شاهد القطاعات أثناء العمل")}</h2><p>{copy("Une sélection de films sur les cultures, l’élevage, l’aquaculture et les chaînes de valeur africaines.","A curated selection covering crops, livestock, aquaculture and African value chains.","مجموعة مختارة من الأفلام حول المحاصيل والثروة الحيوانية والاستزراع المائي وسلاسل القيمة في أفريقيا.")}</p></div><span className="section-index">{fieldVideos.length} {copy("FILMS AGRICOLES","AGRICULTURE FILMS","أفلام زراعية")}</span></div>
    <div className="production-video-grid production-video-embed-grid">
-    {fieldVideos.map(video=><article className="production-video-card" key={video.id}>
+    {fieldVideos.map((raw)=>{const video=localizedVideo(raw,locale);return <article className="production-video-card" key={video.id}>
      <div className="production-video-embed"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>
-     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p><a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">Open original video ↗</a></div>
-    </article>)}
+     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p></div>
+    </article>})}
    </div>
-   <div className="production-source-note"><strong>{fr?"Construction et infrastructures":"Construction and infrastructure"}:</strong> {fr?"La galerie officielle du Parc Agro de Bukanga-Lonzo documente les travaux de silos, de moulins, de serres et les équipes sur site.":"The official Parc Agro Bukanga-Lonzo gallery documents silo, mill and greenhouse construction, including workers on site."} <a href="https://www.parcagro.com/index.php/gallery?id=376" target="_blank" rel="noreferrer">{fr?"Voir la galerie source":"Open source gallery"} ↗</a></div>
+   <div className="production-source-note"><strong>{copy("Construction et infrastructures","Construction and infrastructure","البناء والبنية التحتية")}:</strong> {copy("La galerie officielle du Parc Agro de Bukanga-Lonzo documente les travaux de silos, de moulins, de serres et les équipes sur site.","The official Parc Agro Bukanga-Lonzo gallery documents silo, mill and greenhouse construction, including workers on site.","توثق المعارض الرسمية لمنتزه بوكانغا لونزو الزراعي أعمال بناء الصوامع والمطاحن والبيوت المحمية والفرق العاملة في الموقع.")} <a href="https://www.parcagro.com/index.php/gallery?id=376" target="_blank" rel="noreferrer">{copy("Voir la galerie source","View the source gallery","عرض المعرض الأصلي")} ↗</a></div>
   </div></section>
   <section className="section construction-video-section"><div className="container">
-   <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / CONSTRUCTION & INFRASTRUCTURE</div><h2>{fr?"Construction, ouvrages & infrastructures":"Construction, engineering & infrastructure"}</h2><p>{fr?"Reportages documentaires sur les routes, les ouvrages, les ports et les grands chantiers africains.":"Documentary coverage of roads, civil works, ports and major African construction projects."}</p></div><span className="section-index">8 {fr?"FILMS CONSTRUCTION":"CONSTRUCTION FILMS"}</span></div>
+   <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / {copy("CONSTRUCTION ET INFRASTRUCTURES","CONSTRUCTION & INFRASTRUCTURE","البناء والبنية التحتية")}</div><h2>{copy("Construction, ouvrages et infrastructures","Construction, engineering and infrastructure","الإنشاءات والأعمال الهندسية والبنية التحتية")}</h2><p>{copy("Reportages documentaires sur les routes, les ouvrages, les ports et les grands chantiers africains.","Documentary coverage of roads, civil works, ports and major African construction projects.","تقارير وثائقية عن الطرق والمنشآت والموانئ ومشاريع البناء الكبرى في أفريقيا.")}</p></div><span className="section-index">{constructionVideos.length} {copy("FILMS CONSTRUCTION","CONSTRUCTION FILMS","أفلام البناء")}</span></div>
    <div className="production-video-grid production-video-embed-grid">
-    {constructionVideos.map(video=><article className="production-video-card" key={video.id}>
+    {constructionVideos.map((raw)=>{const video=localizedVideo(raw,locale);return <article className="production-video-card" key={video.id}>
      <div className="production-video-embed"><iframe src={`https://www.youtube-nocookie.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>
-     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p><small>{fr?"Source vidéo":"Video source"}: {video.source}</small><p><a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer">{fr?"Voir la vidéo originale":"Watch original video"} ↗</a></p></div>
-    </article>)}
+     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p><small>{copy("Source vidéo","Video source","مصدر الفيديو")}: {video.source}</small></div>
+    </article>})}
    </div>
-   <div className="production-source-note">{fr?"Autres ressources documentées : les travaux de routes, ponts et drainage soutenus par UNOPS et la Banque mondiale en République démocratique du Congo.":"Additional documented coverage: road, bridge and drainage works supported by UNOPS and the World Bank in the Democratic Republic of the Congo."} <a href="https://www.unops.org/news-and-stories/videos/how-new-road-infrastructure-is-supporting-communities-in-democratic-republic-of-congo" target="_blank" rel="noreferrer">{fr?"Voir le reportage UNOPS":"View UNOPS report"} ↗</a></div>
+   <div className="production-source-note">{copy("Autres ressources documentées : les travaux de routes, ponts et drainage soutenus par UNOPS et la Banque mondiale en République démocratique du Congo.","Additional documented coverage: road, bridge and drainage works supported by UNOPS and the World Bank in the Democratic Republic of the Congo.","تغطية موثقة إضافية لأعمال الطرق والجسور وتصريف المياه بدعم من مكتب الأمم المتحدة لخدمات المشاريع والبنك الدولي في جمهورية الكونغو الديمقراطية.")} <a href="https://www.unops.org/news-and-stories/videos/how-new-road-infrastructure-is-supporting-communities-in-democratic-republic-of-congo" target="_blank" rel="noreferrer">{copy("Voir le reportage UNOPS","View the UNOPS film","مشاهدة تقرير مكتب الأمم المتحدة لخدمات المشاريع")} ↗</a></div>
   </div></section>
   <section className="section"><div className="container">
-   {productionGroups.map((group,i)=><section key={group.title} style={{marginBottom:72}}>
-    <div className="section-heading"><div><div className="kicker">0{i+1} / AGRIPROSPÈRE</div><h2>{group.title}</h2></div><span className="section-index">{group.items.length} {fr?"filières":"items"}</span></div>
+   {productionGroups.map((group,i)=>{const groupName=locale==="en"?group.title:groupNames[group.title]?.[fr?0:1]||group.title;return <section key={group.title} style={{marginBottom:72}}>
+    <div className="section-heading"><div><div className="kicker">0{i+1} / AGRIPROSPÈRE</div><h2>{groupName}</h2></div><span className="section-index">{group.items.length} {copy("filières","items","عنصر")}</span></div>
     <div style={{display:"grid",gridTemplateColumns:"minmax(0, 1fr)",gap:24}}>
-     <Image unoptimized width={1400} height={560} className="division-media" style={{width:"100%",height:"clamp(220px, 34vw, 420px)",objectFit:"cover",borderRadius:18}} src={group.image} alt={`${group.title} production and farming`} loading="lazy" />
+     <Image unoptimized width={1400} height={560} className="division-media" style={{width:"100%",height:"clamp(220px, 34vw, 420px)",objectFit:"cover",borderRadius:18}} src={group.image} alt={copy(`Production agricole : ${groupName}`, `${groupName} production and farming`, `الإنتاج الزراعي: ${groupName}`)} loading="lazy" />
      <div className="production-items-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12}}>
-      {group.items.map((item,j)=><article className="production-item-card" key={item.name} style={{padding:18,border:"1px solid rgba(36,70,49,.14)",borderRadius:14,background:"var(--surface, #fff)"}}>
-       <Image unoptimized width={900} height={650} className="production-item-image" style={{width:"100%",height:150,objectFit:"cover",borderRadius:10,marginBottom:12}} src={item.image} alt={`${item.name} crop and production`} loading="lazy" />
-       <span className="kicker">{String(j+1).padStart(2,"0")} / {group.title}</span><h3 style={{marginTop:8,marginBottom:8}}>{item.name}</h3><p style={{margin:0,fontSize:14,lineHeight:1.6,color:"var(--muted, #64746a)"}}>{fr?"Production, collecte, conditionnement et valorisation selon les besoins des marchés locaux et régionaux.":"Production, harvesting, handling and value addition adapted to local and regional markets."}</p>
-      </article>)}
+      {group.items.map((item,j)=>{const itemName=locale==="en"?item.name:cropNames[item.name]?.[fr?0:1]||item.name;return <article className="production-item-card" key={item.name} style={{padding:18,border:"1px solid rgba(36,70,49,.14)",borderRadius:14,background:"var(--surface, #fff)"}}>
+       <Image unoptimized width={900} height={650} className="production-item-image" style={{width:"100%",height:150,objectFit:"cover",borderRadius:10,marginBottom:12}} src={item.image} alt={copy(`Culture de ${itemName}`, `${itemName} crop and production`, `محصول ${itemName}`)} loading="lazy" />
+       <span className="kicker">{String(j+1).padStart(2,"0")} / {groupName}</span><h3 style={{marginTop:8,marginBottom:8}}>{itemName}</h3><p style={{margin:0,fontSize:14,lineHeight:1.6,color:"var(--muted, #64746a)"}}>{copy("Production, récolte, manutention et valorisation adaptées aux besoins des marchés locaux et régionaux.","Production, harvesting, handling and value addition adapted to local and regional markets.","إنتاج المحاصيل وحصادها ومناولتها وإضافة القيمة إليها بما يتناسب مع احتياجات الأسواق المحلية والإقليمية.")}</p>
+      </article>})}
      </div>
     </div>
-   </section>)}
+   </section>})}
   </div></section>
  </main>
 }
