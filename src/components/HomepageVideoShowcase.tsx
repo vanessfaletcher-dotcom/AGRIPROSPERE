@@ -7,9 +7,9 @@ const films = [
     category: { fr: "DÉVELOPPEMENT DE VERGERS", en: "ORCHARD DEVELOPMENT", ar: "تطوير البساتين" },
     title: { fr: "Développement de vergers et opérations de terrain", en: "Orchard Development & Field Operations", ar: "تطوير البساتين والعمليات الميدانية" },
     description: {
-      fr: "Une vue aérienne de paysages de vergers cultivés, présentant des plantations organisées et des opérations agricoles sur le terrain.",
-      en: "An aerial view of cultivated orchard landscapes, showing organised planting patterns and agricultural field operations.",
-      ar: "مشاهد جوية لبساتين مزروعة تُظهر تنظيم الغرس والعمليات الزراعية الميدانية."
+      fr: "Découvrez une vue aérienne d’un verger cultivé : les rangées de plantation, l’organisation de l’espace et l’aménagement général du terrain sont clairement visibles.",
+      en: "See an aerial view of a cultivated orchard, with its planting rows, organised layout and overall field arrangement clearly visible.",
+      ar: "شاهدوا منظراً جوياً لبستان مزروع، تظهر فيه صفوف الأشجار وتنظيم المساحات والتخطيط العام للأرض بوضوح."
     }
   },
   {
@@ -18,9 +18,9 @@ const films = [
     category: { fr: "CRÉATION DE VERGERS", en: "ORCHARD ESTABLISHMENT", ar: "تأسيس البساتين" },
     title: { fr: "Comment réussir son verger", en: "How to Establish a Successful Orchard", ar: "كيفية إنشاء بستان ناجح" },
     description: {
-      fr: "Une ressource vidéo en français consacrée à la création d’un verger et aux aspects pratiques de son développement.",
-      en: "A French-language field resource presenting orchard establishment and practical considerations for developing a productive orchard.",
-      ar: "مورد ميداني باللغة الفرنسية حول تأسيس البساتين والجوانب العملية لتطويرها."
+      fr: "Une vidéo explicative en français consacrée à la création d’un verger. Elle présente le sujet et les principaux points pratiques à prendre en compte pour établir et développer un verger.",
+      en: "A French-language educational video about establishing an orchard. It introduces the subject and practical considerations involved in setting up and developing an orchard.",
+      ar: "فيديو تعليمي باللغة الفرنسية حول تأسيس البساتين، يعرّف بالموضوع ويعرض اعتبارات عملية مهمة عند إنشاء البستان وتطويره."
     }
   },
   {
@@ -29,9 +29,9 @@ const films = [
     category: { fr: "CULTURES ET PRATIQUES AGRICOLES", en: "CROP CULTIVATION", ar: "زراعة المحاصيل" },
     title: { fr: "Culture des plantes et pratiques agricoles", en: "Crop Cultivation & Field Practices", ar: "زراعة المحاصيل والممارسات الحقلية" },
     description: {
-      fr: "Images de jeunes cultures disposées en rangées organisées, avec des équipements d’irrigation visibles entre les plants.",
-      en: "Field footage of young crops growing in organised rows, with irrigation infrastructure visible between the plants.",
-      ar: "لقطات لمحاصيل فتية تنمو في صفوف منظمة، مع ظهور تجهيزات الري بين النباتات."
+      fr: "Observez de jeunes cultures qui poussent en rangées régulières. Un tuyau d’irrigation est visible entre les plants, illustrant la disposition des cultures et l’installation d’arrosage sur le terrain.",
+      en: "Watch young crops growing in neat rows, with an irrigation line visible between the plants. The footage shows the crop layout and the watering setup in the field.",
+      ar: "شاهدوا محاصيل فتية تنمو في صفوف منتظمة، مع ظهور أنبوب للري بين النباتات. توضح اللقطات ترتيب المحاصيل وتجهيزات الري في الحقل."
     }
   }
 ];
