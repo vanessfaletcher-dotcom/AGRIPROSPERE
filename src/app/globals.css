@@ -1095,3 +1095,71 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
 @media(prefers-reduced-motion:reduce){
   .admin-sidebar nav a,.admin-metric,.admin-quick-grid a,.admin-button{transition:none}
 }
+
+
+/* Arabic layout: keep the complete public experience right-to-left. */
+[dir="rtl"] .nav,
+[dir="rtl"] .nav-links,
+[dir="rtl"] .nav-actions,
+[dir="rtl"] .mobile-panel,
+[dir="rtl"] .footer-grid,
+[dir="rtl"] .section-heading,
+[dir="rtl"] .intro-grid,
+[dir="rtl"] .content-grid,
+[dir="rtl"] .about-opening,
+[dir="rtl"] .about-manifesto-bottom,
+[dir="rtl"] .about-belief-section,
+[dir="rtl"] .about-value-row,
+[dir="rtl"] .published-project-grid,
+[dir="rtl"] .published-article-grid,
+[dir="rtl"] .published-pagination,
+[dir="rtl"] .published-detail,
+[dir="rtl"] .production-video-grid,
+[dir="rtl"] .production-items-grid,
+[dir="rtl"] .form-grid {
+  direction: rtl;
+}
+[dir="rtl"] .footer-grid > div,
+[dir="rtl"] .section-heading,
+[dir="rtl"] .intro-copy,
+[dir="rtl"] .about-opening-copy,
+[dir="rtl"] .about-manifesto,
+[dir="rtl"] .about-manifesto-bottom,
+[dir="rtl"] .about-section-heading,
+[dir="rtl"] .about-belief-copy,
+[dir="rtl"] .about-final-cta,
+[dir="rtl"] .published-detail-heading,
+[dir="rtl"] .published-detail-body,
+[dir="rtl"] .published-project-copy,
+[dir="rtl"] .published-article-card-copy,
+[dir="rtl"] .production-video-copy,
+[dir="rtl"] .production-item-card,
+[dir="rtl"] .field,
+[dir="rtl"] .contact-direct-details,
+[dir="rtl"] .content-card {
+  text-align: right;
+}
+[dir="rtl"] .review-card,
+[dir="rtl"] .review-person,
+[dir="rtl"] .review-person > div {
+  direction: rtl;
+  text-align: right;
+}
+[dir="rtl"] .about-value-row {
+  grid-template-columns: 1fr 38px;
+}
+[dir="rtl"] .about-pillar-line {
+  transform-origin: right;
+}
+[dir="rtl"] .published-pagination-controls,
+[dir="rtl"] .published-pagination-links {
+  direction: rtl;
+}
+[dir="rtl"] .production-item-card .kicker,
+[dir="rtl"] .production-video-copy .kicker {
+  text-align: right;
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .nav { direction: rtl; }
+  [dir="rtl"] .mobile-panel { text-align: right; }
+}
