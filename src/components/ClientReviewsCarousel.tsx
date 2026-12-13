@@ -10,8 +10,8 @@ type Review = {
   reviewer_location: string | null;
   rating: number;
   review_text: string;
-  review_text_fr: string | null;
-  review_text_ar: string | null;
+  review_text_fr?: string | null;
+  review_text_ar?: string | null;
   source_url: string | null;
   source_label: string | null;
   is_verified: boolean;
