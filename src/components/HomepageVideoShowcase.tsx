@@ -65,7 +65,6 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
                 <span className="kicker">0{index + 1} / {film.category[locale]}</span>
                 <h3>{film.title[locale]}</h3>
                 <p>{film.description[locale]}</p>
-                <a href={`https://www.youtube.com/watch?v=${film.id}`} target="_blank" rel="noreferrer">{copy("Ouvrir la vidéo originale", "Open original video", "افتح الفيديو الأصلي")} ↗</a>
               </div>
             </article>
           ))}
