@@ -10,6 +10,8 @@ type Review = {
   reviewer_location: string | null;
   rating: number;
   review_text: string;
+  review_text_fr: string | null;
+  review_text_ar: string | null;
   source_url: string | null;
   source_label: string | null;
   is_verified: boolean;
@@ -25,6 +27,8 @@ export function ClientReviewsCarousel({ reviews, locale }: { reviews: Review[]; 
       ? "مجموعة مختارة من الشهادات المنشورة."
       : "A selection of published testimonials.";
   const cards = useMemo(() => [...reviews, ...reviews], [reviews]);
+  const reviewText = (review: Review) =>
+    (fr ? review.review_text_fr : ar ? review.review_text_ar : review.review_text)?.trim() || review.review_text;
   const emptyCopy = fr
     ? "Les témoignages publiés apparaîtront ici."
     : ar
@@ -69,7 +73,7 @@ export function ClientReviewsCarousel({ reviews, locale }: { reviews: Review[]; 
                   <span className="review-verified">✓ {fr ? "Source vérifiée" : ar ? "مصدر موثّق" : "Source verified"}</span>
                 ) : null}
               </div>
-              <p>“{review.review_text}”</p>
+              <p lang={fr ? "fr" : ar ? "ar" : "en"} dir={ar ? "rtl" : "auto"}>“{reviewText(review)}”</p>
               <div className="review-person">
                 <span className="review-avatar">{review.reviewer_name.trim().slice(0, 1).toUpperCase()}</span>
                 <div>
