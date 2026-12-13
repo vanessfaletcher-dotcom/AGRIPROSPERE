@@ -7,9 +7,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { dictionaries, localeNames, type Locale } from "@/lib/i18n";
 
 export function Brand({ inverted = false, locale }: { inverted?: boolean; locale: Locale }) {
+  const tagline = locale === "fr" ? "Cultiver aujourd’hui, nourrir demain" : locale === "ar" ? "نزرع اليوم لنغذي الغد" : "Cultivating today, nourishing tomorrow";
   return (
     <Link className={`brand${inverted ? " brand-inverted" : ""}`} href={`/${locale}`} aria-label="AGRIPROSPÈRE">
-      <Image src="/brand/agriprospere-logo.svg" alt="AGRIPROSPÈRE — Cultiver aujourd’hui, nourrir demain" width={320} height={160} className="brand-logo" />
+      <Image src="/brand/agriprospere-logo.svg" alt={`AGRIPROSPÈRE — ${tagline}`} width={320} height={160} className="brand-logo" />
     </Link>
   );
 }
@@ -46,7 +47,7 @@ export function Header({ locale }: { locale: Locale }) {
 
   return (
     <header className="nav-wrap">
-      <nav className="nav container" aria-label="Navigation principale">
+      <nav className="nav container" aria-label={locale === "fr" ? "Navigation principale" : locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}>
         <Brand locale={locale} />
         <div className="nav-links">
           {t.nav.map((label, index) => (
@@ -55,12 +56,12 @@ export function Header({ locale }: { locale: Locale }) {
         </div>
         <div className="nav-actions">
           <div className="lang">
-            <select aria-label="Choisir la langue" value={locale} onChange={(e) => changeLocale(e.target.value as Locale)}>
+            <select aria-label={locale === "fr" ? "Choisir la langue" : locale === "ar" ? "اختيار اللغة" : "Choose language"} value={locale} onChange={(e) => changeLocale(e.target.value as Locale)}>
               {(Object.keys(localeNames) as Locale[]).map((item) => <option key={item} value={item}>{localeNames[item]}</option>)}
             </select>
           </div>
           <a className="cta" href={`/${locale}/${t.slugs[8]}`}>{t.nav[8]}</a>
-          <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close menu" : "Open menu"}><span aria-hidden="true">{open ? "×" : "☰"}</span></button>
+          <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? (locale === "fr" ? "Fermer le menu" : locale === "ar" ? "إغلاق القائمة" : "Close menu") : (locale === "fr" ? "Ouvrir le menu" : locale === "ar" ? "فتح القائمة" : "Open menu")}><span aria-hidden="true">{open ? "×" : "☰"}</span></button>
         </div>
         {open && (
           <div className="mobile-panel" id="mobile-navigation">
@@ -94,8 +95,8 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
           <div>
             <h4>{locale === "fr" ? "Contact" : locale === "en" ? "Contact" : "اتصل بنا"}</h4>
-            <a href="tel:+15867010681">WhatsApp / Phone: +1 (586) 701-0681</a>
-            <a href="https://wa.me/15867010681" target="_blank" rel="noreferrer">Message us on WhatsApp ↗</a>
+            <a href="tel:+15867010681">{locale === "fr" ? "Téléphone / WhatsApp" : locale === "ar" ? "الهاتف / واتساب" : "Phone / WhatsApp"}: +1 (586) 701-0681</a>
+            <a href="https://wa.me/15867010681" target="_blank" rel="noreferrer">{locale === "fr" ? "Écrivez-nous sur WhatsApp" : locale === "ar" ? "راسلنا عبر واتساب" : "Message us on WhatsApp"} ↗</a>
             <a href="mailto:agriprosperecongoo023@gmail.com">agriprosperecongoo023@gmail.com</a>
             <p>{locale === "fr" ? "Construire l’avenir depuis 2015." : locale === "ar" ? "نبني المستقبل منذ عام 2015." : "Building with purpose since 2015."}</p>
             <p>Kintélé, Brazzaville<br />République du Congo</p>
@@ -103,7 +104,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} AGRIPROSPÈRE</span>
-          <span>FAIRE GRANDIR L’AFRIQUE. CONSTRUIRE DEMAIN.</span>
+          <span>{locale === "fr" ? "FAIRE GRANDIR L’AFRIQUE. CONSTRUIRE DEMAIN." : locale === "ar" ? "ننمي أفريقيا. ونبني الغد." : "GROWING AFRICA. BUILDING TOMORROW."}</span>
         </div>
       </div>
     </footer>
