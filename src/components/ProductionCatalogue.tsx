@@ -48,11 +48,34 @@ const constructionVideos = [
 ];
 
 const hostedVideos = [
- {id:"cassava-processing",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984860/agriprospere/company-projects/videos/cassava-processing.mp4",title:"Cassava processing",category:"Agro-processing",description:"Video footage focused on cassava processing operations and value addition."},
- {id:"tropical-crop-harvest",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest.mp4",title:"Tropical crop harvest",category:"Crop production",description:"A harvest film documenting tropical crop production activities."},
- {id:"cargo-terminal",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984885/agriprospere/company-projects/videos/cargo-terminal.mp4",title:"Cargo terminal operations",category:"Shipping & logistics",description:"Footage of cargo handling and freight movement within a terminal environment."},
- {id:"residential-development",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984875/agriprospere/company-projects/videos/residential-development.mp4",title:"Residential development",category:"Real estate",description:"Video footage presenting a residential development and property planning environment."},
+ {id:"orchard-development-field-operations",src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797117349/agriprospere/homepage-projects/orchard-development-field-operations.mp4",title:"Orchard Development & Agricultural Land Planning",category:"Agricultural development",description:"An aerial view of cultivated orchard land, showing planting rows and the organisation of agricultural space. This connects with AGRIPROSPÈRE’s focus on structured agricultural development and planning for productive land use."},
+ {id:"successful-orchard-establishment",src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797117354/agriprospere/homepage-projects/successful-orchard-establishment.mp4",title:"Planning and Developing a Productive Orchard",category:"Crop & orchard production",description:"A French-language educational resource about establishing an orchard and practical considerations for its development. It complements AGRIPROSPÈRE’s interest in crop production, agricultural knowledge and long-term sector development."},
+ {id:"crop-cultivation-field-practices",src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797117359/agriprospere/homepage-projects/crop-cultivation-field-practices.mp4",title:"Crop Cultivation & Field Irrigation",category:"Agricultural crop cultivation",description:"Young crops grow in organised rows, with an irrigation line visible in the field. The footage illustrates practical themes relevant to AGRIPROSPÈRE’s agricultural focus: field organisation, crop management and access to water."},
+ {id:"cassava-processing",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984860/agriprospere/company-projects/videos/cassava-processing.mp4",title:"Cassava Processing & Agricultural Value Addition",category:"Agro-processing",description:"Cassava processing demonstrates how harvested crops can move beyond primary production into handling and value addition. This is relevant to AGRIPROSPÈRE’s interest in strengthening agricultural value chains and connecting production with processing opportunities."},
+ {id:"tropical-crop-harvest",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest.mp4",title:"Tropical Crop Harvest & Farm Production",category:"Crop production",description:"Harvest footage highlights the transition from field cultivation to gathering crops. It reflects AGRIPROSPÈRE’s focus on agricultural production systems and the steps that connect farm output with markets."},
+ {id:"cargo-terminal",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984885/agriprospere/company-projects/videos/cargo-terminal.mp4",title:"Cargo Handling & Shipping Logistics",category:"Shipping & logistics",description:"Cargo-terminal footage shows freight handling and the movement of goods. This relates to AGRIPROSPÈRE’s shipping and logistics interests, including the infrastructure and coordination needed to connect suppliers, markets and trade routes."},
+ {id:"residential-development",src:"https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984875/agriprospere/company-projects/videos/residential-development.mp4",title:"Residential Development & Property Planning",category:"Real estate",description:"This footage presents a residential development setting. It connects with AGRIPROSPÈRE’s real-estate interests in property planning, residential environments and the development of lasting built assets."},
 ];
+
+function companyVideoDescription(video:{category:string;description:string}, fr:boolean) {
+ const category=video.category.toLowerCase();
+ if (category.includes("construction") || category.includes("road") || category.includes("infrastructure") || category.includes("housing")) {
+  return fr ? `Cette ressource rejoint les domaines d’intérêt d’AGRIPROSPÈRE en matière de développement des infrastructures et de l’environnement bâti. ${video.description}` : `This resource relates to AGRIPROSPÈRE’s interests in infrastructure development and the built environment. ${video.description}`;
+ }
+ if (category.includes("shipping") || category.includes("cargo") || category.includes("waterway") || category.includes("logistics")) {
+  return fr ? `La logistique et la circulation des marchandises font partie des secteurs suivis par AGRIPROSPÈRE. ${video.description}` : `Trade logistics and the movement of goods are among the sectors AGRIPROSPÈRE follows. ${video.description}`;
+ }
+ if (category.includes("aquaculture") || category.includes("fish") || category.includes("fisher")) {
+  return fr ? `Cette ressource présente un sujet lié aux systèmes alimentaires et à la production aquatique, des domaines suivis par AGRIPROSPÈRE. ${video.description}` : `This resource covers a topic connected to food systems and aquatic production, areas of interest to AGRIPROSPÈRE. ${video.description}`;
+ }
+ if (category.includes("livestock") || category.includes("poultry") || category.includes("fodder") || category.includes("forage")) {
+  return fr ? `L’élevage et les systèmes de production animale complètent les filières agricoles suivies par AGRIPROSPÈRE. ${video.description}` : `Livestock and animal-production systems complement the agricultural value chains AGRIPROSPÈRE follows. ${video.description}`;
+ }
+ if (category.includes("processing") || category.includes("cassava") || category.includes("palm") || category.includes("value")) {
+  return fr ? `La transformation et la valorisation des produits agricoles sont des thèmes importants dans l’approche d’AGRIPROSPÈRE des chaînes de valeur. ${video.description}` : `Processing and adding value to agricultural products are important themes in AGRIPROSPÈRE’s value-chain approach. ${video.description}`;
+ }
+ return fr ? `Cette ressource illustre un thème agricole en lien avec les domaines de production et de développement suivis par AGRIPROSPÈRE. ${video.description}` : `This resource illustrates an agricultural topic connected to the production and development sectors AGRIPROSPÈRE follows. ${video.description}`;
+}
 
 export function ProductionCatalogue({locale}:{locale:Locale}) {
  const fr=locale==="fr";
@@ -64,7 +87,7 @@ export function ProductionCatalogue({locale}:{locale:Locale}) {
    <div className="production-video-grid production-video-embed-grid">
     {hostedVideos.map(video=><article className="production-video-card" key={video.id}>
      <div className="production-video-embed"><video controls playsInline preload="metadata" aria-label={video.title}><source src={video.src} type="video/mp4"/>Your browser does not support HTML5 video.</video></div>
-     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{video.description}</p></div>
+     <div className="production-video-copy"><span className="kicker">{video.category}</span><h3>{video.title}</h3><p>{companyVideoDescription(video,fr)}</p></div>
     </article>)}
    </div>
   </div></section>
