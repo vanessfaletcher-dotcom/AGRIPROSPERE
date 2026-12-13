@@ -34,9 +34,9 @@ const videos = [
 ];
 
 const copy = {
-  en: { kicker: "AGRIPROSPÈRE / FEATURED COMPANY VIDEOS", title: "Our work in the field", intro: "Watch field footage and practical agricultural resources, presented directly on this website." },
-  fr: { kicker: "AGRIPROSPÈRE / VIDÉOS DE L’ENTREPRISE", title: "Nos activités sur le terrain", intro: "Découvrez des images de terrain et des ressources agricoles directement sur notre site." },
-  ar: { kicker: "AGRIPROSPÈRE / فيديوهات الشركة", title: "أعمالنا في الميدان", intro: "شاهدوا لقطات ميدانية وموارد زراعية مباشرة على هذا الموقع." }
+  en: { kicker: "AGRIPROSPÈRE / FEATURED COMPANY VIDEOS", title: "Our work in the field", intro: "Watch field footage and practical agricultural resources, presented directly on this website.", more: "More videos" },
+  fr: { kicker: "AGRIPROSPÈRE / VIDÉOS DE L’ENTREPRISE", title: "Nos activités sur le terrain", intro: "Découvrez des images de terrain et des ressources agricoles directement sur notre site.", more: "Voir plus de vidéos" },
+  ar: { kicker: "AGRIPROSPÈRE / فيديوهات الشركة", title: "أعمالنا في الميدان", intro: "شاهدوا لقطات ميدانية وموارد زراعية مباشرة على هذا الموقع.", more: "المزيد من الفيديوهات" }
 };
 
 export function FeaturedCompanyVideos({ locale }: { locale: Locale }) {
@@ -67,6 +67,11 @@ export function FeaturedCompanyVideos({ locale }: { locale: Locale }) {
               </div>
             </article>
           ))}
+        </div>
+        <div className="cta-band-actions" style={{ marginTop: 32 }}>
+          <a className="cta" href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}`}>
+            {text.more} ↗
+          </a>
         </div>
       </div>
     </section>
