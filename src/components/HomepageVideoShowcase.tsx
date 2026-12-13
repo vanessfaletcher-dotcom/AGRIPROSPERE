@@ -2,47 +2,36 @@ import type { Locale } from "@/lib/i18n";
 
 const films = [
   {
-    id: "cassava-processing",
-    src: "https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984860/agriprospere/company-projects/videos/cassava-processing.mp4",
-    category: { fr: "TRANSFORMATION DU MANIOC", en: "CASSAVA PROCESSING", ar: "معالجة الكسافا" },
-    title: { fr: "Transformation du manioc", en: "Cassava processing", ar: "معالجة الكسافا" },
+    id: "orchard-development-field-operations",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1797117349/agriprospere/homepage-projects/orchard-development-field-operations.mp4",
+    category: { fr: "DÉVELOPPEMENT DE VERGERS", en: "ORCHARD DEVELOPMENT", ar: "تطوير البساتين" },
+    title: { fr: "Développement de vergers et opérations de terrain", en: "Orchard Development & Field Operations", ar: "تطوير البساتين والعمليات الميدانية" },
     description: {
-      fr: "Une séquence vidéo consacrée aux opérations de transformation et à la valorisation du manioc.",
-      en: "Video footage focused on cassava processing operations and value addition.",
-      ar: "لقطات فيديو تركز على عمليات معالجة الكسافا وإضافة القيمة."
+      fr: "Une vue aérienne de paysages de vergers cultivés, présentant des plantations organisées et des opérations agricoles sur le terrain.",
+      en: "An aerial view of cultivated orchard landscapes, showing organised planting patterns and agricultural field operations.",
+      ar: "مشاهد جوية لبساتين مزروعة تُظهر تنظيم الغرس والعمليات الزراعية الميدانية."
     }
   },
   {
-    id: "tropical-crop-harvest",
-    src: "https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest.mp4",
-    category: { fr: "PRODUCTION VÉGÉTALE", en: "CROP PRODUCTION", ar: "الإنتاج النباتي" },
-    title: { fr: "Récolte de cultures tropicales", en: "Tropical crop harvest", ar: "حصاد المحاصيل الاستوائية" },
+    id: "successful-orchard-establishment",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1797117354/agriprospere/homepage-projects/successful-orchard-establishment.mp4",
+    category: { fr: "CRÉATION DE VERGERS", en: "ORCHARD ESTABLISHMENT", ar: "تأسيس البساتين" },
+    title: { fr: "Comment réussir son verger", en: "How to Establish a Successful Orchard", ar: "كيفية إنشاء بستان ناجح" },
     description: {
-      fr: "Des images de récolte illustrant les activités de production végétale en milieu tropical.",
-      en: "A harvest film documenting tropical crop production activities.",
-      ar: "لقطات حصاد توضح أنشطة إنتاج المحاصيل في النظم الزراعية الاستوائية."
+      fr: "Une ressource vidéo en français consacrée à la création d’un verger et aux aspects pratiques de son développement.",
+      en: "A French-language field resource presenting orchard establishment and practical considerations for developing a productive orchard.",
+      ar: "مورد ميداني باللغة الفرنسية حول تأسيس البساتين والجوانب العملية لتطويرها."
     }
   },
   {
-    id: "cargo-terminal",
-    src: "https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984885/agriprospere/company-projects/videos/cargo-terminal.mp4",
-    category: { fr: "LOGISTIQUE PORTUAIRE", en: "PORT LOGISTICS", ar: "الخدمات اللوجستية للموانئ" },
-    title: { fr: "Opérations de terminal de marchandises", en: "Cargo terminal operations", ar: "عمليات محطة الشحن" },
+    id: "crop-cultivation-field-practices",
+    src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1797117359/agriprospere/homepage-projects/crop-cultivation-field-practices.mp4",
+    category: { fr: "CULTURES ET PRATIQUES AGRICOLES", en: "CROP CULTIVATION", ar: "زراعة المحاصيل" },
+    title: { fr: "Culture des plantes et pratiques agricoles", en: "Crop Cultivation & Field Practices", ar: "زراعة المحاصيل والممارسات الحقلية" },
     description: {
-      fr: "Une séquence sur les opérations de manutention et la circulation des marchandises dans un terminal.",
-      en: "Footage of cargo handling and freight movement within a terminal environment.",
-      ar: "لقطات لمناولة البضائع وحركة الشحن داخل المحطة."
-    }
-  },
-  {
-    id: "residential-development",
-    src: "https://res.cloudinary.com/epfn4kv3/video/upload/f_mp4,vc_h264,ac_aac,q_auto:good/v1796984875/agriprospere/company-projects/videos/residential-development.mp4",
-    category: { fr: "DÉVELOPPEMENT IMMOBILIER", en: "REAL ESTATE DEVELOPMENT", ar: "التطوير العقاري" },
-    title: { fr: "Développement résidentiel", en: "Residential development", ar: "التطوير السكني" },
-    description: {
-      fr: "Une séquence vidéo présentant un environnement de développement résidentiel et d’aménagement immobilier.",
-      en: "Video footage presenting a residential development and property planning environment.",
-      ar: "لقطات فيديو تعرض بيئة تطوير سكني وتخطيط عقاري."
+      fr: "Images de jeunes cultures disposées en rangées organisées, avec des équipements d’irrigation visibles entre les plants.",
+      en: "Field footage of young crops growing in organised rows, with irrigation infrastructure visible between the plants.",
+      ar: "لقطات لمحاصيل فتية تنمو في صفوف منظمة، مع ظهور تجهيزات الري بين النباتات."
     }
   }
 ];
@@ -56,17 +45,20 @@ export function HomepageVideoShowcase({ locale }: { locale: Locale }) {
       <div className="container">
         <div className="section-heading">
           <div>
-            <div className="kicker">AGRIPROSPÈRE / {copy("VIDÉOS PAR SECTEUR", "SECTOR VIDEOS", "فيديوهات حسب القطاع")}</div>
-            <h2>{copy("Explorez nos secteurs en images.", "Explore our sectors on video.", "استكشف قطاعاتنا من خلال الفيديو.")}</h2>
-            <p className="section-intro-copy">{copy("Regardez nos vidéos sur la transformation agricole, les cultures, la logistique et le développement immobilier.", "Watch our videos on agricultural processing, crop production, logistics and real estate development.", "شاهد مقاطع الفيديو حول التصنيع الزراعي وإنتاج المحاصيل والخدمات اللوجستية والتطوير العقاري.")}</p>
+            <div className="kicker">AGRIPROSPÈRE / {copy("VIDÉOS DE L’ENTREPRISE", "FEATURED COMPANY VIDEOS", "فيديوهات الشركة")}</div>
+            <h2>{copy("Nos activités sur le terrain", "Our work in the field", "أعمالنا في الميدان")}</h2>
+            <p className="section-intro-copy">{copy("Découvrez nos trois vidéos agricoles directement sur notre site.", "Watch all three agricultural videos directly on our website.", "شاهدوا مقاطع الفيديو الزراعية الثلاثة مباشرة على موقعنا.")}</p>
           </div>
-          <a className="text-link" href={`/${locale}/productions`}>{copy("Toutes les vidéos", "Explore all videos", "استكشف جميع الفيديوهات")} ↗</a>
+          <span className="section-index">01 — 03</span>
         </div>
         <div className="homepage-video-grid">
           {films.map((film, index) => (
             <article className="homepage-video-card" key={film.id}>
               <div className="homepage-video-frame">
-                <video controls playsInline preload="metadata" aria-label={film.title[locale]}><source src={film.src} type="video/mp4"/>Your browser does not support HTML5 video.</video>
+                <video controls playsInline preload="metadata" aria-label={film.title[locale]}>
+                  <source src={film.src} type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
               </div>
               <div className="homepage-video-copy">
                 <span className="kicker">0{index + 1} / {film.category[locale]}</span>
