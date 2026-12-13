@@ -13,6 +13,11 @@ const pageTitles: Record<Locale, Record<string, string>> = {
 };
 
 const categorySlugs = ["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"];
+const divisionTitles: Record<Locale, Record<string, string>> = {
+  en: { agribusiness: "Agribusiness", agriculture: "Agriculture", agro_processing: "Agro-processing", crop_production: "Crop production", fisheries: "Fisheries and aquaculture", infrastructure: "Infrastructure", investment: "Investment", partnerships: "Partnerships", real_estate: "Real estate", shipping: "Shipping and logistics" },
+  fr: { agribusiness: "Agro-industrie", agriculture: "Agriculture", agro_processing: "Transformation agroalimentaire", crop_production: "Production végétale", fisheries: "Pêche et aquaculture", infrastructure: "Infrastructures", investment: "Investissement", partnerships: "Partenariats", real_estate: "Immobilier", shipping: "Transport et logistique" },
+  ar: { agribusiness: "الأعمال الزراعية", agriculture: "الزراعة", agro_processing: "التصنيع الزراعي والغذائي", crop_production: "الإنتاج النباتي", fisheries: "مصايد الأسماك والاستزراع المائي", infrastructure: "البنية التحتية", investment: "الاستثمار", partnerships: "الشراكات", real_estate: "العقارات", shipping: "الشحن والخدمات اللوجستية" },
+};
 
 const sectorPageDivisions: Record<string, string[]> = {
   agriculture: ["agriculture", "crop_production", "agribusiness", "agro_processing"],
@@ -67,7 +72,7 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
   const sectorDivisions = sectorPageDivisions[key];
   const projectsIndex = [ "projets", "projects", "المشاريع" ].includes(key);
   const title = categoryDivision
-    ? (locale === "fr" ? "Projets · " : locale === "ar" ? "المشاريع · " : "Projects · ") + categoryDivision.replaceAll("_", " ")
+    ? (locale === "fr" ? "Projets · " : locale === "ar" ? "مشاريع · " : "Projects · ") + divisionTitles[locale][categoryDivision]
     : pageTitles[locale][key];
   if (!title) notFound();
   const t = dictionaries[locale];
@@ -91,7 +96,7 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
                   <div className="about-opening-actions"><Link className="cta" href={`/${locale}/${t.slugs[8]}`}>{locale === "fr" ? "Parlons de votre projet" : locale === "ar" ? "لنتحدث عن مشروعك" : "Let’s build together"} ↗</Link><a className="about-text-link" href="#about-pillars">{locale === "fr" ? "Explorer notre vision" : locale === "ar" ? "اكتشف رؤيتنا" : "Explore our vision"} ↓</a></div>
                 </ScrollReveal>
               </div>
-              <div className="about-opening-visual" aria-label="Agricultural landscape at sunrise">
+              <div className="about-opening-visual" aria-label={locale === "fr" ? "Paysage agricole au lever du soleil" : locale === "ar" ? "منظر زراعي عند شروق الشمس" : "Agricultural landscape at sunrise"}>
                 <div className="about-orbit about-orbit-one"/><div className="about-orbit about-orbit-two"/>
                 <div className="about-visual-caption"><span>AGRIPROSPÈRE</span><strong>2015 <i>—</i> ∞</strong><small>{locale === "fr" ? "UNE VISION EN MOUVEMENT" : locale === "ar" ? "رؤية متجددة" : "A VISION IN MOTION"}</small></div>
                 <span className="about-visual-index">01 / 03</span>
@@ -119,7 +124,7 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
               </div>
             </section>
             <section className="about-belief-section">
-              <div className="about-belief-image"><div className="about-belief-stamp">GROW<br/>WITH<br/>PURPOSE</div></div>
+              <div className="about-belief-image"><div className="about-belief-stamp">{locale === "fr" ? <>CULTIVER<br/>AVEC<br/>SENS</> : locale === "ar" ? <>نزرع<br/>بهدف<br/>واضح</> : <>GROW<br/>WITH<br/>PURPOSE</>}</div></div>
               <div className="about-belief-copy"><ScrollReveal><span className="about-overline">{locale === "fr" ? "CE QUI NOUS GUIDE" : locale === "ar" ? "ما يوجهنا" : "WHAT GUIDES US"}</span>
                 <h2>{locale === "fr" ? "Le progrès se construit avec intention." : locale === "ar" ? "التقدم يُبنى برؤية وهدف." : "Progress is built with intention."}</h2>
                 <div className="about-value-row"><b>01</b><div><strong>{locale === "fr" ? "Vision à long terme" : locale === "ar" ? "رؤية طويلة الأمد" : "Long-term thinking"}</strong><p>{locale === "fr" ? "Privilégier les fondations solides et la valeur durable." : locale === "ar" ? "إعطاء الأولوية للأسس المتينة والقيمة المستدامة." : "Prioritising strong foundations and lasting value."}</p></div></div>
@@ -131,10 +136,10 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
               <div className="about-section-heading"><ScrollReveal><span className="about-overline">{locale === "fr" ? "LE TERRAIN EN IMAGES" : locale === "ar" ? "مشاهد من الميدان" : "FIELD STORIES IN MOTION"}</span><h2>{locale === "fr" ? "Des idées qui prennent vie." : locale === "ar" ? "أفكار تتحول إلى واقع." : "Ideas brought to life."}</h2><p>{locale === "fr" ? "Une sélection de documentaires et de ressources vidéo sur les filières agricoles, la transformation et les infrastructures en Afrique." : locale === "ar" ? "مجموعة مختارة من الأفلام والموارد المرئية حول الزراعة والتصنيع والبنية التحتية في أفريقيا." : "A curated selection of documentaries and video resources on African agriculture, processing and infrastructure."}</p></ScrollReveal></div>
               <div className="about-film-grid">
                 {[
-                  {id:"JFaRs8L8QnY",category:"AGROFORESTRY · TANZANIA",title:"Kihamba agroforestry and resilient farming",description:"A documentary look at a traditional multi-layer farming system."},
-                  {id:"Y_O1ObZprp8",category:"INFRASTRUCTURE · NIGERIA",title:"Second Niger Bridge and highway",description:"A field tour of a major bridge and its connecting road infrastructure."},
-                  {id:"Re_NbJHOrmk",category:"AGRO-PROCESSING · BENIN",title:"Palm oil production and local enterprise",description:"A documentary on smallholder harvesting and artisanal processing."}
-                ].map((film,i)=><ScrollReveal key={film.id} delay={i*90}><article className="about-film-card"><div className="about-film-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${film.id}`} title={film.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div><div className="about-film-copy"><span>{film.category}</span><h3>{film.title}</h3><p>{film.description}</p><a href={`https://www.youtube.com/watch?v=${film.id}`} target="_blank" rel="noreferrer">{locale === "fr" ? "Voir la vidéo originale" : locale === "ar" ? "مشاهدة الفيديو الأصلي" : "Watch original video"} ↗</a></div></article></ScrollReveal>)}
+                  {id:"JFaRs8L8QnY",category:{en:"AGROFORESTRY · TANZANIA",fr:"AGROFORESTERIE · TANZANIE",ar:"الحراجة الزراعية · تنزانيا"},title:{en:"Kihamba agroforestry and resilient farming",fr:"Agroforesterie kihamba et agriculture résiliente",ar:"نظام كيها مب الزراعي والغابات والزراعة المرنة"},description:{en:"A documentary look at a traditional multi-layer farming system.",fr:"Un documentaire consacré à un système agricole traditionnel à plusieurs strates.",ar:"فيلم وثائقي عن نظام زراعي تقليدي متعدد الطبقات."}},
+                  {id:"yVhXhtpIRfM",category:{en:"RURAL INFRASTRUCTURE · DR CONGO",fr:"INFRASTRUCTURES RURALES · RD CONGO",ar:"البنية التحتية الريفية · جمهورية الكونغو الديمقراطية"},title:{en:"Roads and bridges strengthening rural connections",fr:"Des routes et des ponts pour renforcer les liaisons rurales",ar:"طرق وجسور لتعزيز الترابط في المناطق الريفية"},description:{en:"A documentary on road, bridge and drainage improvements supporting rural connectivity.",fr:"Un reportage sur l’amélioration des routes, des ponts et du drainage au service de la connectivité rurale.",ar:"فيلم وثائقي عن تحسين الطرق والجسور وتصريف المياه لدعم الترابط في المناطق الريفية."}},
+                  {id:"Re_NbJHOrmk",category:{en:"AGRO-PROCESSING · BENIN",fr:"TRANSFORMATION AGROALIMENTAIRE · BÉNIN",ar:"التصنيع الزراعي والغذائي · بنين"},title:{en:"Palm oil production and local enterprise",fr:"Production d’huile de palme et entreprises locales",ar:"إنتاج زيت النخيل والمشروعات المحلية"},description:{en:"A documentary on smallholder harvesting and artisanal processing.",fr:"Un documentaire sur la récolte des petits producteurs et la transformation artisanale.",ar:"فيلم وثائقي عن حصاد صغار المنتجين والتصنيع الحرفي."}}
+                ].map((film,i)=><ScrollReveal key={film.id} delay={i*90}><article className="about-film-card"><div className="about-film-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${film.id}`} title={film.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div><div className="about-film-copy"><span>{film.category[locale]}</span><h3>{film.title[locale]}</h3><p>{film.description[locale]}</p></div></article></ScrollReveal>)}
               </div>
             </section>
             <div className="about-reviews-wrap"><ClientReviewsSection locale={locale}/></div>
