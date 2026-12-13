@@ -69,7 +69,7 @@ export function FeaturedCompanyVideos({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="cta-band-actions" style={{ marginTop: 32 }}>
-          <a className="cta" href={`/${locale}/${locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects"}`}>
+          <a className="cta" href={`/${locale}/productions`}>
             {text.more} ↗
           </a>
         </div>
