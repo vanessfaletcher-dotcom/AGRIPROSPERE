@@ -9,7 +9,7 @@ export const productionGroups = [
 {title:"Sugar, stimulant & beverage crops",items:["Sugarcane","Coffee","Tea","Cacao (cocoa)","Tobacco","Hops","Yerba mate"],image:"https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85"},
 {title:"Spices & culinary herbs",items:["Black pepper","Vanilla","Cinnamon","Ginger","Turmeric","Saffron","Cumin","Coriander","Cardamom","Cloves","Nutmeg","Mint","Basil"],image:"https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=900&q=85"},
 {title:"Fibre & industrial crops",items:["Cotton","Jute","Industrial hemp","Flax (for linen)","Sisal","Kenaf","Natural rubber (Hevea)","Switchgrass (biofuel)"],image:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=85"},
-{title:"Forage & fodder crops",items:["Alfalfa (lucerne)","Clover","Timothy grass","Ryegrass","Bermuda grass","Napier grass"],image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85"},
+{title:"Forage & fodder crops",items:["Alfalfa (lucerne)","Clover","Timothy grass","Ryegrass","Bermuda grass","Napier grass"],image:""},
 {title:"Livestock, poultry & aquaculture",items:["Cattle (beef and dairy)","Pigs (pork)","Sheep (lamb, mutton, and wool)","Goats (meat and milk)","Chickens (broilers and laying hens)","Turkeys","Ducks & geese","Honeybees (honey and beeswax)","Farmed fish (salmon, tilapia, carp, catfish)","Farmed shellfish (shrimp, oysters, mussels)"],image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85"}
 ] as const;
 export const productionCount = productionGroups.reduce((n,g)=>n+g.items.length,0);
