@@ -48,10 +48,10 @@ const constructionVideos = [
 ];
 
 const hostedVideos = [
- {id:"cassava-processing-stock",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984860/agriprospere/company-projects/videos/cassava-processing-stock.mp4",title:"Cassava processing",category:"Agro-processing",description:"Video footage focused on cassava processing operations and value addition."},
- {id:"tropical-crop-harvest-stock",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest-stock.mp4",title:"Tropical crop harvest",category:"Crop production",description:"Harvest footage illustrating crop production activities in tropical farming systems."},
- {id:"cargo-terminal-stock",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984885/agriprospere/company-projects/videos/cargo-terminal-stock.mp4",title:"Cargo terminal operations",category:"Shipping & logistics",description:"Footage of cargo handling and freight movement within a terminal environment."},
- {id:"residential-development-stock",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984875/agriprospere/company-projects/videos/residential-development-stock.mp4",title:"Residential development",category:"Real estate",description:"Video footage presenting a residential development and property planning environment."},
+ {id:"cassava-processing",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984860/agriprospere/company-projects/videos/cassava-processing.mp4",title:"Cassava processing",category:"Agro-processing",description:"Video footage focused on cassava processing operations and value addition."},
+ {id:"tropical-crop-harvest",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984892/agriprospere/company-projects/videos/tropical-crop-harvest.mp4",title:"Tropical crop harvest",category:"Crop production",description:"A harvest film documenting tropical crop production activities."},
+ {id:"cargo-terminal",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984885/agriprospere/company-projects/videos/cargo-terminal.mp4",title:"Cargo terminal operations",category:"Shipping & logistics",description:"Footage of cargo handling and freight movement within a terminal environment."},
+ {id:"residential-development",src:"https://res.cloudinary.com/epfn4kv3/video/upload/q_auto:eco,vc_auto/v1796984875/agriprospere/company-projects/videos/residential-development.mp4",title:"Residential development",category:"Real estate",description:"Video footage presenting a residential development and property planning environment."},
 ];
 
 export function ProductionCatalogue({locale}:{locale:Locale}) {
