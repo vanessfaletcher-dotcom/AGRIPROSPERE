@@ -183,7 +183,7 @@ export async function saveFeaturedVideo(form: FormData) {
   };
   if (Object.values(altText).some((entry) => !entry)) throw new Error("Each video needs a title and description in all three site languages.");
   const { data: existing, error: lookupError } = await supabase.from("media_assets")
-    .select("id").eq("display_name", displayName).eq("storage_bucket", "site-media").limit(1).maybeSingle();
+    .select("id").like("display_name", `FEATURED-${order} %`).eq("storage_bucket", "site-media").limit(1).maybeSingle();
   if (lookupError) throw new Error(lookupError.message);
   const payload = {
     storage_bucket: "site-media",
