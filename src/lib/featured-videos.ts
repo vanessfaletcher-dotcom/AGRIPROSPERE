@@ -26,9 +26,15 @@ export async function getFeaturedVideos(): Promise<FeaturedVideo[]> {
 
   const videos = data.map((asset) => {
     const copy = (asset.alt_text ?? {}) as Record<string, string>;
-    const title = { en: copy.title_en, fr: copy.title_fr, ar: copy.title_ar };
-    const description = { en: copy.description_en, fr: copy.description_fr, ar: copy.description_ar };
-    if (Object.values(title).some((value) => !value?.trim()) || Object.values(description).some((value) => !value?.trim())) return null;
+    const titleEn = copy.title_en;
+    const titleFr = copy.title_fr;
+    const titleAr = copy.title_ar;
+    const descriptionEn = copy.description_en;
+    const descriptionFr = copy.description_fr;
+    const descriptionAr = copy.description_ar;
+    if (![titleEn, titleFr, titleAr, descriptionEn, descriptionFr, descriptionAr].every((value) => value?.trim())) return null;
+    const title = { en: titleEn!, fr: titleFr!, ar: titleAr! };
+    const description = { en: descriptionEn!, fr: descriptionFr!, ar: descriptionAr! };
     const src = supabase.storage.from("site-media").getPublicUrl(asset.storage_path).data.publicUrl;
     if (!src) return null;
     return { src, title, description, category: { en: "Featured company video", fr: "Vidéo de l’entreprise", ar: "فيديو مميز للشركة" } } satisfies FeaturedVideo;
