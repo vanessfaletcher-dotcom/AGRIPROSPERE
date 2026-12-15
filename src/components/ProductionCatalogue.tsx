@@ -7,26 +7,19 @@ const featuredVideos = [
   { src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1797117359/agriprospere/homepage-projects/crop-cultivation-field-practices.mp4", title: { en: "Crop Cultivation & Field Practices", fr: "Culture des plantes et pratiques agricoles", ar: "زراعة المحاصيل والممارسات الحقلية" }, description: { en: "Field footage of young crops growing in organised rows, with irrigation infrastructure visible between the plants.", fr: "Images de jeunes cultures disposées en rangées organisées, avec des équipements d’irrigation visibles entre les plants.", ar: "لقطات لمحاصيل فتية تنمو في صفوف منظمة، مع ظهور تجهيزات الري بين النباتات." }, category: { en: "Crop production", fr: "Production végétale", ar: "إنتاج المحاصيل" } }
 ];
 
-const fieldVideos = [
- {id:"UanIO5AbSOI",title:"AgriHub Congo — industrial processing project",category:"Agro-processing · Republic of the Congo",description:"Seed processing, industrial infrastructure, storage and logistics."},
- {id:"PAXyE6z7Faw",title:"Agricultural machinery shipment to Congo",category:"Agricultural logistics · Togo to Republic of the Congo",description:"Behind-the-scenes coverage of machinery shipment preparation and logistics."},
- {id:"awI5kSu9DhE",title:"African harvests and export crops",category:"Cashew · sesame · cotton · vanilla · Africa",description:"A documentary covering diverse African harvests and commercial crops."},
- {id:"JFaRs8L8QnY",title:"Kihamba agroforestry in Tanzania",category:"Bananas · coffee · mixed farming · Tanzania",description:"FAO film on a traditional multi-layer forest garden and its production system."},
- {id:"jG_-e7y9F34",title:"Nsima and maize traditions in Malawi",category:"Maize · grain processing · Malawi",description:"UNESCO film documenting maize preparation, milling and food traditions."},
- {id:"Re_NbJHOrmk",title:"West African women and traditional palm oil",category:"Oil palm · processing · Benin",description:"A documentary on smallholder palm-fruit harvesting and women-led artisanal processing."},
- {id:"K8JKPVPBQSg",title:"Rice farming documentary",category:"Rice · crop production",description:"A documentary feature on rice production and farming practices."},
- {id:"ZP7pCjHCm1E",title:"Mechanised land preparation and harvest services",category:"Farm mechanisation · field operations",description:"Field footage covering mechanised land preparation and harvesting."},
- {id:"0e5w74fbogU",title:"Cassava flour processing facility",category:"Cassava · agro-processing",description:"Processing-focused footage related to cassava flour production."},
- {id:"6rlckDZSzFw",title:"Fishing community cooperative development",category:"Fisheries · community enterprise",description:"Field coverage of fisheries and cooperative development."},
- {id:"x91aBym8iVw",title:"River corridors and inland waterway transport",category:"Waterways · logistics",description:"Video coverage of inland waterway transport and river logistics."}
-];
-
-const constructionVideos = [
- {id:"-y4FVL-1jJU",title:"Building the Pathways — Road Construction in Kenya",category:"Roads · civil engineering · Kenya",description:"A road-construction documentary following engineering work, machinery and site progress."},
- {id:"obuS12HuUSc",title:"DR Congo’s Major Infrastructure Projects",category:"Roads · ports · bridges · public infrastructure · DRC",description:"A documentary overview of major infrastructure programmes, including transport and public works."},
- {id:"kP9VZv0sBrs",title:"Les grands travaux du Congo — 2006–2026",category:"Roads · dams · ports · airports · public buildings · Republic of the Congo",description:"A documentary overview of major construction and infrastructure works in the Republic of the Congo."},
- {id:"gH4rztuvYsg",title:"Building a House in Africa — Structural Work on Site",category:"Housing · concrete · reinforcement · electrical and plumbing",description:"A construction-site episode showing reinforcement steel, slab preparation, electrical conduits and plumbing."}
-];
+const uploadedVideos = [
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797353450/Industrial_Project_Showcase_AgriHub_Congo_Business_Motion_1080p.mp4",title:"AgriHub Congo — Industrial Processing Project",category:"Agro-processing · Republic of the Congo",description:"Industrial processing, storage and logistics project footage."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797353465/VLOG_Une_journ%C3%A9e_d_envoi_de_Machines_Agricoles_de_Lom%C3%A9_vers_Pointe-Noire_au_Congo_Coulisses__480p_4.mp4",title:"Agricultural Machinery Shipment to Congo",category:"Agricultural logistics · Togo to Republic of the Congo",description:"A behind-the-scenes look at agricultural machinery shipment preparation and delivery to Pointe-Noire."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797353452/Kihamba_Chaga_home_gardens_on_the_slopes_of_Mount_Kilimanjaro_480p.mp4",title:"Kihamba Chaga Home Gardens",category:"Agroforestry · Tanzania",description:"A film about traditional Chaga home gardens and their integrated agroforestry system."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797353494/Nsima_culinary_tradition_of_Malawi_480p.mp4",title:"Nsima — Culinary Tradition of Malawi",category:"Maize · food processing · Malawi",description:"A documentary on maize preparation, milling and food traditions around nsima."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797353816/Les_femmes_ouest_africaines_d%C3%A9fendent_l_huile_de_palme_traditionnelle_360p.mp4",title:"Women and Traditional Palm Oil Processing",category:"Oil palm · processing · West Africa",description:"A documentary on smallholder palm-fruit harvesting and women-led traditional processing."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797354220/M%C3%A9canisation_agricole_le_Congo_%C3%A9quipe_ses_paysans_en_tracteurs_480p.mp4",title:"Agricultural Mechanisation in Congo",category:"Farm mechanisation · Republic of the Congo",description:"Footage showing the provision and use of tractors to support agricultural field operations in Congo."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797354693/Processing_cassava_into_gari_and_atti%C3%A9k%C3%A9_in_Congo_360p.mp4",title:"Cassava Processing in Congo",category:"Cassava · agro-processing · Republic of the Congo",description:"Processing cassava into gari and attiéké, highlighting local value addition."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797355789/Congo_Inside_Africa_s_Most_Extreme_River_Transport_240p.mp4",title:"Congo River Transport",category:"Waterways · shipping and logistics · Republic of the Congo",description:"A documentary journey through river transport and inland waterway logistics in the Congo basin."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797358495/LES_GRANDS_TRAVAUX_DU_CONGO_20_ANS_DE_TRANSFORMATION_2006-2026__240p.mp4",title:"Les grands travaux du Congo — 2006–2026",category:"Infrastructure · Republic of the Congo",description:"A documentary overview of major construction and infrastructure works in the Republic of the Congo."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797357383/THE_FIRST_FLOOR_IS_COMING_REBAR_ELECTRIC_PLUMBING_ROAD_TO_THIRD_FLOOR_360p.mp4",title:"Building a House — First-Floor Construction",category:"Housing · construction · structural works",description:"A construction-site episode covering reinforcement, electrical work and plumbing as a building progresses."},
+ {src:"https://res.cloudinary.com/epfn4kv3/video/upload/v1797356048/%EF%B8%8FHenan_Highway_Engineering_Group_Co_Ltd_-_Promo_Video_360p.mp4",title:"Henan Highway Engineering Group — Promotional Film",category:"Highway engineering · construction",description:"A promotional film from Henan Highway Engineering Group, focused on its highway engineering and construction work."}
+].map(video=>({...video,key:video.src,hosted:true as const}));
 
 const videoCopy = {
   en: { previous: "Previous", next: "Next", of: "of", videos: "videos", showing: "Showing" },
@@ -39,8 +32,7 @@ export function ProductionCatalogue({locale, page = 1}:{locale:Locale; page?:num
  const copy=videoCopy[locale] ?? videoCopy.en;
  const allVideos = [
    ...featuredVideos.map(video=>({...video, key:video.src, hosted:true as const})),
-   ...fieldVideos.map(video=>({...video, key:video.id, hosted:false as const})),
-   ...constructionVideos.map(video=>({...video, key:video.id, hosted:false as const}))
+   ...uploadedVideos
  ];
  const pageSize=6;
  const totalPages=Math.max(1,Math.ceil(allVideos.length/pageSize));
@@ -55,10 +47,8 @@ export function ProductionCatalogue({locale, page = 1}:{locale:Locale; page?:num
    <div className="section-heading"><div><div className="kicker">AGRIPROSPÈRE / FILMS DE TERRAIN</div><h2>{fr?"Voir les filières en action":"See the work in action"}</h2><p>{fr?"Les trois vidéos de l’entreprise apparaissent en premier, avant les autres vidéos.":"The three featured company videos appear first, before the remaining videos."}</p></div></div>
    <div className="production-video-grid production-video-embed-grid">
     {visibleVideos.map(video=><article className="production-video-card" key={video.key}>
-     <div className="production-video-embed">{video.hosted
-       ? <video controls playsInline preload="metadata" src={video.src} aria-label={video.title[locale] ?? video.title.en}>Your browser does not support embedded video.</video>
-       : <iframe src={"https://www.youtube-nocookie.com/embed/"+video.id} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>}</div>
-     <div className="production-video-copy"><span className="kicker">{video.hosted ? (video.category[locale] ?? video.category.en) : video.category}</span><h3>{video.hosted ? (video.title[locale] ?? video.title.en) : video.title}</h3><p>{video.hosted ? (video.description[locale] ?? video.description.en) : video.description}</p></div>
+     <div className="production-video-embed"><video controls playsInline preload="metadata" src={video.src} aria-label={typeof video.title === "string" ? video.title : (video.title[locale] ?? video.title.en)}>Your browser does not support embedded video.</video></div>
+     <div className="production-video-copy"><span className="kicker">{typeof video.category === "string" ? video.category : (video.category[locale] ?? video.category.en)}</span><h3>{typeof video.title === "string" ? video.title : (video.title[locale] ?? video.title.en)}</h3><p>{typeof video.description === "string" ? video.description : (video.description[locale] ?? video.description.en)}</p></div>
     </article>)}
    </div>
    <nav className="video-pagination" aria-label={locale==="fr"?"Pagination des vidéos":locale==="ar"?"ترقيم صفحات الفيديو":"Video pagination"}>
