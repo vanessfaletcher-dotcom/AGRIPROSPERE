@@ -59,7 +59,7 @@ export function FeaturedVideoUploader() {
       return;
     }
 
-    files.sort((a, b) => b.name.localeCompare(a.name, undefined, { numeric: true }));
+    files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     setBusy(true);
     setMessage("Uploading and publishing the three featured videos…");
     const supabase = createSupabaseBrowserClient();
@@ -99,7 +99,7 @@ export function FeaturedVideoUploader() {
   return (
     <form className="admin-editor-form media-upload-form" onSubmit={upload}>
       <label>Choose the three supplied videos<input name="videos" type="file" accept="video/mp4" multiple required disabled={busy} /></label>
-      <p className="admin-muted">Select all three MP4 files together. They are ordered automatically, uploaded to the public video library, and featured at the top of the homepage and Company Projects page. Maximum size: 50 MB per video.</p>
+      <p className="admin-muted">Select all three MP4 files together. They are ordered by filename (use 01, 02 and 03 prefixes), uploaded to the public video library, and featured at the top of the homepage and Company Projects page. Maximum size: 50 MB per video.</p>
       <button className="admin-button admin-button-primary" type="submit" disabled={busy}>{busy ? "Uploading…" : "Publish three featured videos"}</button>
       {message ? <p className="admin-form-feedback" role="status" aria-live="polite">{message}</p> : null}
     </form>
