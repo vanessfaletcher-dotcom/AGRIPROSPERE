@@ -6,6 +6,7 @@ import { PublishedPortfolio } from "@/components/PublishedPortfolio";
 import { FeaturedCompanyVideos } from "@/components/FeaturedCompanyVideos";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getFeaturedVideos } from "@/lib/featured-videos";
 
 const divisions = [
   { category: "shipping", image: "https://images.pexels.com/photos/28185416/pexels-photo-28185416.jpeg?auto=compress&cs=tinysrgb&w=1400", title: { fr: "Transport maritime et logistique", en: "Shipping and logistics", ar: "الشحن والخدمات اللوجستية" }, copy: { fr: "Conteneurs, fret, stockage et circulation des marchandises au service des échanges régionaux et internationaux.", en: "Container freight, cargo handling, storage and the movement of goods across regional and international markets.", ar: "نقل الحاويات والبضائع والتخزين وحركة السلع عبر الأسواق الإقليمية والدولية." } },
@@ -27,6 +28,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const isAr = locale === "ar";
   const copy = (fr: string, en: string, ar: string) => isFr ? fr : isAr ? ar : en;
   const supabase = await createSupabaseServerClient();
+  const featuredVideos = await getFeaturedVideos();
   const { data: homepageSetting } = await supabase.from("site_settings").select("value").eq("key", "homepage.content").eq("is_public", true).maybeSingle();
   type EditableHomepageContent = { categories?: Record<string, { title?: string; image?: string; copy?: string }>; [key: string]: unknown };
   const homepageContent = (homepageSetting?.value ?? {}) as Partial<Record<Locale, EditableHomepageContent>>;
@@ -105,7 +107,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
 
 
-      <FeaturedCompanyVideos locale={locale} />
+      <FeaturedCompanyVideos locale={locale} videos={featuredVideos.length === 3 ? featuredVideos : undefined} />
       <ClientReviewsSection locale={locale} />
 
       <section className="section section-dark">
