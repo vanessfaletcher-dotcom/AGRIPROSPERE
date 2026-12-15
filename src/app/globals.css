@@ -1010,3 +1010,9 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
  .production-family-content { padding:20px; }
  .production-item-list { grid-template-columns:1fr; }
 }
+
+
+/* Consistent native MP4 playback across catalogue and homepage. */
+.production-video-embed video { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; background:#050806; }
+.production-video-embed video:focus-visible,.published-detail-video video:focus-visible { outline:3px solid var(--growth,#6f9d70); outline-offset:3px; }
+@media(max-width:700px){.video-pagination{align-items:flex-start;flex-direction:column}.video-pagination-controls{width:100%;justify-content:space-between;gap:6px}.video-pagination-numbers{gap:4px;flex-wrap:wrap}.video-pagination-numbers a,.video-page-direction{min-width:36px;height:38px;padding:0 9px}.video-page-direction span{font-size:12px}}
