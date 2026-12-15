@@ -58,6 +58,9 @@ export async function saveProject(form: FormData) {
     throw new Error("Project completion date cannot be earlier than its start / award date.");
   }
   const videoUrl = optionalHttpUrl(form, "project_video_url");
+  if (videoUrl && /(^|\.)youtube\.com$|(^|\.)youtu\.be$/i.test(new URL(videoUrl).hostname)) {
+    throw new Error("YouTube links are not accepted. Upload a hosted MP4 video instead.");
+  }
   const sortOrder = Number.parseInt(value(form, "sort_order") || "0", 10);
   if (!Number.isFinite(sortOrder)) throw new Error("Display order must be a whole number.");
   const payload = {
