@@ -1,5 +1,4 @@
 import type { Locale } from "@/lib/i18n";
-import type { FeaturedVideo } from "@/lib/featured-videos";
 
 const fallbackVideos = [
   {
@@ -40,7 +39,7 @@ const copy = {
   ar: { kicker: "AGRIPROSPÈRE / فيديوهات الشركة", title: "أعمالنا في الميدان", intro: "شاهدوا لقطات ميدانية وموارد زراعية مباشرة على هذا الموقع.", more: "المزيد من الفيديوهات" }
 };
 
-export function FeaturedCompanyVideos({ locale, videos = fallbackVideos }: { locale: Locale; videos?: FeaturedVideo[] }) {
+export function FeaturedCompanyVideos({ locale, videos = fallbackVideos }: { locale: Locale; videos?: Array<{ src: string; title: Record<Locale, string>; description: Record<Locale, string> }> }) {
   const text = copy[locale] ?? copy.en;
   return (
     <section className="section production-video-section featured-company-videos" aria-labelledby="featured-company-videos-title">
