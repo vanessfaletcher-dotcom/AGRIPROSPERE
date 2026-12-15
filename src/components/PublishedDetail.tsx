@@ -88,7 +88,10 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
     if (!translation) notFound();
     const tr = translation as Translation;
     const videoEmbedUrl = getVideoEmbedUrl(data.project_video_url);
-    const directVideoSource = data.project_video_path || (data.project_video_url && /\.(?:mp4|webm|ogg)(?:$|\?)/i.test(data.project_video_url) ? data.project_video_url : null);
+    const storedVideoPath = data.project_video_path;
+    const directVideoSource = storedVideoPath
+      ? (/^https?:\/\//i.test(storedVideoPath) ? storedVideoPath : supabase.storage.from("site-media").getPublicUrl(storedVideoPath).data.publicUrl)
+      : (data.project_video_url && /\.(?:mp4|webm|ogg)(?:$|\?)/i.test(data.project_video_url) ? data.project_video_url : null);
     const videoSource = videoEmbedUrl || directVideoSource;
     const startDate = dateLabel(data.project_start_date, locale);
     const completionDate = dateLabel(data.project_completion_date, locale);
