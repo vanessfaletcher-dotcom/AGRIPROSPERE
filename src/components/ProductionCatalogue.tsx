@@ -1,7 +1,8 @@
 import { productionGroups, productionCount } from "@/data/production-catalog";
 import type { Locale } from "@/lib/i18n";
+import type { FeaturedVideo } from "@/lib/featured-videos";
 
-const featuredVideos = [
+const fallbackFeaturedVideos = [
   { src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1797117349/agriprospere/homepage-projects/orchard-development-field-operations.mp4", title: { en: "Orchard Development & Field Operations", fr: "Développement de vergers et opérations de terrain", ar: "تطوير البساتين والعمليات الميدانية" }, description: { en: "An aerial view of cultivated orchard landscapes, showing organised planting patterns and agricultural field operations.", fr: "Une vue aérienne de paysages de vergers cultivés, présentant des plantations organisées et des opérations agricoles sur le terrain.", ar: "مشاهد جوية لبساتين مزروعة تُظهر تنظيم الغرس والعمليات الزراعية الميدانية." }, category: { en: "Orchard development", fr: "Développement de vergers", ar: "تطوير البساتين" } },
   { src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1797117354/agriprospere/homepage-projects/successful-orchard-establishment.mp4", title: { en: "How to Establish a Successful Orchard", fr: "Comment réussir son verger", ar: "كيفية إنشاء بستان ناجح" }, description: { en: "A French-language field resource presenting orchard establishment and practical considerations for developing a productive orchard.", fr: "Une ressource vidéo en français consacrée à la création d’un verger et aux aspects pratiques de son développement.", ar: "مورد ميداني باللغة الفرنسية حول تأسيس البساتين والجوانب العملية لتطويرها." }, category: { en: "Orchard establishment", fr: "Création de vergers", ar: "إنشاء البساتين" } },
   { src: "https://res.cloudinary.com/epfn4kv3/video/upload/v1797117359/agriprospere/homepage-projects/crop-cultivation-field-practices.mp4", title: { en: "Crop Cultivation & Field Practices", fr: "Culture des plantes et pratiques agricoles", ar: "زراعة المحاصيل والممارسات الحقلية" }, description: { en: "Field footage of young crops growing in organised rows, with irrigation infrastructure visible between the plants.", fr: "Images de jeunes cultures disposées en rangées organisées, avec des équipements d’irrigation visibles entre les plants.", ar: "لقطات لمحاصيل فتية تنمو في صفوف منظمة، مع ظهور تجهيزات الري بين النباتات." }, category: { en: "Crop production", fr: "Production végétale", ar: "إنتاج المحاصيل" } }
@@ -27,11 +28,11 @@ const videoCopy = {
   ar: { previous: "السابق", next: "التالي", of: "من", videos: "فيديوهات", showing: "عرض" }
 };
 
-export function ProductionCatalogue({locale, page = 1}:{locale:Locale; page?:number}) {
+export function ProductionCatalogue({locale, page = 1, featuredVideos}:{locale:Locale; page?:number; featuredVideos?:FeaturedVideo[]}) {
  const fr=locale==="fr";
  const copy=videoCopy[locale] ?? videoCopy.en;
  const allVideos = [
-   ...featuredVideos.map(video=>({...video, key:video.src, hosted:true as const})),
+   ...(featuredVideos?.length === 3 ? featuredVideos : fallbackFeaturedVideos).map(video=>({...video, key:video.src, hosted:true as const})),
    ...uploadedVideos
  ];
  const pageSize=6;
