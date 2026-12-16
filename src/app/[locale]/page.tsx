@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     : rawLocale === "en" ? "AGRIPROSPÈRE | Official Website"
     : "AGRIPROSPÈRE | الموقع الرسمي";
   return {
-    title: seo.title,
+    title: { absolute: brandTitle },
     description: seo.description,
     alternates: {
       canonical,
