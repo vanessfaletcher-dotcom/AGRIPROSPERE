@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 
 const siteUrl = "https://www.agriprospere.com";
@@ -29,9 +30,13 @@ export const metadata: Metadata = {
   icons: { icon: "/brand/mark.svg?v=2" },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const requestHeaders = await headers();
+  const requestedLocale = requestHeaders.get("x-app-locale");
+  const locale = requestedLocale === "en" || requestedLocale === "ar" ? requestedLocale : "fr";
+
   return (
-    <html lang="fr">
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body>{children}</body>
     </html>
   );
