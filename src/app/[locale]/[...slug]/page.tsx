@@ -139,7 +139,7 @@ function getGenericAlternates(locale: Locale, slug: string[], page: number) {
       languages[language] = makeUrl(language, [projectCollections[language], slug[1]]);
     }
   }
-  if (languages.en) languages["x-default"] = languages.en;
+  if (languages.fr) languages["x-default"] = languages.fr;
   return Object.keys(languages).length ? languages : undefined;
 }
 
