@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       .filter((language) => availableLocales.includes(language))
       .map((language) => [language, `/${language}/${collectionForLocale[language]}/${encodeURIComponent(slug)}`]),
   );
-  if (languages.en) languages["x-default"] = languages.en;
+  if (languages.fr) languages["x-default"] = languages.fr;
   const summary = description?.slice(0, 160);
   return {
     title,
@@ -93,7 +93,23 @@ export default async function PublishedDetailPage({ params }: { params: Promise<
   const newsPaths = ["news", "actualites", "الأخبار"];
   if (projectPaths.includes(collection)) {
     const divisions = ["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"];
-    if (divisions.includes(slug)) return <main><section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / COMPANY PROJECTS</div><h1>{slug.replaceAll("_", " ")}</h1></div></section><section className="section"><div className="container"><PublishedPortfolio locale={locale} kind="projects" division={slug} /></div></section></main>;
+    if (divisions.includes(slug)) {
+      const categoryNames: Record<string, Record<Locale, string>> = {
+        agribusiness: { fr: "Agrobusiness", en: "Agribusiness", ar: "الأعمال الزراعية" },
+        agriculture: { fr: "Agriculture", en: "Agriculture", ar: "الزراعة" },
+        agro_processing: { fr: "Transformation agroalimentaire", en: "Agro-processing", ar: "التصنيع الزراعي والغذائي" },
+        crop_production: { fr: "Production végétale", en: "Crop production", ar: "الإنتاج النباتي" },
+        fisheries: { fr: "Pêche et aquaculture", en: "Fisheries and aquaculture", ar: "مصايد الأسماك والاستزراع المائي" },
+        infrastructure: { fr: "Infrastructures", en: "Infrastructure", ar: "البنية التحتية" },
+        investment: { fr: "Investissement", en: "Investment", ar: "الاستثمار" },
+        partnerships: { fr: "Partenariats stratégiques", en: "Strategic partnerships", ar: "الشراكات الاستراتيجية" },
+        real_estate: { fr: "Immobilier", en: "Real estate", ar: "العقارات" },
+        shipping: { fr: "Transport maritime et logistique", en: "Shipping and logistics", ar: "الشحن والخدمات اللوجستية" },
+      };
+      const categoryTitle = categoryNames[slug][locale];
+      const kicker = locale === "fr" ? "AGRIPROSPÈRE / PROJETS DE L’ENTREPRISE" : locale === "ar" ? "AGRIPROSPÈRE / مشاريع الشركة" : "AGRIPROSPÈRE / COMPANY PROJECTS";
+      return <main><section className="page-hero"><div className="container"><div className="kicker">{kicker}</div><h1>{categoryTitle}</h1></div></section><section className="section"><div className="container"><PublishedPortfolio locale={locale} kind="projects" division={slug} /></div></section></main>;
+    }
     return <PublishedDetail locale={locale} slug={slug} kind="projects" />;
   }
   if (newsPaths.includes(collection)) return <PublishedDetail locale={locale} slug={slug} kind="news" />;
