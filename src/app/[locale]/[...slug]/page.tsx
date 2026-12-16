@@ -6,7 +6,6 @@ import { PublishedPortfolio } from "@/components/PublishedPortfolio";
 import { FeaturedCompanyVideos } from "@/components/FeaturedCompanyVideos";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
 
 const pageTitles: Record<Locale, Record<string, string>> = {
@@ -158,38 +157,6 @@ export async function generateMetadata({
   const requestedPage = Number.parseInt(query.page || "1", 10);
   const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const key = slug.join("/");
-  const projectDetail = slug.length === 2 && slug[0] === projectCollections[locale];
-  const newsCollectionForLocale = locale === "fr" ? "actualites" : locale === "ar" ? "الأخبار" : "news";
-  const articleDetail = slug.length === 2 && slug[0] === newsCollectionForLocale;
-  if (projectDetail || articleDetail) {
-    const supabase = await createSupabaseServerClient();
-    if (projectDetail) {
-      const { data } = await supabase.from("projects")
-        .select("slug,division,country,location,featured_image_path,project_video_url,project_video_path,project_translations!inner(title,summary,description,locale)")
-        .eq("project_type", "company").eq("status", "published")
-        .eq("slug", slug[1]).eq("project_translations.locale", locale).maybeSingle();
-      const tr = data?.project_translations?.[0];
-      if (tr) {
-        const languages = Object.fromEntries((["fr","en","ar"] as const).map((language) => [language, `/${language}/${projectCollections[language]}/${encodeURIComponent(slug[1])}`]));
-        const canonical = `/${locale}/${slug.map(encodeURIComponent).join("/")}`;
-        return { title: tr.title, description: (tr.summary || tr.description || "").slice(0,160), alternates: { canonical, languages: { ...languages, "x-default": languages.en } }, openGraph: { type: "article", siteName: "AGRIPROSPÈRE", title: tr.title, description: (tr.summary || tr.description || "").slice(0,160), url: canonical, images: data.featured_image_path ? [data.featured_image_path] : undefined }, twitter: { card: "summary_large_image", title: tr.title, description: (tr.summary || tr.description || "").slice(0,160) } };
-      }
-    }
-    if (articleDetail) {
-      const { data } = await supabase.from("articles")
-        .select("slug,category,featured_image_path,published_at,article_translations!inner(title,excerpt,body,locale)")
-        .eq("status", "published").eq("slug", slug[1])
-        .eq("article_translations.locale", locale).maybeSingle();
-      const tr = data?.article_translations?.[0];
-      if (tr) {
-        const sections: Record<Locale,string> = { fr:"actualites", en:"news", ar:"الأخبار" };
-        const languages = Object.fromEntries((["fr","en","ar"] as const).map((language) => [language, `/${language}/${sections[language]}/${encodeURIComponent(slug[1])}`]));
-        const canonical = `/${locale}/${slug.map(encodeURIComponent).join("/")}`;
-        return { title: tr.title, description: (tr.excerpt || tr.body || "").slice(0,160), alternates: { canonical, languages: { ...languages, "x-default": languages.en } }, openGraph: { type: "article", siteName: "AGRIPROSPÈRE", title: tr.title, description: (tr.excerpt || tr.body || "").slice(0,160), url: canonical, images: data.featured_image_path ? [data.featured_image_path] : undefined, publishedTime: data.published_at || undefined }, twitter: { card: "summary_large_image", title: tr.title, description: (tr.excerpt || tr.body || "").slice(0,160) } };
-      }
-    }
-    return { title: "Content not found | AGRIPROSPÈRE", robots: { index: false, follow: true } };
-  }
   const category = slug.length === 2 && slug[0] === projectCollections[locale]
     ? categorySeo[slug[1]]?.[locale]
     : undefined;
@@ -230,29 +197,6 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
   const locale = rawLocale;
   const key = slug.join("/");
   const projectPrefix = locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects";
-  const newsPrefix = locale === "fr" ? "actualites" : locale === "ar" ? "الأخبار" : "news";
-  if (slug.length === 2 && (slug[0] === projectPrefix || slug[0] === newsPrefix)) {
-    const supabase = await createSupabaseServerClient();
-    if (slug[0] === projectPrefix) {
-      const { data, error } = await supabase.from("projects")
-        .select("slug,division,country,location,featured_image_path,project_video_url,project_video_path,project_translations!inner(title,summary,description,locale)")
-        .eq("project_type", "company").eq("status", "published").eq("slug", slug[1])
-        .eq("project_translations.locale", locale).maybeSingle();
-      if (error || !data) notFound();
-      const tr = data.project_translations?.[0];
-      if (!tr) notFound();
-      const video = data.project_video_path || data.project_video_url;
-      return <main><section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / COMPANY PROJECT</div><h1>{tr.title}</h1><p>{[data.location,data.country].filter(Boolean).join(" · ")}</p></div></section><section className="section"><div className="container"><article className="content-card">{data.featured_image_path ? <img src={data.featured_image_path} alt={tr.title} style={{width:"100%",height:"auto",maxHeight:560,objectFit:"cover",borderRadius:16}}/> : null}<div className="project-detail-copy"><p>{tr.summary || ""}</p><div style={{whiteSpace:"pre-wrap"}}>{tr.description || ""}</div></div>{video ? <div className="project-detail-video"><video controls playsInline preload="metadata" src={video} style={{width:"100%",maxHeight:620,borderRadius:16}}>{locale === "fr" ? "Votre navigateur ne prend pas en charge la vidéo." : locale === "ar" ? "متصفحك لا يدعم تشغيل الفيديو." : "Your browser does not support video playback."}</video></div> : null}<Link className="text-link" href={`/${locale}/${projectPrefix}`}>← {locale === "fr" ? "Tous les projets" : locale === "ar" ? "كل المشاريع" : "All Company Projects"}</Link></article></div></section></main>;
-    }
-    const { data, error } = await supabase.from("articles")
-      .select("slug,category,featured_image_path,published_at,article_translations!inner(title,excerpt,body,locale)")
-      .eq("status", "published").eq("slug", slug[1])
-      .eq("article_translations.locale", locale).maybeSingle();
-    if (error || !data) notFound();
-    const tr = data.article_translations?.[0];
-    if (!tr) notFound();
-    return <main><section className="page-hero"><div className="container"><div className="kicker">AGRIPROSPÈRE / NEWSROOM</div><h1>{tr.title}</h1>{data.published_at ? <p>{new Date(data.published_at).toLocaleDateString(locale)}</p> : null}</div></section><section className="section"><div className="container"><article className="content-card">{data.featured_image_path ? <img src={data.featured_image_path} alt={tr.title} style={{width:"100%",height:"auto",maxHeight:560,objectFit:"cover",borderRadius:16}}/> : null}{tr.excerpt ? <p>{tr.excerpt}</p> : null}<div style={{whiteSpace:"pre-wrap"}}>{tr.body || ""}</div><Link className="text-link" href={`/${locale}/${newsPrefix}`}>← {locale === "fr" ? "Toutes les actualités" : locale === "ar" ? "كل الأخبار" : "All news"}</Link></article></div></section></main>;
-  }
   const categoryDivision = slug.length === 2 && slug[0] === projectPrefix && categorySlugs.includes(slug[1]) ? slug[1] : undefined;
   const sectorDivisions = sectorPageDivisions[key];
   const projectsIndex = [ "projets", "projects", "المشاريع" ].includes(key);
