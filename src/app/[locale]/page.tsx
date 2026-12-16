@@ -83,7 +83,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         "@type": "WebSite",
         "@id": SITE_URL + "/#website",
         name: "AGRIPROSPÈRE",
-        alternateName: "AGRIPROSPERE",
+        alternateName: ["AGRIPROSPERE", "AGRIPROSPÈRE Congo", "Agriprospere Congo"],
         url: SITE_URL + "/",
         publisher: { "@id": SITE_URL + "/#organization" },
       },
