@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       : `Explore AGRIPROSPÈRE projects in ${title!.toLowerCase()}.`)
     : null;
   let availableLocales: string[] = isCategory ? ["fr","en","ar"] : [];
+  let featuredImage: string | null = null;
 
   if (!isCategory) {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
@@ -44,16 +45,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       const supabase = await createSupabaseServerClient();
       if (isProject) {
         const { data } = await supabase.from("projects")
-          .select("project_translations!inner(title,summary,locale)")
+          .select("featured_image_path,project_translations!inner(title,summary,locale)")
           .eq("project_type", "company").eq("slug", slug).eq("status", "published").maybeSingle();
         const translations = Array.isArray(data?.project_translations) ? data.project_translations : data?.project_translations ? [data.project_translations] : [];
+        featuredImage = data.featured_image_path ?? null;
         availableLocales = translations.map((translation) => translation.locale);
         const translation = translations.find((item) => item.locale === locale);
         title = translation?.title ?? null;
         description = translation?.summary ?? null;
       } else {
         const { data } = await supabase.from("articles")
-          .select("article_translations!inner(title,excerpt,locale)")
+          .select("featured_image_path,published_at,article_translations!inner(title,excerpt,locale)")
           .eq("slug", slug).eq("status", "published").maybeSingle();
         const translations = Array.isArray(data?.article_translations) ? data.article_translations : data?.article_translations ? [data.article_translations] : [];
         availableLocales = translations.map((translation) => translation.locale);
@@ -78,8 +80,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title,
     ...(summary ? { description: summary } : {}),
     alternates: { canonical: canonicalPath, languages },
-    openGraph: { type: "article", siteName: "AGRIPROSPÈRE", title, ...(summary ? { description: summary } : {}), url: canonicalPath },
-    twitter: { card: "summary", title, ...(summary ? { description: summary } : {}) },
+    openGraph: { type: "article", siteName: "AGRIPROSPÈRE", title, ...(summary ? { description: summary } : {}), ...(featuredImage ? { images: [featuredImage] } : {}), url: canonicalPath },
+    twitter: { card: featuredImage ? "summary_large_image" : "summary", title, ...(summary ? { description: summary } : {}), ...(featuredImage ? { images: [featuredImage] } : {}) },
   };
 }
 
