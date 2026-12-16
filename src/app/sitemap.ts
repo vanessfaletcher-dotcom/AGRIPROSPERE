@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://agriprospere.vercel.app";
+// Keep every sitemap URL on the verified production host. Do not fall back
+// to the temporary Vercel deployment hostname.
+const base = "https://www.agriprospere.com";
 const localizedPages = {
   fr: ["", "a-propos", "agriculture", "immobilier", "projets", "investissement", "partenariats", "actualites", "contact", "productions"],
   en: ["", "about", "agriculture", "real-estate", "projects", "investment", "partnerships", "news", "contact", "productions"],
