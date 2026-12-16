@@ -3,29 +3,86 @@ import type { Metadata } from "next";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { PublishedDetail } from "@/components/PublishedDetail";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
-import { isLocale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
+
+const projectCollections: Record<Locale, string> = { fr: "projets", en: "projects", ar: "المشاريع" };
+const newsCollections: Record<Locale, string> = { fr: "actualites", en: "news", ar: "الأخبار" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; collection: string; slug: string }> }): Promise<Metadata> {
   const { locale, collection, slug } = await params;
-  if (!isLocale(locale) || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return { title: "AGRIPROSPÈRE" };
-  const supabase = await createSupabaseServerClient();
+  if (!isLocale(locale)) return { title: "AGRIPROSPÈRE" };
+  const isProject = ["projects", "projets", "المشاريع"].includes(collection);
+  const isNews = ["news", "actualites", "الأخبار"].includes(collection);
+  if (!isProject && !isNews) return { title: "AGRIPROSPÈRE" };
+
+  const isCategory = isProject && ["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"].includes(slug);
   let title: string | null = null;
   let description: string | null = null;
-  if (["projects", "projets", "المشاريع"].includes(collection)) {
-    if (["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"].includes(slug)) return { title: `${slug.replaceAll("_", " ")} | AGRIPROSPÈRE` };
-    const { data } = await supabase.from("projects").select("project_translations!inner(title,summary,locale)").eq("slug", slug).eq("status", "published").eq("project_translations.locale", locale).maybeSingle();
-    const translation = Array.isArray(data?.project_translations) ? data.project_translations[0] : data?.project_translations;
-    title = translation?.title ?? null;
-    description = translation?.summary ?? null;
-  } else if (["news", "actualites", "الأخبار"].includes(collection)) {
-    const { data } = await supabase.from("articles").select("article_translations!inner(title,excerpt,locale)").eq("slug", slug).eq("status", "published").eq("article_translations.locale", locale).maybeSingle();
-    const translation = Array.isArray(data?.article_translations) ? data.article_translations[0] : data?.article_translations;
-    title = translation?.title ?? null;
-    description = translation?.excerpt ?? null;
+
+  if (isCategory) {
+    const categoryNames: Record<string, Record<Locale, string>> = {
+      agribusiness: { fr: "Agrobusiness", en: "Agribusiness", ar: "الأعمال الزراعية" },
+      agriculture: { fr: "Agriculture", en: "Agriculture", ar: "الزراعة" },
+      agro_processing: { fr: "Transformation agroalimentaire", en: "Agro-processing", ar: "التصنيع الزراعي والغذائي" },
+      crop_production: { fr: "Production végétale", en: "Crop production", ar: "الإنتاج النباتي" },
+      fisheries: { fr: "Pêche et aquaculture", en: "Fisheries and aquaculture", ar: "مصايد الأسماك والاستزراع المائي" },
+      infrastructure: { fr: "Infrastructures", en: "Infrastructure", ar: "البنية التحتية" },
+      investment: { fr: "Investissement", en: "Investment", ar: "الاستثمار" },
+      partnerships: { fr: "Partenariats stratégiques", en: "Strategic partnerships", ar: "الشراكات الاستراتيجية" },
+      real_estate: { fr: "Immobilier", en: "Real estate", ar: "العقارات" },
+      shipping: { fr: "Transport maritime et logistique", en: "Shipping and logistics", ar: "الشحن والخدمات اللوجستية" },
+    };
+    title = categoryNames[slug][locale];
+    description = locale === "fr" ? `Découvrez les projets AGRIPROSPÈRE dans le domaine ${title.toLowerCase()}.`
+      : locale === "ar" ? `اكتشفوا مشاريع AGRIPROSPÈRE في مجال ${title}.`
+      : `Explore AGRIPROSPÈRE projects in ${title.toLowerCase()}.`;
   } else {
-    return { title: "AGRIPROSPÈRE" };
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
+    if (url && key) {
+      const supabase = await createSupabaseServerClient();
+      if (isProject) {
+        const { data } = await supabase.from("projects").select("project_translations!inner(title,summary,locale)").eq("slug", slug).eq("status", "published").eq("project_translations.locale", locale).maybeSingle();
+        const translation = Array.isArray(data?.project_translations) ? data.project_translations[0] : data?.project_translations;
+        title = translation?.title ?? null;
+        description = translation?.summary ?? null;
+      } else {
+        const { data } = await supabase.from("articles").select("article_translations!inner(title,excerpt,locale)").eq("slug", slug).eq("status", "published").eq("article_translations.locale", locale).maybeSingle();
+        const translation = Array.isArray(data?.article_translations) ? data.article_translations[0] : data?.article_translations;
+        title = translation?.title ?? null;
+        description = translation?.excerpt ?? null;
+      }
+    }
   }
-  return title ? { title: `${title} | AGRIPROSPÈRE`, description: (description || title).slice(0, 160) } : { title: "AGRIPROSPÈRE" };
+
+  const collectionForLocale = isProject ? projectCollections : newsCollections;
+  const canonicalPath = `/${locale}/${collection}/${encodeURIComponent(slug)}`;
+  const languages = Object.fromEntries(
+    (["fr", "en", "ar"] as Locale[]).map((language) => [
+      language,
+      `/${language}/${collectionForLocale[language]}/${encodeURIComponent(slug)}`,
+    ]),
+  );
+  return {
+    title: title || (isProject ? "Company project" : "Company news"),
+    ...(description ? { description: description.slice(0, 160) } : {}),
+    alternates: {
+      canonical: canonicalPath,
+      languages: { ...languages, "x-default": languages.en },
+    },
+    openGraph: {
+      type: "article",
+      siteName: "AGRIPROSPÈRE",
+      title: title || (isProject ? "Company project" : "Company news"),
+      ...(description ? { description: description.slice(0, 160) } : {}),
+      url: canonicalPath,
+    },
+    twitter: {
+      card: "summary",
+      title: title || (isProject ? "Company project" : "Company news"),
+      ...(description ? { description: description.slice(0, 160) } : {}),
+    },
+  };
 }
 
 export default async function PublishedDetailPage({ params }: { params: Promise<{ locale: string; collection: string; slug: string }> }) {

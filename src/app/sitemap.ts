@@ -25,18 +25,23 @@ function localizedUrl(locale: keyof typeof localizedPages, section: string, slug
   return `${base}/${locale}/${section}${slug ? `/${encodeURIComponent(slug)}` : ""}`;
 }
 
+function localizedHomeUrl(locale: keyof typeof localizedPages, slug: string) {
+  if (!slug && locale === "fr") return `${base}/`;
+  return `${base}/${locale}${slug ? `/${slug}` : ""}`;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = localizedPages.en.map((_, index) => {
     const languages = Object.fromEntries(
       (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => {
         const slug = localizedPages[locale][index];
-        return [locale, `${base}/${locale}${slug ? `/${slug}` : ""}`];
+        return [locale, localizedHomeUrl(locale, slug)];
       }),
     );
     return (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => {
       const slug = localizedPages[locale][index];
       return {
-        url: `${base}/${locale}${slug ? `/${slug}` : ""}`,
+        url: localizedHomeUrl(locale, slug),
         alternates: { languages },
       };
     });

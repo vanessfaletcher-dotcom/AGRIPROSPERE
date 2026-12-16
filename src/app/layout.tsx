@@ -1,9 +1,31 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = "https://www.agriprospere.com";
+
 export const metadata: Metadata = {
-  title: "AGRIPROSPÈRE",
-  description: "Agriculture, immobilier, investissement et partenariats stratégiques.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "AGRIPROSPÈRE | Official Website",
+    template: "%s | AGRIPROSPÈRE",
+  },
+  description:
+    "Official website of AGRIPROSPÈRE, a multisector company based in Kintélé, Brazzaville, Republic of the Congo. Explore agriculture, production, logistics, real estate, investment and company projects.",
+  applicationName: "AGRIPROSPÈRE",
+  openGraph: {
+    type: "website",
+    siteName: "AGRIPROSPÈRE",
+    title: "AGRIPROSPÈRE | Official Website",
+    description:
+      "The official AGRIPROSPÈRE website. Discover the company's agriculture, production, logistics, real-estate, investment and partnership activities.",
+    url: siteUrl + "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "AGRIPROSPÈRE | Official Website",
+    description:
+      "The official AGRIPROSPÈRE website. Discover company projects and business activities.",
+  },
   icons: { icon: "/brand/mark.svg?v=2" },
 };
 

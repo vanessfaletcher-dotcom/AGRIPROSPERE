@@ -11,14 +11,26 @@ export function generateMetadata({ params }: { params: Promise<{ locale: string 
   return params.then(({ locale }) => {
     if (!isLocale(locale)) return { title: "AGRIPROSPÈRE" };
     const titles: Record<Locale, string> = {
-      fr: "AGRIPROSPÈRE — Agriculture, Immobilier & Investissement",
-      en: "AGRIPROSPÈRE — Agriculture, Real Estate & Investment",
-      ar: "AGRIPROSPÈRE — الزراعة والعقارات والاستثمار",
+      fr: "AGRIPROSPÈRE — Agriculture, immobilier et projets",
+      en: "AGRIPROSPÈRE — Agriculture, real estate and company projects",
+      ar: "AGRIPROSPÈRE — الزراعة والعقارات ومشاريع الشركة",
     };
+    const descriptions: Record<Locale, string> = {
+      fr: "Découvrez AGRIPROSPÈRE, entreprise multisectorielle basée à Kintélé, Brazzaville, en République du Congo : agriculture, production, logistique, immobilier et investissement.",
+      en: "Discover AGRIPROSPÈRE, a multisector company based in Kintélé, Brazzaville, Republic of the Congo, active in agriculture, production, logistics, real estate and investment.",
+      ar: "اكتشفوا AGRIPROSPÈRE، الشركة متعددة القطاعات ومقرها كينتيلي، برازافيل، جمهورية الكونغو، وتنشط في الزراعة والإنتاج والخدمات اللوجستية والعقارات والاستثمار.",
+    };
+    const ogLocale: Record<Locale, string> = { fr: "fr_FR", en: "en_US", ar: "ar" };
     return {
-      title: titles[locale],
-      description: titles[locale],
-      alternates: { languages: { fr: "/fr", en: "/en", ar: "/ar" } },
+      title: { default: titles[locale], template: "%s | AGRIPROSPÈRE" },
+      description: descriptions[locale],
+      openGraph: {
+        type: "website",
+        siteName: "AGRIPROSPÈRE",
+        locale: ogLocale[locale],
+        title: titles[locale],
+        description: descriptions[locale],
+      },
     };
   });
 }
@@ -33,7 +45,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <div className="site-shell" dir={locale === "ar" ? "rtl" : "ltr"}>
+    <div className="site-shell" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <DocumentLocale />
       <Header locale={locale} />
       {children}

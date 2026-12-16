@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
@@ -55,6 +56,138 @@ const descriptions: Record<Locale, Record<string, string>> = {
   },
 };
 
+
+const projectCollections: Record<Locale, string> = {
+  fr: "projets",
+  en: "projects",
+  ar: "المشاريع",
+};
+
+const categorySeo: Record<string, Record<Locale, { title: string; description: string }>> = {
+  agribusiness: {
+    fr: { title: "Agrobusiness", description: "Projets d’agrobusiness, services agricoles, équipements et développement des entreprises de la filière en République du Congo." },
+    en: { title: "Agribusiness", description: "AGRIPROSPÈRE agribusiness projects, agricultural services, equipment and enterprise development in the Republic of the Congo." },
+    ar: { title: "الأعمال الزراعية", description: "مشاريع الأعمال الزراعية والخدمات والمعدات وتطوير المؤسسات الزراعية لدى AGRIPROSPÈRE." },
+  },
+  agriculture: {
+    fr: { title: "Agriculture", description: "Projets agricoles, développement des cultures et chaînes de valeur durables d’AGRIPROSPÈRE." },
+    en: { title: "Agriculture", description: "AGRIPROSPÈRE agriculture projects, crop development and sustainable agricultural value chains." },
+    ar: { title: "الزراعة", description: "مشاريع AGRIPROSPÈRE الزراعية وتطوير المحاصيل وسلاسل القيمة الزراعية المستدامة." },
+  },
+  agro_processing: {
+    fr: { title: "Transformation agroalimentaire", description: "Projets de transformation agroalimentaire, conservation, conditionnement et valorisation des récoltes." },
+    en: { title: "Agro-processing", description: "AGRIPROSPÈRE agro-processing projects, food preservation, packaging and adding value to agricultural harvests." },
+    ar: { title: "التصنيع الزراعي والغذائي", description: "مشاريع التصنيع الغذائي والحفظ والتعبئة وإضافة القيمة للمحاصيل الزراعية." },
+  },
+  crop_production: {
+    fr: { title: "Production végétale", description: "Projets de production végétale, cultures vivrières et développement des filières agricoles." },
+    en: { title: "Crop production", description: "AGRIPROSPÈRE crop production projects, food crops and agricultural value-chain development." },
+    ar: { title: "الإنتاج النباتي", description: "مشاريع إنتاج المحاصيل الغذائية وتطوير سلاسل القيمة الزراعية." },
+  },
+  fisheries: {
+    fr: { title: "Pêche et aquaculture", description: "Projets de pêche, pisciculture, aquaculture et développement des filières de produits aquatiques." },
+    en: { title: "Fisheries and aquaculture", description: "AGRIPROSPÈRE fisheries, fish-farming and aquaculture projects and aquatic-food value chains." },
+    ar: { title: "مصايد الأسماك والاستزراع المائي", description: "مشاريع صيد الأسماك وتربية الأحياء المائية وتطوير سلاسل المنتجات المائية." },
+  },
+  infrastructure: {
+    fr: { title: "Infrastructures", description: "Projets d’infrastructures rurales, accès, eau, énergie et équipements collectifs." },
+    en: { title: "Infrastructure", description: "AGRIPROSPÈRE infrastructure projects covering rural access, water, energy and shared facilities." },
+    ar: { title: "البنية التحتية", description: "مشاريع البنية التحتية والطرق الريفية والمياه والطاقة والمرافق المشتركة." },
+  },
+  investment: {
+    fr: { title: "Investissement", description: "Projets et opportunités d’investissement structurés autour de la création de valeur à long terme." },
+    en: { title: "Investment", description: "AGRIPROSPÈRE investment projects and opportunities focused on disciplined, long-term value creation." },
+    ar: { title: "الاستثمار", description: "مشاريع وفرص استثمارية تركز على خلق قيمة مستدامة وطويلة الأجل." },
+  },
+  partnerships: {
+    fr: { title: "Partenariats stratégiques", description: "Initiatives et projets de partenariat avec des acteurs publics, privés et institutionnels." },
+    en: { title: "Strategic partnerships", description: "AGRIPROSPÈRE partnership initiatives with public, private and institutional organisations." },
+    ar: { title: "الشراكات الاستراتيجية", description: "مبادرات ومشاريع شراكة مع الجهات العامة والخاصة والمؤسسات." },
+  },
+  real_estate: {
+    fr: { title: "Immobilier", description: "Projets immobiliers résidentiels, commerciaux et d’infrastructures connexes." },
+    en: { title: "Real estate", description: "AGRIPROSPÈRE residential, commercial and mixed-use real-estate projects." },
+    ar: { title: "العقارات", description: "مشاريع AGRIPROSPÈRE العقارية السكنية والتجارية ومتعددة الاستخدامات." },
+  },
+  shipping: {
+    fr: { title: "Transport maritime et logistique", description: "Projets de transport, fret, stockage et logistique reliant les marchés régionaux et internationaux." },
+    en: { title: "Shipping and logistics", description: "AGRIPROSPÈRE shipping, freight, storage and logistics projects serving regional and international markets." },
+    ar: { title: "الشحن والخدمات اللوجستية", description: "مشاريع الشحن والنقل والتخزين والخدمات اللوجستية للأسواق الإقليمية والدولية." },
+  },
+};
+
+function getGenericAlternates(locale: Locale, slug: string[], page: number) {
+  const languages: Record<string, string> = {};
+  const makeUrl = (language: Locale, route: string[]) => {
+    const suffix = route.map((part) => encodeURIComponent(part)).join("/");
+    return `/${language}/${suffix}${page > 1 ? `?page=${page}` : ""}`;
+  };
+  if (slug.length === 1 && slug[0] === "productions") {
+    for (const language of ["fr", "en", "ar"] as const) languages[language] = makeUrl(language, ["productions"]);
+  } else if (slug.length === 1) {
+    const currentSlugs = dictionaries[locale].slugs as readonly string[];
+    const index = currentSlugs.indexOf(slug[0]);
+    if (index >= 0) {
+      for (const language of ["fr", "en", "ar"] as const) {
+        languages[language] = dictionaries[language].slugs[index]
+          ? makeUrl(language, [dictionaries[language].slugs[index]])
+          : `/${language}/`;
+      }
+    }
+  } else if (slug.length === 2 && slug[0] === projectCollections[locale]) {
+    for (const language of ["fr", "en", "ar"] as const) {
+      languages[language] = makeUrl(language, [projectCollections[language], slug[1]]);
+    }
+  }
+  if (languages.en) languages["x-default"] = languages.en;
+  return Object.keys(languages).length ? languages : undefined;
+}
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string; slug: string[] }>;
+  searchParams?: Promise<{ page?: string }>;
+}): Promise<Metadata> {
+  const { locale: rawLocale, slug } = await params;
+  if (!isLocale(rawLocale)) return { title: "AGRIPROSPÈRE" };
+  const locale = rawLocale;
+  const query = searchParams ? await searchParams : {};
+  const requestedPage = Number.parseInt(query.page || "1", 10);
+  const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const key = slug.join("/");
+  const category = slug.length === 2 && slug[0] === projectCollections[locale]
+    ? categorySeo[slug[1]]?.[locale]
+    : undefined;
+  const title = category?.title || pageTitles[locale][key];
+  const description = category?.description || descriptions[locale][key];
+  if (!title || !description) return { title: "AGRIPROSPÈRE" };
+  const route = slug.map((part) => encodeURIComponent(part)).join("/");
+  const canonical = `/${locale}/${route}${page > 1 ? `?page=${page}` : ""}`;
+  const languages = getGenericAlternates(locale, slug, page);
+  return {
+    title,
+    description: description.slice(0, 160),
+    alternates: {
+      canonical,
+      ...(languages ? { languages } : {}),
+    },
+    openGraph: {
+      type: "website",
+      siteName: "AGRIPROSPÈRE",
+      title: `${title} | AGRIPROSPÈRE`,
+      description: description.slice(0, 160),
+      url: canonical,
+    },
+    twitter: {
+      card: "summary",
+      title: `${title} | AGRIPROSPÈRE`,
+      description: description.slice(0, 160),
+    },
+  };
+}
+
 export default async function GenericPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string[] }>; searchParams?: Promise<{ page?: string }> }) {
   const { locale: rawLocale, slug } = await params;
   const query = searchParams ? await searchParams : {};
@@ -67,9 +200,7 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
   const categoryDivision = slug.length === 2 && slug[0] === projectPrefix && categorySlugs.includes(slug[1]) ? slug[1] : undefined;
   const sectorDivisions = sectorPageDivisions[key];
   const projectsIndex = [ "projets", "projects", "المشاريع" ].includes(key);
-  const title = categoryDivision
-    ? (locale === "fr" ? "Projets · " : locale === "ar" ? "المشاريع · " : "Projects · ") + categoryDivision.replaceAll("_", " ")
-    : pageTitles[locale][key];
+  const title = categorySeo[categoryDivision || ""]?.[locale]?.title || pageTitles[locale][key];
   if (!title) notFound();
   const t = dictionaries[locale];
   const isNews = ["actualites", "news", "الأخبار"].includes(key);

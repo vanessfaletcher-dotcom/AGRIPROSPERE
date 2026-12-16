@@ -1,4 +1,5 @@
-import { dictionaries, type Locale } from "@/lib/i18n";
+import type { Metadata } from "next";
+import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { StoryJourney } from "@/components/StoryJourney";
 import { CinematicMotion } from "@/components/CinematicMotion";
@@ -6,6 +7,57 @@ import { PublishedPortfolio } from "@/components/PublishedPortfolio";
 import { FeaturedCompanyVideos } from "@/components/FeaturedCompanyVideos";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+const SITE_URL = "https://www.agriprospere.com";
+
+const homepageSeo: Record<Locale, { title: string; description: string; ogLocale: string }> = {
+  fr: {
+    title: "Site officiel — Agriculture et projets",
+    description: "Site officiel d’AGRIPROSPÈRE, entreprise multisectorielle basée à Kintélé, Brazzaville, en République du Congo. Découvrez ses activités agricoles, productions, projets, services logistiques, immobiliers et investissements.",
+    ogLocale: "fr_FR",
+  },
+  en: {
+    title: "Official Website — Agriculture and Company Projects",
+    description: "Official website of AGRIPROSPÈRE, a multisector company based in Kintélé, Brazzaville, Republic of the Congo. Explore agriculture, crop production, logistics, real estate, investment and company projects.",
+    ogLocale: "en_US",
+  },
+  ar: {
+    title: "الموقع الرسمي — الزراعة ومشاريع الشركة",
+    description: "الموقع الرسمي لشركة AGRIPROSPÈRE متعددة القطاعات ومقرها كينتيلي، برازافيل، جمهورية الكونغو. اكتشفوا أنشطتها الزراعية والإنتاجية واللوجستية والعقارية والاستثمارية ومشاريعها.",
+    ogLocale: "ar",
+  },
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  if (!isLocale(rawLocale)) return { title: "AGRIPROSPÈRE" };
+  const seo = homepageSeo[rawLocale];
+  const canonical = rawLocale === "fr" ? "/" : `/${rawLocale}`;
+  const brandTitle = rawLocale === "fr" ? "AGRIPROSPÈRE | Site officiel"
+    : rawLocale === "en" ? "AGRIPROSPÈRE | Official Website"
+    : "AGRIPROSPÈRE | الموقع الرسمي";
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: {
+      canonical,
+      languages: { fr: "/", en: "/en", ar: "/ar", "x-default": "/" },
+    },
+    openGraph: {
+      type: "website",
+      siteName: "AGRIPROSPÈRE",
+      title: brandTitle,
+      description: seo.description,
+      url: canonical,
+      locale: seo.ogLocale,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: brandTitle,
+      description: seo.description,
+    },
+  };
+}
 
 const divisions = [
   { category: "shipping", image: "https://images.pexels.com/photos/28185416/pexels-photo-28185416.jpeg?auto=compress&cs=tinysrgb&w=1400", title: { fr: "Transport maritime et logistique", en: "Shipping and logistics", ar: "الشحن والخدمات اللوجستية" }, copy: { fr: "Conteneurs, fret, stockage et circulation des marchandises au service des échanges régionaux et internationaux.", en: "Container freight, cargo handling, storage and the movement of goods across regional and international markets.", ar: "نقل الحاويات والبضائع والتخزين وحركة السلع عبر الأسواق الإقليمية والدولية." } },
@@ -23,6 +75,45 @@ const divisions = [
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = dictionaries[locale];
+  const seo = homepageSeo[locale];
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": SITE_URL + "/#website",
+        name: "AGRIPROSPÈRE",
+        alternateName: "AGRIPROSPERE",
+        url: SITE_URL + "/",
+        publisher: { "@id": SITE_URL + "/#organization" },
+      },
+      {
+        "@type": "Organization",
+        "@id": SITE_URL + "/#organization",
+        name: "AGRIPROSPÈRE",
+        alternateName: "AGRIPROSPERE",
+        url: SITE_URL + "/",
+        logo: SITE_URL + "/brand/agriprospere-logo.svg",
+        email: "agriprosperecongoo023@gmail.com",
+        telephone: "+1-586-701-0681",
+        foundingDate: "2015",
+        description: seo.description,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Kintélé",
+          addressRegion: "Brazzaville",
+          addressCountry: "CG",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+1-586-701-0681",
+          email: "agriprosperecongoo023@gmail.com",
+          contactType: "business enquiries",
+          availableLanguage: ["English", "French", "Arabic"],
+        },
+      },
+    ],
+  };
   const isFr = locale === "fr";
   const isAr = locale === "ar";
   const copy = (fr: string, en: string, ar: string) => isFr ? fr : isAr ? ar : en;
@@ -35,6 +126,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <CinematicMotion />
       <section className="hero">
         <div className="hero-image-note">{copy("Une vision. Plusieurs leviers. Un avenir commun.","One vision. Many levers. A shared future.","رؤية واحدة. روافع متعددة. ومستقبل مشترك.")}</div>
