@@ -94,11 +94,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).filter((locale) => available.has(locale)).map((locale) => ({
       url: localizedUrl(locale, projectCollection[locale], slug),
       lastModified: projectUpdated.get(slug) ? new Date(projectUpdated.get(slug)!) : undefined,
-      alternates: { languages: Object.fromEntries(
-        (Object.keys(localizedPages) as Array<keyof typeof localizedPages>)
-          .filter((language) => available.has(language))
-          .map((language) => [language, localizedUrl(language, projectCollection[language], slug)]),
-      ) },
+      alternates: { languages: {
+        ...Object.fromEntries(
+          (Object.keys(localizedPages) as Array<keyof typeof localizedPages>)
+            .filter((language) => available.has(language))
+            .map((language) => [language, localizedUrl(language, projectCollection[language], slug)]),
+        ),
+        ...(available.has("fr") ? { "x-default": localizedUrl("fr", projectCollection.fr, slug) } : {}),
+      } },
     })),
   );
 
@@ -114,11 +117,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).filter((locale) => available.has(locale)).map((locale) => ({
       url: localizedUrl(locale, newsCollection[locale], slug),
       lastModified: articleUpdated.get(slug) ? new Date(articleUpdated.get(slug)!) : undefined,
-      alternates: { languages: Object.fromEntries(
-        (Object.keys(localizedPages) as Array<keyof typeof localizedPages>)
-          .filter((language) => available.has(language))
-          .map((language) => [language, localizedUrl(language, newsCollection[language], slug)]),
-      ) },
+      alternates: { languages: {
+        ...Object.fromEntries(
+          (Object.keys(localizedPages) as Array<keyof typeof localizedPages>)
+            .filter((language) => available.has(language))
+            .map((language) => [language, localizedUrl(language, newsCollection[language], slug)]),
+        ),
+        ...(available.has("fr") ? { "x-default": localizedUrl("fr", newsCollection.fr, slug) } : {}),
+      } },
     })),
   );
 
