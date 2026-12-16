@@ -95,9 +95,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         url: SITE_URL + "/",
         logo: SITE_URL + "/brand/agriprospere-logo.svg",
         email: "agriprosperecongoo023@gmail.com",
-        telephone: "+1-586-701-0681",
         foundingDate: "2015",
         description: seo.description,
+        areaServed: {
+          "@type": "Country",
+          name: "Republic of the Congo",
+        },
+        knowsAbout: [
+          "Agriculture",
+          "Crop production",
+          "Agribusiness",
+          "Agro-processing",
+          "Fisheries and aquaculture",
+          "Shipping and logistics",
+          "Infrastructure",
+          "Real estate",
+          "Investment",
+          "Strategic partnerships",
+        ],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Kintélé",
@@ -106,7 +121,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         },
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+1-586-701-0681",
           email: "agriprosperecongoo023@gmail.com",
           contactType: "business enquiries",
           availableLanguage: ["English", "French", "Arabic"],
