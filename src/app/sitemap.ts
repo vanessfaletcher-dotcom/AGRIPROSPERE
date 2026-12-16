@@ -43,9 +43,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }).flat();
 
+  const categories = ["agribusiness","agriculture","agro_processing","crop_production","fisheries","infrastructure","investment","partnerships","real_estate","shipping"];
+  const categoryPages = categories.flatMap((category) => {
+    const languages = Object.fromEntries(
+      (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => [
+        locale,
+        localizedUrl(locale, projectCollection[locale], category),
+      ]),
+    );
+    return (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => ({
+      url: localizedUrl(locale, projectCollection[locale], category),
+      alternates: { languages },
+    }));
+  });
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) return pages;
+  if (!url || !key) return [...pages, ...categoryPages];
 
   const supabase = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -106,5 +120,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  return [...pages, ...projectPages, ...articlePages];
+  return [...pages, ...categoryPages, ...projectPages, ...articlePages];
 }
