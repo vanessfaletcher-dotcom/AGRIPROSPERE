@@ -1,5 +1,5 @@
-import HomePage from "./[locale]/page";
+import { permanentRedirect } from "next/navigation";
 
 export default function Home() {
-  return <HomePage params={Promise.resolve({ locale: "fr" as const })} />;
+  permanentRedirect("/fr");
 }

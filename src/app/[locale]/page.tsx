@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale)) return { title: "AGRIPROSPÈRE" };
   const seo = homepageSeo[rawLocale];
-  const canonical = rawLocale === "fr" ? "/" : `/${rawLocale}`;
+  const canonical = `/${rawLocale}`;
   const brandTitle = rawLocale === "fr" ? "AGRIPROSPÈRE | Site officiel"
     : rawLocale === "en" ? "AGRIPROSPÈRE | Official Website"
     : "AGRIPROSPÈRE | الموقع الرسمي";
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: seo.description,
     alternates: {
       canonical,
-      languages: { fr: "/", en: "/en", ar: "/ar", "x-default": "/" },
+      languages: { fr: "/fr", en: "/en", ar: "/ar", "x-default": "/fr" },
     },
     openGraph: {
       type: "website",
