@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           .select("featured_image_path,project_translations!inner(title,summary,locale)")
           .eq("project_type", "company").eq("slug", slug).eq("status", "published").maybeSingle();
         const translations = Array.isArray(data?.project_translations) ? data.project_translations : data?.project_translations ? [data.project_translations] : [];
-        featuredImage = data.featured_image_path ?? null;
+        featuredImage = data?.featured_image_path ?? null;
         availableLocales = translations.map((translation) => translation.locale);
         const translation = translations.find((item) => item.locale === locale);
         title = translation?.title ?? null;
@@ -58,6 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           .select("featured_image_path,published_at,article_translations!inner(title,excerpt,locale)")
           .eq("slug", slug).eq("status", "published").maybeSingle();
         const translations = Array.isArray(data?.article_translations) ? data.article_translations : data?.article_translations ? [data.article_translations] : [];
+        featuredImage = data?.featured_image_path ?? null;
         availableLocales = translations.map((translation) => translation.locale);
         const translation = translations.find((item) => item.locale === locale);
         title = translation?.title ?? null;
