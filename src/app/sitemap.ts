@@ -50,40 +50,59 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const [projectResult, articleResult] = await Promise.all([
-    supabase.from("projects").select("slug,updated_at").eq("project_type", "company").eq("status", "published").order("slug").range(0, 999),
-    supabase.from("articles").select("slug,updated_at,published_at").eq("status", "published").order("slug").range(0, 999),
+  async function fetchAll<T>(query: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>) {
+    const rows: T[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await query(from, from + 999);
+      if (error) throw new Error(`Sitemap content query failed: ${error.message}`);
+      const batch = data || [];
+      rows.push(...batch);
+      if (batch.length < 1000) break;
+    }
+    return rows;
+  }
+
+  const [projects, articles] = await Promise.all([
+    fetchAll((from, to) => supabase.from("projects").select("slug,updated_at,project_translations!inner(locale)").eq("project_type", "company").eq("status", "published").order("slug").range(from, to)),
+    fetchAll((from, to) => supabase.from("articles").select("slug,updated_at,published_at,article_translations!inner(locale)").eq("status", "published").order("slug").range(from, to)),
   ]);
 
-  const projectPages = (projectResult.data || []).flatMap((project) =>
-    (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => ({
-      url: localizedUrl(locale, projectCollection[locale], project.slug),
-      lastModified: project.updated_at ? new Date(project.updated_at) : undefined,
-      alternates: {
-        languages: Object.fromEntries(
-          (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((language) => [
-            language,
-            localizedUrl(language, projectCollection[language], project.slug),
-          ]),
-        ),
-      },
+  const projectLocales = new Map<string, Set<string>>();
+  for (const project of projects as Array<{slug:string;updated_at?:string|null;project_translations?:Array<{locale:string}>}>) {
+    const available = projectLocales.get(project.slug) || new Set<string>();
+    for (const translation of project.project_translations || []) available.add(translation.locale);
+    projectLocales.set(project.slug, available);
+  }
+  const projectUpdated = new Map((projects as Array<{slug:string;updated_at?:string|null}>).map((project) => [project.slug, project.updated_at]));
+  const projectPages = [...projectLocales.entries()].flatMap(([slug, available]) =>
+    (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).filter((locale) => available.has(locale)).map((locale) => ({
+      url: localizedUrl(locale, projectCollection[locale], slug),
+      lastModified: projectUpdated.get(slug) ? new Date(projectUpdated.get(slug)!) : undefined,
+      alternates: { languages: Object.fromEntries(
+        (Object.keys(localizedPages) as Array<keyof typeof localizedPages>)
+          .filter((language) => available.has(language))
+          .map((language) => [language, localizedUrl(language, projectCollection[language], slug)]),
+      ) },
     })),
   );
 
-  const articlePages = (articleResult.data || []).flatMap((article) =>
-    (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => ({
-      url: localizedUrl(locale, newsCollection[locale], article.slug),
-      lastModified: article.updated_at || article.published_at
-        ? new Date(article.updated_at || article.published_at)
-        : undefined,
-      alternates: {
-        languages: Object.fromEntries(
-          (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((language) => [
-            language,
-            localizedUrl(language, newsCollection[language], article.slug),
-          ]),
-        ),
-      },
+  const articleLocales = new Map<string, Set<string>>();
+  const articleUpdated = new Map<string, string | null>();
+  for (const article of articles as Array<{slug:string;updated_at?:string|null;published_at?:string|null;article_translations?:Array<{locale:string}>}>) {
+    const available = articleLocales.get(article.slug) || new Set<string>();
+    for (const translation of article.article_translations || []) available.add(translation.locale);
+    articleLocales.set(article.slug, available);
+    articleUpdated.set(article.slug, article.updated_at || article.published_at || null);
+  }
+  const articlePages = [...articleLocales.entries()].flatMap(([slug, available]) =>
+    (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).filter((locale) => available.has(locale)).map((locale) => ({
+      url: localizedUrl(locale, newsCollection[locale], slug),
+      lastModified: articleUpdated.get(slug) ? new Date(articleUpdated.get(slug)!) : undefined,
+      alternates: { languages: Object.fromEntries(
+        (Object.keys(localizedPages) as Array<keyof typeof localizedPages>)
+          .filter((language) => available.has(language))
+          .map((language) => [language, localizedUrl(language, newsCollection[language], slug)]),
+      ) },
     })),
   );
 
