@@ -6,7 +6,6 @@ import { createClient } from "@supabase/supabase-js";
 const schema = z.object({
   name: z.string().trim().min(2).max(160),
   email: z.string().trim().email().max(254),
-  phone: z.string().trim().max(80).optional(),
   company: z.string().trim().max(200).optional(),
   message: z.string().trim().min(10).max(10_000),
   locale: z.enum(["fr", "en", "ar"]).default("en"),
@@ -41,7 +40,7 @@ export async function POST(request: Request) {
       inquiry_type: inquiryType,
       full_name: body.name,
       email: body.email,
-      phone: body.phone || null,
+      phone: null,
       organization: body.company || null,
       message: body.message,
       locale: body.locale,
@@ -62,8 +61,8 @@ export async function POST(request: Request) {
     let notification = "not_configured";
     const resendKey = process.env.RESEND_API_KEY;
     const from = process.env.RESEND_FROM_EMAIL;
-    const to = process.env.INQUIRY_NOTIFICATION_EMAIL;
-    if (resendKey && from && to) {
+    const to = "agriprosperecongoo023@gmail.com";
+    if (resendKey && from) {
       try {
         const resend = new Resend(resendKey);
         const result = await resend.emails.send({
@@ -73,7 +72,6 @@ export async function POST(request: Request) {
           text: [
             `Name: ${body.name}`,
             `Email: ${body.email}`,
-            `Phone: ${body.phone || "Not provided"}`,
             `Organisation: ${body.company || "Not provided"}`,
             `Category: ${inquiryType}`,
             `Language: ${body.locale}`,
