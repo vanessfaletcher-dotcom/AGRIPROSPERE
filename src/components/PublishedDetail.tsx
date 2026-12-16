@@ -98,7 +98,23 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
       ? { overview: "نبذة عن المشروع", objectives: "أهداف المشروع", activities: "الأنشطة الرئيسية", timeline: "الجدول الزمني للمشروع", start: "تاريخ البدء / الإسناد", finish: "تاريخ الإنجاز", location: "الموقع", video: "فيديو المشروع" }
       : { overview: "Project overview", objectives: "Project objectives", activities: "Key activities and scope", timeline: "Project timeline", start: "Start / award date", finish: "Completion date", location: "Project location", video: "Project video" };
 
-    return <main className="published-detail"><div className="container">
+    const projectStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "Project",
+      name: tr.title,
+      description: tr.summary || tr.description || undefined,
+      url: "https://www.agriprospere.com/" + locale + "/" + collection + "/" + encodeURIComponent(slug),
+      image: data.featured_image_path || undefined,
+      startDate: data.project_start_date || undefined,
+      endDate: data.project_completion_date || undefined,
+      location: data.location || data.country ? { "@type": "Place", name: [data.location, data.country].filter(Boolean).join(", "), address: { "@type": "PostalAddress", addressCountry: data.country || "CG" } } : undefined,
+      provider: { "@type": "Organization", name: "AGRIPROSPÈRE", url: "https://www.agriprospere.com/" },
+      inLanguage: locale,
+    };
+
+    return <main className="published-detail">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectStructuredData).replace(/</g, "\\u003c") }} />
+      <div className="container">
       <Link className="text-link" href={`/${locale}/${collection}`}>← {backLabel}</Link>
       <header className="published-detail-heading"><span className="kicker">{divisionLabels[data.division] || data.division.toUpperCase()}{" · "}{data.location || data.country || "AFRICA"}</span><h1>{tr.title}</h1>{tr.summary ? <p>{tr.summary}</p> : null}</header>
       {data.featured_image_path ? <div className="published-detail-image" role="img" aria-label={tr.title} style={{ backgroundImage: `url("${data.featured_image_path}")` }} /> : null}
@@ -124,5 +140,20 @@ export async function PublishedDetail({ locale, slug, kind }: { locale: Locale; 
   const paragraphs = articleBody.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
   const readingMinutes = Math.max(1, Math.ceil(articleBody.trim().split(/\s+/).length / 200));
   const publishedDate = data.published_at ? new Date(data.published_at).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" }) : "";
-  return <main className="published-detail"><div className="container"><Link className="text-link" href={`/${locale}/${collection}`}>← {backLabel}</Link><header className="published-detail-heading"><span className="kicker">{data.category || "AGRIPROSPÈRE"}{data.published_at ? ` · ${new Date(data.published_at).toLocaleDateString(locale)}` : ""}</span><h1>{translation.title}</h1>{translation.excerpt ? <p>{translation.excerpt}</p> : null}<div className="article-reading-meta"><span>{locale === "fr" ? `${readingMinutes} min de lecture` : locale === "ar" ? `${readingMinutes} دقائق للقراءة` : `${readingMinutes} min read`}</span>{publishedDate ? <span>{publishedDate}</span> : null}</div></header>{data.featured_image_path ? <div className="published-detail-image" role="img" aria-label={translation.title} style={{ backgroundImage: `url("${data.featured_image_path}")` }} /> : null}<article className="published-detail-body">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article>{relatedProjectByArticle[slug] ? <aside className="article-related-project"><span className="kicker">{locale === "fr" ? "PROJET ASSOCIÉ" : locale === "ar" ? "المشروع المرتبط" : "RELATED COMPANY PROJECT"}</span><h2>{locale === "fr" ? "Explorer le projet" : locale === "ar" ? "استكشف المشروع" : "Explore the project"}</h2><p>{relatedProjectByArticle[slug].title}</p><Link className="text-link" href={`/${locale}/${collection === "actualites" || collection === "الأخبار" ? (locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects") : "projects"}/${relatedProjectByArticle[slug].slug}`}>{locale === "fr" ? "Voir le projet" : locale === "ar" ? "عرض المشروع" : "View company project"} →</Link></aside> : null}</div></main>;
+  const articleStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: translation.title,
+    description: translation.excerpt || undefined,
+    image: data.featured_image_path ? [data.featured_image_path] : undefined,
+    datePublished: data.published_at || undefined,
+    dateModified: data.published_at || undefined,
+    mainEntityOfPage: "https://www.agriprospere.com/" + locale + "/" + collection + "/" + encodeURIComponent(slug),
+    author: { "@type": "Organization", name: "AGRIPROSPÈRE", url: "https://www.agriprospere.com/" },
+    publisher: { "@type": "Organization", name: "AGRIPROSPÈRE", url: "https://www.agriprospere.com/" },
+    inLanguage: locale,
+  };
+  return <main className="published-detail">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData).replace(/</g, "\\u003c") }} />
+    <div className="container"><Link className="text-link" href={`/${locale}/${collection}`}>← {backLabel}</Link><header className="published-detail-heading"><span className="kicker">{data.category || "AGRIPROSPÈRE"}{data.published_at ? ` · ${new Date(data.published_at).toLocaleDateString(locale)}` : ""}</span><h1>{translation.title}</h1>{translation.excerpt ? <p>{translation.excerpt}</p> : null}<div className="article-reading-meta"><span>{locale === "fr" ? `${readingMinutes} min de lecture` : locale === "ar" ? `${readingMinutes} دقائق للقراءة` : `${readingMinutes} min read`}</span>{publishedDate ? <span>{publishedDate}</span> : null}</div></header>{data.featured_image_path ? <div className="published-detail-image" role="img" aria-label={translation.title} style={{ backgroundImage: `url("${data.featured_image_path}")` }} /> : null}<article className="published-detail-body">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article>{relatedProjectByArticle[slug] ? <aside className="article-related-project"><span className="kicker">{locale === "fr" ? "PROJET ASSOCIÉ" : locale === "ar" ? "المشروع المرتبط" : "RELATED COMPANY PROJECT"}</span><h2>{locale === "fr" ? "Explorer le projet" : locale === "ar" ? "استكشف المشروع" : "Explore the project"}</h2><p>{relatedProjectByArticle[slug].title}</p><Link className="text-link" href={`/${locale}/${collection === "actualites" || collection === "الأخبار" ? (locale === "fr" ? "projets" : locale === "ar" ? "المشاريع" : "projects") : "projects"}/${relatedProjectByArticle[slug].slug}`}>{locale === "fr" ? "Voir le projet" : locale === "ar" ? "عرض المشروع" : "View company project"} →</Link></aside> : null}</div></main>;
 }
