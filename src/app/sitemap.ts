@@ -69,7 +69,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const projectLocales = new Map<string, Set<string>>();
   for (const project of projects as Array<{slug:string;updated_at?:string|null;project_translations?:Array<{locale:string}>}>) {
-    projectLocales.set(project.slug, new Set((project.project_translations || []).map((translation) => translation.locale)));
+    const available = projectLocales.get(project.slug) || new Set<string>();
+    for (const translation of project.project_translations || []) available.add(translation.locale);
+    projectLocales.set(project.slug, available);
   }
   const projectUpdated = new Map((projects as Array<{slug:string;updated_at?:string|null}>).map((project) => [project.slug, project.updated_at]));
   const projectPages = [...projectLocales.entries()].flatMap(([slug, available]) =>
@@ -87,7 +89,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articleLocales = new Map<string, Set<string>>();
   const articleUpdated = new Map<string, string | null>();
   for (const article of articles as Array<{slug:string;updated_at?:string|null;published_at?:string|null;article_translations?:Array<{locale:string}>}>) {
-    articleLocales.set(article.slug, new Set((article.article_translations || []).map((translation) => translation.locale)));
+    const available = articleLocales.get(article.slug) || new Set<string>();
+    for (const translation of article.article_translations || []) available.add(translation.locale);
+    articleLocales.set(article.slug, available);
     articleUpdated.set(article.slug, article.updated_at || article.published_at || null);
   }
   const articlePages = [...articleLocales.entries()].flatMap(([slug, available]) =>
