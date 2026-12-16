@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         return [locale, `${base}/${locale}${slug ? `/${slug}` : ""}`];
       }),
     );
-    languages["x-default"] = languages.en;
+    languages["x-default"] = languages.fr;
     return (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => {
       const slug = localizedPages[locale][index];
       return {
@@ -52,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         localizedUrl(locale, projectCollection[locale], category),
       ]),
     );
-    languages["x-default"] = languages.en;
+    languages["x-default"] = languages.fr;
     return (Object.keys(localizedPages) as Array<keyof typeof localizedPages>).map((locale) => ({
       url: localizedUrl(locale, projectCollection[locale], category),
       alternates: { languages },
