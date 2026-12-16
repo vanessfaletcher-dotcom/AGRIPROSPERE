@@ -4,6 +4,9 @@ import "./globals.css";
 
 const siteUrl = "https://www.agriprospere.com";
 
+// Locale is resolved from the incoming request before the HTML document is rendered.
+export const instant = false;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
