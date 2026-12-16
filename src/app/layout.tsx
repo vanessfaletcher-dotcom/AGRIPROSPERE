@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "The official AGRIPROSPÈRE website. Discover company projects and business activities.",
   },
-  icons: { icon: "/brand/mark.svg?v=2" },
+  icons: { icon: [{ url: "/icon", type: "image/png", sizes: "512x512" }] },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
