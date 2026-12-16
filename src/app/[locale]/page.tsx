@@ -93,7 +93,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         name: "AGRIPROSPÈRE",
         alternateName: "AGRIPROSPERE",
         url: SITE_URL + "/",
-        logo: SITE_URL + "/brand/agriprospere-logo.svg",
+        logo: SITE_URL + "/icon",
         email: "agriprosperecongoo023@gmail.com",
         foundingDate: "2015",
         description: seo.description,
