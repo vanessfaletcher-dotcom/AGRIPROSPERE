@@ -25,7 +25,7 @@ const sectorPageDivisions: Record<string, string[]> = {
 
 const descriptions: Record<Locale, Record<string, string>> = {
   fr: {
-    "a-propos":"Un groupe engagé dans le développement agricole, immobilier et les partenariats stratégiques en Afrique.",
+    "a-propos":"Découvrez AGRIPROSPÈRE, entreprise multisectorielle établie en 2015 et basée à Kintélé, Brazzaville, en République du Congo. Ses domaines comprennent l’agriculture, la production, la logistique, l’immobilier, l’investissement et les partenariats.",
     agriculture:"Production agricole, pratiques durables et développement des chaînes de valeur.",
     immobilier:"Développement résidentiel, commercial et projets immobiliers mixtes.",
     projets:"Découvrez le portefeuille de projets de l’entreprise, organisé par secteur d’activité.",
@@ -35,7 +35,7 @@ const descriptions: Record<Locale, Record<string, string>> = {
     contact:"Contactez notre équipe pour vos demandes agricoles, immobilières et partenariales.",
   },
   en: {
-    about:"A company committed to agricultural, real-estate and strategic development across Africa.",
+    about:"Discover AGRIPROSPÈRE, a multi-sector company established in 2015 and based in Kintélé, Brazzaville, Republic of the Congo. Its areas include agriculture, production, logistics, real estate, investment and partnerships.",
     agriculture:"Crop production, sustainable farming practices and stronger agricultural value chains.",
     "real-estate":"Residential, commercial and mixed-use property development.",
     projects:"Explore the Company Projects portfolio, organised by business category.",
@@ -45,7 +45,7 @@ const descriptions: Record<Locale, Record<string, string>> = {
     contact:"Contact our team for agricultural, real-estate and partnership enquiries.",
   },
   ar: {
-    "من-نحن":"شركة ملتزمة بالتنمية الزراعية والعقارية والشراكات الاستراتيجية في أفريقيا.",
+    "من-نحن":"اكتشفوا AGRIPROSPÈRE، شركة متعددة القطاعات تأسست عام 2015 ويقع مقرها في كينتيلي، برازافيل، جمهورية الكونغو. تشمل مجالاتها الزراعة والإنتاج والخدمات اللوجستية والعقارات والاستثمار والشراكات.",
     الزراعة:"الإنتاج الزراعي والممارسات المستدامة وتعزيز سلاسل القيمة.",
     العقارات:"تطوير العقارات السكنية والتجارية ومتعددة الاستخدامات.",
     المشاريع:"استكشف محفظة مشاريع الشركة المصنفة حسب مجال العمل.",
