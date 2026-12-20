@@ -1010,3 +1010,30 @@ a.admin-metric:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(22,4
  .production-family-content { padding:20px; }
  .production-item-list { grid-template-columns:1fr; }
 }
+
+
+/* AGRIPROSPÈRE leadership and institutional gallery */
+.leadership-gallery-section{padding:clamp(72px,9vw,128px) 0;background:#f4f5f1}
+.leadership-gallery-heading{max-width:760px;margin:0 auto 42px;padding:0 24px;text-align:center}
+.leadership-gallery-heading h2{font-family:var(--font-display,Georgia,serif);font-size:clamp(2.2rem,4.5vw,4.4rem);line-height:1.04;letter-spacing:-.045em;margin:16px 0}
+.leadership-gallery-heading p{max-width:600px;margin:0 auto;color:#626b63;line-height:1.75}
+.leadership-gallery-grid{width:min(1180px,calc(100% - 48px));margin:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.leadership-gallery-card{position:relative;display:block;grid-column:span 4;min-width:0;aspect-ratio:1.18/1;padding:0;border:0;border-radius:5px;overflow:hidden;background:#dfe4dc;cursor:pointer;text-align:left}
+.leadership-gallery-card-1,.leadership-gallery-card-2{aspect-ratio:1/1.12}
+.leadership-gallery-card-3,.leadership-gallery-card-5{grid-column:span 5}
+.leadership-gallery-card-4,.leadership-gallery-card-6,.leadership-gallery-card-7{grid-column:span 4}
+.leadership-gallery-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.leadership-gallery-card:hover img,.leadership-gallery-card:focus-visible img{transform:scale(1.045)}
+.leadership-gallery-caption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:34px 18px 16px;color:white;font-size:.88rem;font-weight:600;background:linear-gradient(transparent,rgba(8,24,16,.78))}
+.leadership-gallery-caption b{font-size:1.15rem}
+.leadership-lightbox{position:fixed;z-index:1000;inset:0;background:rgba(4,12,8,.94);display:flex;align-items:center;justify-content:center;padding:64px 72px}
+.leadership-lightbox figure{margin:0;max-width:min(1100px,86vw);max-height:84vh;text-align:center}
+.leadership-lightbox figure img{display:block;max-width:100%;max-height:78vh;object-fit:contain;margin:auto}
+.leadership-lightbox figcaption{color:#fff;padding:14px 0;font-size:.95rem}
+.leadership-lightbox-close,.leadership-lightbox-nav{position:absolute;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:white;cursor:pointer;display:grid;place-items:center}
+.leadership-lightbox-close{top:22px;right:24px;width:46px;height:46px;border-radius:50%;font-size:2rem}
+.leadership-lightbox-nav{top:50%;transform:translateY(-50%);width:48px;height:58px;border-radius:3px;font-size:2.5rem}
+.leadership-lightbox-prev{left:18px}.leadership-lightbox-next{right:18px}
+.leadership-gallery-card:focus-visible,.leadership-lightbox button:focus-visible{outline:3px solid #8ebd75;outline-offset:3px}
+@media(max-width:760px){.leadership-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:calc(100% - 32px)}.leadership-gallery-card,.leadership-gallery-card-1,.leadership-gallery-card-2,.leadership-gallery-card-3,.leadership-gallery-card-4,.leadership-gallery-card-5,.leadership-gallery-card-6,.leadership-gallery-card-7{grid-column:span 1;aspect-ratio:1/1.08}.leadership-gallery-card-3{grid-column:span 2;aspect-ratio:1.5/1}.leadership-gallery-caption{font-size:.76rem;padding:26px 11px 11px}.leadership-lightbox{padding:58px 12px}.leadership-lightbox figure{max-width:100%}.leadership-lightbox-nav{width:38px;height:48px}.leadership-lightbox-prev{left:5px}.leadership-lightbox-next{right:5px}}
+@media(prefers-reduced-motion:reduce){.leadership-gallery-card img{transition:none}}

@@ -5,6 +5,7 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { PublishedPortfolio } from "@/components/PublishedPortfolio";
 import { FeaturedCompanyVideos } from "@/components/FeaturedCompanyVideos";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { LeadershipGallery } from "@/components/LeadershipGallery";
 import { ClientReviewsSection } from "@/components/ClientReviewsSection";
 import { dictionaries, isLocale, type Locale } from "@/lib/i18n";
 
@@ -260,6 +261,7 @@ export default async function GenericPage({ params, searchParams }: { params: Pr
                 <div className="about-value-row"><b>03</b><div><strong>{locale === "fr" ? "Développement responsable" : locale === "ar" ? "تنمية مسؤولة" : "Responsible development"}</strong><p>{locale === "fr" ? "Considérer les réalités locales et les perspectives futures." : locale === "ar" ? "مراعاة الواقع المحلي وآفاق المستقبل." : "Respecting local realities and future opportunities."}</p></div></div>
               </ScrollReveal></div>
             </section>
+            <LeadershipGallery locale={locale} />
             <section className="about-film-section">
               <div className="about-section-heading"><ScrollReveal><span className="about-overline">{locale === "fr" ? "LE TERRAIN EN IMAGES" : locale === "ar" ? "مشاهد من الميدان" : "FIELD STORIES IN MOTION"}</span><h2>{locale === "fr" ? "Des idées qui prennent vie." : locale === "ar" ? "أفكار تتحول إلى واقع." : "Ideas brought to life."}</h2><p>{locale === "fr" ? "Des vidéos hébergées directement sur notre site, consacrées à l’agriculture, à la transformation et aux infrastructures." : locale === "ar" ? "مقاطع فيديو مستضافة مباشرة على موقعنا حول الزراعة والتصنيع والبنية التحتية." : "Videos hosted directly on our site, covering agriculture, processing and infrastructure."}</p></ScrollReveal></div>
               <div className="about-film-grid">
