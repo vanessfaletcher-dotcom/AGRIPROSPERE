@@ -94,6 +94,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <div>
             <h4>{locale === "fr" ? "Contact" : locale === "en" ? "Contact" : "اتصل بنا"}</h4>
             <a href="mailto:agriprosperecongoo023@gmail.com">agriprosperecongoo023@gmail.com</a>
+            <a href="tel:+15867010681" dir="ltr">+1 (586) 701-0681</a>
             <p>{locale === "fr" ? "Construire l’avenir depuis 2015." : locale === "ar" ? "نبني المستقبل منذ عام 2015." : "Building with purpose since 2015."}</p>
             <p>Kintélé, Brazzaville<br />République du Congo</p>
           </div>
